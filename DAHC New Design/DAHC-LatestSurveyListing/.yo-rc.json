@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "dahc-latest-surveys-listing",
+    "libraryId": "540fc5db-b0ad-495b-800e-5ed3c191fe47",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-latest-surveys-listing",
+    "solutionShortDescription": "dahc-latest-surveys-listing description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

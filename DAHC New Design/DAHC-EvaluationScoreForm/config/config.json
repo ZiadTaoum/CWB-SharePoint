@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "evaluation-score-form-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/evaluationScoreForm/EvaluationScoreFormWebPart.js",
+          "manifest": "./src/webparts/evaluationScoreForm/EvaluationScoreFormWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "EvaluationScoreFormWebPartStrings": "lib/webparts/evaluationScoreForm/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-generic-items-details-client-side-solution",
+    "id": "2080dff2-3301-4a1a-a92e-ad08a1209b43",
+    "version": "1.0.1.3",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-generic-items-details description"
+      },
+      "longDescription": {
+        "default": "dahc-generic-items-details description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-generic-items-details Feature",
+        "description": "The feature that activates elements of the dahc-generic-items-details solution.",
+        "id": "5352dd18-38f3-4770-83cd-058c722a56b4",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-generic-items-details.sppkg"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "DAHC-LatestNews",
+    "id": "d22e5384-3b2f-4885-80ab-c9580dea86e5",
+    "version": "1.0.0.10",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "DAHC-LatestNews description"
+      },
+      "longDescription": {
+        "default": "DAHC-LatestNews description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "DAHC-LatestNews Feature",
+        "description": "The feature that activates elements of the DAHC-LatestNews solution.",
+        "id": "9b2b8a87-91da-4c37-874a-0067591df635",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-latest-news.sppkg"
+  }
+}

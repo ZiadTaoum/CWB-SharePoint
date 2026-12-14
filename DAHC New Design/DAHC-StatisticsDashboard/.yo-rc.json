@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "dahc-statistics-dashboard",
+    "libraryId": "4ec0ceb0-8eb3-432f-9c90-781caea5748b",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-statistics-dashboard",
+    "solutionShortDescription": "dahc-statistics-dashboard description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

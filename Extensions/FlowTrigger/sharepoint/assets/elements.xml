@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="FlowTrigger"
+        Location="ClientSideExtension.ListViewCommandSet.CommandBar"
+        ClientSideComponentId="dccf4dce-5938-475c-8d0d-416fceef7cf4"
+        ClientSideComponentProperties="{&quot;targetListId&quot;:&quot;99740067-90b6-4a4a-a534-b8870348bb57&quot;}">
+    </CustomAction>
+</Elements>

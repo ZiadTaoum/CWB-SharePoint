@@ -1,0 +1,64 @@
+.custom-row-items-Brand.Portal .r_DTWsp_y298L:not(.f_Ho0u7_y298L):not(.f_TW2uh_y298L) {
+    margin: 16px 0 !important;
+    padding: 0px !important;
+    margin-bottom: 0 !important;
+}
+
+.custom-row-items-Brand.Portal .custom-footer-container {
+    margin-top: 0rem;
+}
+
+div:has(.custom-row-items-Brand.Portal) .section-title-description {
+    font-size: 20px !important;
+    text-align: start;
+}
+
+.custom-row-items-Brand.Portal.Descrptions .section-title-description ,
+.custom-row-items-Brand.Portal.Descrptions .section-title-description div {
+    color: #002F70 !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    margin: 0;
+    text-align: start;
+}
+.ar .custom-row-items-Brand.Portal.Descrptions .section-title-description.hide-en{
+    display: block !important;
+}
+.custom-row-items-Brand.Portal {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.custom-row-items-Brand.Portal .row {
+    width: 100%;
+}
+
+.custom-row-items-Brand.Portal .card-link-brand {
+    border: 1px solid #E5EBF0;
+    border-radius: 16px;
+    height: 68px;
+}
+
+.custom-row-items-Brand.Portal .title-brand-portal {
+    font-family: Dubai;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    leading-trim: NONE;
+    line-height: 20px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #002F70;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ar .custom-row-items-Brand.Portal .title-brand-portal.hide-en {
+    display: -webkit-box !important;
+}
+
+/*# sourceMappingURL=Brand_Portal.css.map */

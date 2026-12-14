@@ -1,0 +1,657 @@
+<style>
+    .offer-detail-subtitle {
+        font-family: Dubai;
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 2.2rem;
+        color: #002F70;
+    }
+
+    .offer-download-link {
+        background-color: #1B4778;
+        color: #fff;
+        font-family: Dubai;
+        text-decoration: none;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 1.2rem;
+        border-radius: 2.5rem;
+        padding: 5px 12px;
+    }
+
+    .eligibility-text {
+        font-family: Arial;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0px;
+        color: #1A4775;
+        margin: 0 1rem;
+    }
+
+    .offer-desc {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 1.8rem;
+        color: #1A4775;
+    }
+
+    .eligibility-icon {
+        background-color: #EAF3FB;
+        border-radius: 50%;
+        padding: 10px;
+    }
+
+    .offer-verified {
+        font-family: Dubai;
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 1.5rem;
+        line-height: 22px;
+        text-align: center;
+        text-transform: uppercase;
+        color: #002F70;
+        border: 2px solid #77DEFC;
+        padding: 5px 12px;
+        background: #77DEFC3D;
+        border-radius: 8px;
+    }
+
+    .copy-code-promo {
+        border: 0.8px solid #004B87;
+        background-color: #fff;
+        border-radius: .8rem;
+        font-family: Arial;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 14px;
+        leading-trim: NONE;
+        line-height: 20px;
+        padding: 5px 1.2rem;
+        letter-spacing: 0px;
+        color: #004B87;
+        display: flex;
+        align-items: center;
+    }
+
+    .offer-details {
+        height: 100%;
+    }
+
+    .profile-info {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 1.6rem;
+        color: #002F70;
+        text-decoration: none;
+    }
+
+    .validity-period {
+        background-color: #ECF2F5;
+        border-radius: 1.2rem;
+    }
+
+    .validity-period .date-title {
+        font-family: Arial;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0px;
+        color: #6685A3;
+    }
+
+    .validity-period .date-value {
+        font-family: Arial;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0px;
+        color: #002F70;
+    }
+
+    .validity-period .title {
+        font-family: Arial;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0px;
+        color: #002F70;
+    }
+
+    .redeem-desc {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 28px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #6685A3;
+    }
+
+    .more-details-offer {
+        margin-bottom: 7px;
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0px;
+        color: #4E7095;
+    }
+
+    .eligibility-text-redeem {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 20px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #002F70;
+    }
+
+    .eligibility-num {
+        width: 40px;
+        height: 40px;
+        text-align: center;
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 28px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #002F70;
+        background-color: #EAF3FB;
+        border-radius: 50%;
+        padding: 10px;
+    }
+
+    .promo-section {
+        background-color: #EAF3FB;
+        border-radius: 1.2rem;
+        border: 1px solid #004B87
+    }
+
+    .promo-title {
+        font-family: Arial;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0px;
+        color: #6685A3;
+    }
+
+    .promo-code {
+        font-family: Arial;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 24px;
+        leading-trim: NONE;
+        line-height: 32px;
+        letter-spacing: 0px;
+
+        color: #002F70;
+    }
+</style>
+<article class="offer-details" style="
+    border: none;
+    box-shadow: none;
+">
+    <header class="od-title-container">
+        <h1 class="od-title">Dine &amp; Delight</h1>
+    </header>
+    <div class="od-media">
+        <img src="../../Assets/DubaiHealth/Images/offers.jpg" alt="Dine &amp; Delight">
+    </div><!-- Title above the media -->
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="offer-details">
+                <div class="d-flex justify-content-between">
+                    <div class="offer-detail-subtitle">
+                        Offer Description
+                    </div>
+                    <a href="{{Document}}" class="offer-download-link d-flex align-items-center " download>
+                        Download Offer Content
+                        <svg width="14" height="14" class="mx-3" viewBox="0 0 14 14" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 8.75V1.75" stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M12.25 8.75V11.0833C12.25 11.3928 12.1271 11.6895 11.9083 11.9083C11.6895 12.1271 11.3928 12.25 11.0833 12.25H2.91667C2.60725 12.25 2.3105 12.1271 2.09171 11.9083C1.87292 11.6895 1.75 11.3928 1.75 11.0833V8.75"
+                                stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M4.0835 5.83398L7.00016 8.75065L9.91683 5.83398" stroke="white"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+
+                    </a>
+                </div>
+                <div class="mt-4 offer-desc">
+                    Take advantage of our exclusive employee discount on essential doctor tools!
+                    When you purchase any professional medical instrument from our authorized supplier, you’ll receive
+                    50% off a second item of equal or lesser value.
+
+                    This offer helps medical staff stay equipped with high-quality tools for daily use and ensures every
+                    practitioner has the instruments they need for accurate and comfortable patient care.
+
+                    Our collection includes stethoscopes, reflex hammers, telescopes, thermometers, diagnostic kits, and
+                    other doctor essentials, all from trusted brands known for reliability and precision. Each item is
+                    backed by a full warranty and customer support for your peace of mind.
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="">
+                <div class="offer-details">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="offer-detail-subtitle">
+                            Partner Information
+                        </div>
+                        <div class="offer-verified d-flex align-items-center ">
+                            <svg width="24" class="mx-3" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M10.9502 12.7L9.5002 11.275C9.31686 11.0917 9.08786 11 8.8132 11C8.53853 11 8.30086 11.1 8.1002 11.3C7.91686 11.4834 7.8252 11.7167 7.8252 12C7.8252 12.2834 7.91686 12.5167 8.1002 12.7L10.2502 14.85C10.4502 15.05 10.6835 15.15 10.9502 15.15C11.2169 15.15 11.4502 15.05 11.6502 14.85L15.9002 10.6C16.1002 10.4 16.1959 10.1667 16.1872 9.90004C16.1785 9.63337 16.0829 9.40004 15.9002 9.20004C15.7002 9.00004 15.4629 8.89604 15.1882 8.88804C14.9135 8.88004 14.6759 8.97571 14.4752 9.17504L10.9502 12.7ZM8.1502 21.75L6.7002 19.3L3.9502 18.7C3.7002 18.65 3.5002 18.521 3.3502 18.313C3.2002 18.105 3.14186 17.8757 3.1752 17.625L3.4502 14.8L1.5752 12.65C1.40853 12.4667 1.3252 12.25 1.3252 12C1.3252 11.75 1.40853 11.5334 1.5752 11.35L3.4502 9.20004L3.1752 6.37504C3.14186 6.12504 3.2002 5.89571 3.3502 5.68704C3.5002 5.47837 3.7002 5.34937 3.9502 5.30004L6.7002 4.70004L8.1502 2.25004C8.28353 2.03337 8.46686 1.88737 8.7002 1.81204C8.93353 1.73671 9.16686 1.74937 9.4002 1.85004L12.0002 2.95004L14.6002 1.85004C14.8335 1.75004 15.0669 1.73737 15.3002 1.81204C15.5335 1.88671 15.7169 2.03271 15.8502 2.25004L17.3002 4.70004L20.0502 5.30004C20.3002 5.35004 20.5002 5.47937 20.6502 5.68804C20.8002 5.89671 20.8585 6.12571 20.8252 6.37504L20.5502 9.20004L22.4252 11.35C22.5919 11.5334 22.6752 11.75 22.6752 12C22.6752 12.25 22.5919 12.4667 22.4252 12.65L20.5502 14.8L20.8252 17.625C20.8585 17.875 20.8002 18.1044 20.6502 18.313C20.5002 18.5217 20.3002 18.6507 20.0502 18.7L17.3002 19.3L15.8502 21.75C15.7169 21.9667 15.5335 22.1127 15.3002 22.188C15.0669 22.2634 14.8335 22.2507 14.6002 22.15L12.0002 21.05L9.4002 22.15C9.16686 22.25 8.93353 22.2627 8.7002 22.188C8.46686 22.1134 8.28353 21.9674 8.1502 21.75ZM9.4502 19.95L12.0002 18.85L14.6002 19.95L16.0002 17.55L18.7502 16.9L18.5002 14.1L20.3502 12L18.5002 9.85004L18.7502 7.05004L16.0002 6.45004L14.5502 4.05004L12.0002 5.15004L9.4002 4.05004L8.0002 6.45004L5.2502 7.05004L5.5002 9.85004L3.6502 12L5.5002 14.1L5.2502 16.95L8.0002 17.55L9.4502 19.95Z"
+                                    fill="#002F70"></path>
+                            </svg>
+
+                            Verified partner
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="profile-info d-flex align-items-center">
+                                <div class="mx-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M5.00088 15.7808L5.00088 21.9996H6.41645C6.41645 21.9996 6.41821 16.0288 6.42084 15.9268C6.47536 13.1431 8.52837 11.9922 8.52837 11.9922C8.52837 11.9922 5.00352 12.1232 5 15.7817L5.00088 15.7808Z"
+                                            fill="#32AFFC"></path>
+                                        <path
+                                            d="M18.5274 15.7886V22.0075H17.1119C17.1119 22.0075 17.1101 16.0366 17.1075 15.9346C17.053 13.1509 14.9999 12 14.9999 12C14.9999 12 18.5248 12.131 18.5283 15.7895L18.5274 15.7886Z"
+                                            fill="#32AFFC"></path>
+                                        <path
+                                            d="M11.7801 10.5594C14.14 10.5594 16.0594 8.63911 16.0594 6.27924C16.0594 3.91937 14.14 2 11.7801 2C9.42025 2 7.5 3.92025 7.5 6.27924C7.5 8.63823 9.42025 10.5594 11.7801 10.5594ZM11.7801 3.41557C13.3592 3.41557 14.6438 4.70013 14.6438 6.28012C14.6438 7.8601 13.3592 9.14467 11.7801 9.14467C10.201 9.14467 8.91557 7.8601 8.91557 6.28012C8.91557 4.70013 10.2001 3.41557 11.7801 3.41557Z"
+                                            fill="#32AFFC"></path>
+                                    </svg>
+                                </div>
+                                Ahmad Ali Al-Ahmad
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-lg-6">
+                            <div class="profile-info  d-flex">
+                                <span class="mx-3">
+                                    <svg width="15" height="20" viewBox="0 0 15 20" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M7.19911 0.00777173C10.2437 0.148836 13.2746 2.20637 14.0751 5.91597C14.3702 7.28349 14.1056 8.66469 13.6151 9.86617C12.1777 13.3869 9.77388 16.6473 7.5243 19.2939L6.92372 20L6.34462 19.2763C4.31259 16.7363 2.04479 13.4341 0.686413 10.1884C0.0962801 8.77835 -0.202393 7.15949 0.15321 5.57418C1.02862 1.67237 4.1292 -0.134404 7.19911 0.00777173ZM7.12782 1.53414C4.7372 1.42361 2.34413 2.78976 1.64442 5.90914C1.37776 7.09798 1.58915 8.38503 2.09657 9.59762C3.2537 12.3625 5.13851 15.2231 6.96083 17.5859C8.97671 15.1372 10.9752 12.2884 12.2001 9.28804C12.6153 8.27086 12.7923 7.21325 12.5819 6.23824C11.9409 3.26736 9.544 1.64604 7.12782 1.53414ZM7.09462 3.66793C8.86716 3.66801 10.3036 5.10533 10.3036 6.87789C10.3034 8.65032 8.86707 10.0868 7.09462 10.0869C5.3221 10.0869 3.88481 8.65037 3.88465 6.87789C3.88465 5.10528 5.322 3.66793 7.09462 3.66793ZM7.09462 5.19625C6.1661 5.19625 5.41298 5.94938 5.41298 6.87789C5.41313 7.80627 6.1662 8.55855 7.09462 8.55855C8.02297 8.55847 8.77513 7.80622 8.77528 6.87789C8.77528 5.94943 8.02306 5.19633 7.09462 5.19625Z"
+                                            fill="#32AFFC"></path>
+                                    </svg>
+
+                                </span>
+
+                                <div class="d-flex flex-column">
+                                    Dubai Healthcare City,
+                                    <span class="more-details-offer">
+                                        Dubai, UAE
+                                    </span>
+                                    <a class="d-flex align-items center view-on-map" href="{{location}}">
+                                        View on Map
+                                        <div class="mx-3">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M2.68161 2.68135H13.3186V7.86654H14.5335V2.81468C14.5335 2.07865 13.9214 1.46654 13.1853 1.46654H2.81494C2.07891 1.46654 1.4668 2.07865 1.4668 2.81468V13.1851C1.4668 13.9211 2.07891 14.5332 2.81494 14.5332H7.8668V13.3184H2.68161V2.68135Z"
+                                                    fill="#32AFFC"></path>
+                                                <path
+                                                    d="M12.4598 13.3184H9.61495V14.5332H14.5335V9.61468H13.3186V12.4595L6.30163 5.44248L5.44274 6.30137L12.4598 13.3184Z"
+                                                    fill="#32AFFC"></path>
+                                            </svg>
+
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="profile-info d-flex ">
+                                <div class="mx-3">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M4.08203 20.4453C3.53203 20.4453 3.06136 20.2496 2.67003 19.8583C2.27803 19.4663 2.08203 18.9953 2.08203 18.4453V6.44531C2.08203 5.89531 2.27803 5.42465 2.67003 5.03331C3.06136 4.64131 3.53203 4.44531 4.08203 4.44531H20.082C20.632 4.44531 21.103 4.64131 21.495 5.03331C21.8864 5.42465 22.082 5.89531 22.082 6.44531V18.4453C22.082 18.9953 21.8864 19.4663 21.495 19.8583C21.103 20.2496 20.632 20.4453 20.082 20.4453H4.08203ZM12.082 13.4453L4.08203 8.44531V18.4453H20.082V8.44531L12.082 13.4453ZM12.082 11.4453L20.082 6.44531H4.08203L12.082 11.4453ZM4.08203 8.44531V6.44531V18.4453V8.44531Z"
+                                            fill="#32AFFC"></path>
+                                    </svg>
+
+
+                                </div>
+
+                                <div class="d-flex flex-column">
+
+                                    <span class="more-details-offer">
+                                        Email
+                                    </span>
+                                    <div class="profile-info">
+                                        info@dubaihealthpartner.ae
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="profile-info d-flex ">
+                                <div class="mx-3">
+                                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M6.20059 7.04866C6.89659 8.49828 7.84537 9.85693 9.04695 11.0585C10.2485 12.2601 11.6072 13.2089 13.0568 13.9049C13.1815 13.9647 13.2438 13.9947 13.3227 14.0177C13.6031 14.0994 13.9473 14.0407 14.1848 13.8707C14.2516 13.8228 14.3087 13.7657 14.423 13.6514C14.7726 13.3018 14.9475 13.127 15.1232 13.0127C15.7861 12.5817 16.6407 12.5817 17.3036 13.0127C17.4794 13.127 17.6542 13.3018 18.0038 13.6514L18.1986 13.8462C18.7301 14.3777 18.9958 14.6434 19.1402 14.9288C19.4272 15.4963 19.4272 16.1666 19.1402 16.7342C18.9958 17.0195 18.7301 17.2853 18.1986 17.8167L18.041 17.9743C17.5114 18.504 17.2466 18.7688 16.8865 18.971C16.487 19.1955 15.8665 19.3568 15.4083 19.3554C14.9954 19.3542 14.7132 19.2741 14.1487 19.1139C11.1153 18.2529 8.25295 16.6285 5.86497 14.2405C3.47699 11.8525 1.85252 8.99014 0.991548 5.95675C0.831341 5.3923 0.751237 5.11008 0.750009 4.69713C0.748645 4.23891 0.910007 3.61842 1.13443 3.21891C1.33668 2.85888 1.60149 2.59407 2.13111 2.06445L2.28874 1.90681C2.82019 1.37537 3.08591 1.10965 3.37129 0.965303C3.93885 0.678232 4.60912 0.678232 5.17668 0.965302C5.46206 1.10965 5.72778 1.37537 6.25922 1.90681L6.45409 2.10168C6.8037 2.45129 6.9785 2.62609 7.09279 2.80187C7.52378 3.46476 7.52378 4.31934 7.09278 4.98223C6.9785 5.15801 6.8037 5.33281 6.45409 5.68242C6.33978 5.79673 6.28262 5.85388 6.23478 5.9207C6.06477 6.15813 6.00607 6.50239 6.08779 6.78274C6.11079 6.86163 6.14072 6.92397 6.20059 7.04866Z"
+                                            stroke="#32AFFC" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round"></path>
+                                    </svg>
+
+
+
+                                </div>
+
+                                <div class="d-flex flex-column">
+
+                                    <span class="more-details-offer">
+                                        Phone
+                                    </span>
+                                    <div class="profile-info">
+                                        +971 4 567 8900
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="profile-info d-flex ">
+                                <div class="mx-3">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M12 2C14.5013 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5013 19.2616 12 22M12 2C9.49872 4.73835 8.07725 8.29203 8 12C8.07725 15.708 9.49872 19.2616 12 22M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22M2.50002 9H21.5M2.5 15H21.5"
+                                            stroke="#32AFFC" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round"></path>
+                                    </svg>
+
+
+                                </div>
+
+                                <div class="d-flex flex-column">
+
+                                    <span class="more-details-offer">
+                                        Website
+                                    </span>
+                                    <a class="profile-info d-flex align-items-center" href="{{link}}">
+                                        Visit Partner Site
+                                        <div class="mx-3">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7.5 1.5H10.5V4.5" stroke="#002F70" stroke-linecap="round"
+                                                    stroke-linejoin="round"></path>
+                                                <path d="M5 7L10.5 1.5" stroke="#002F70" stroke-linecap="round"
+                                                    stroke-linejoin="round"></path>
+                                                <path
+                                                    d="M9 6.5V9.5C9 9.76522 8.89464 10.0196 8.70711 10.2071C8.51957 10.3946 8.26522 10.5 8 10.5H2.5C2.23478 10.5 1.98043 10.3946 1.79289 10.2071C1.60536 10.0196 1.5 9.76522 1.5 9.5V4C1.5 3.73478 1.60536 3.48043 1.79289 3.29289C1.98043 3.10536 2.23478 3 2.5 3H5.5"
+                                                    stroke="#002F70" stroke-linecap="round" stroke-linejoin="round">
+                                                </path>
+                                            </svg>
+
+
+
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mt-4">
+            <div class="offer-details">
+                <div class="offer-detail-subtitle">
+                    Eligibility Information
+                </div>
+                <div class="d-flex flex-column my-4">
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M9.19255 15.8577L8.8728 16.2104L9.72456 16.9824L11.4445 15.278L11.104 14.9453L9.70984 16.3274L9.19255 15.8577Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M13.74 12.7711L13.1352 12.8742C12.9688 12.9028 12.7964 12.9166 12.6239 12.9166C11.6933 12.9166 10.826 12.499 10.2437 11.772L9.80352 11.2227L9.36336 11.772C8.78109 12.4999 7.91374 12.9166 6.98314 12.9166C6.84277 12.9166 6.70413 12.9071 6.56983 12.8889L5.98061 12.8083L5.93209 13.401C5.84284 14.4884 5.85324 17.204 7.86261 18.9291C8.38683 19.3797 9.00118 19.7211 9.68916 19.9438L9.86246 20.0001L10.0358 19.9438C10.722 19.722 11.3363 19.3806 11.8614 18.93C13.8777 17.1962 13.8821 14.472 13.7893 13.3811L13.7382 12.7702L13.74 12.7711ZM11.1284 18.0765C10.7619 18.3911 10.3364 18.6389 9.86419 18.813C9.38936 18.638 8.96478 18.3902 8.59825 18.0757C8.09656 17.645 6.99785 16.4259 7.02991 14.0439C8.07056 14.0327 9.05055 13.641 9.80439 12.9478C10.5868 13.667 11.6154 14.0613 12.6976 14.0431C12.7305 16.425 11.6318 17.645 11.1292 18.0765H11.1284Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M9.83199 8.43001C12.1559 8.43001 14.0466 6.53934 14.0466 4.21544C14.0466 1.89153 12.1568 0 9.83199 0C7.50722 0 5.61743 1.89066 5.61743 4.21457C5.61743 6.53847 7.50809 8.42914 9.83199 8.42914V8.43001ZM9.83199 1.38637C11.3917 1.38637 12.6602 2.6549 12.6602 4.21457C12.6602 5.77424 11.3917 7.04277 9.83199 7.04277C8.27232 7.04277 7.0038 5.77424 7.0038 4.21457C7.0038 2.6549 8.27232 1.38637 9.83199 1.38637Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M3.10036 7.29642C4.22505 7.29642 5.13919 6.38141 5.13919 5.25758C5.13919 4.13376 4.22419 3.21875 3.10036 3.21875C1.97653 3.21875 1.06152 4.13376 1.06152 5.25758C1.06152 6.38141 1.97653 7.29642 3.10036 7.29642ZM3.10036 4.60425C3.45995 4.60425 3.75282 4.89713 3.75282 5.25672C3.75282 5.61631 3.45995 5.90918 3.10036 5.90918C2.74077 5.90918 2.4479 5.61631 2.4479 5.25672C2.4479 4.89713 2.74077 4.60425 3.10036 4.60425Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M16.8496 7.29642C17.9743 7.29642 18.8885 6.38141 18.8885 5.25758C18.8885 4.13376 17.9735 3.21875 16.8496 3.21875C15.7258 3.21875 14.8108 4.13376 14.8108 5.25758C14.8108 6.38141 15.7258 7.29642 16.8496 7.29642ZM16.8496 4.60425C17.2092 4.60425 17.5021 4.89713 17.5021 5.25672C17.5021 5.61631 17.2092 5.90918 16.8496 5.90918C16.49 5.90918 16.1972 5.61631 16.1972 5.25672C16.1972 4.89713 16.49 4.60425 16.8496 4.60425Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M2.84717 13.5718V19.6814H4.23872C4.23872 19.6814 4.24046 13.8153 4.24306 13.7139C4.29678 10.9793 6.31394 9.84766 6.31394 9.84766C6.31394 9.84766 2.85061 9.9759 2.84801 13.5709L2.84717 13.5718Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M13.3716 9.84961C13.3716 9.84961 15.3887 10.9804 15.4425 13.7159C15.4442 13.8172 15.4468 19.6833 15.4468 19.6833H16.8384V13.5738C16.8349 9.97872 13.3724 9.85048 13.3724 9.85048L13.3716 9.84961Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M0 11.5249V13.3757H1.39158C1.39158 13.3757 1.39331 11.7684 1.39591 11.667C1.44963 8.93241 3.4668 7.80078 3.4668 7.80078C3.4668 7.80078 0.00346677 7.92902 0.000867328 11.5241L0 11.5249Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M16.2163 7.80273C16.2163 7.80273 18.2335 8.93349 18.2872 11.669C18.2889 11.7704 18.2916 13.3777 18.2916 13.3777H19.6831V11.5269C19.6796 7.93184 16.2172 7.8036 16.2172 7.8036L16.2163 7.80273Z"
+                                    fill="#002F70" />
+                            </svg>
+
+                        </div>
+                        <div class="eligibility-text">
+                            All Dubai Health employees with valid ID
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6 10.6582V16.5826H6.99286C6.99286 16.5826 6.9941 10.832 6.99595 10.7599C7.03416 8.80869 8.47321 8.00195 8.47321 8.00195C8.47321 8.00195 6.00247 8.09378 6 10.6582Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M15.5269 8C15.5269 8 16.9659 8.80673 17.0041 10.7579C17.0054 10.83 17.0072 16.5806 17.0072 16.5806H18.0001V10.6562C17.9976 8.09183 15.5269 8 15.5269 8Z"
+                                    fill="#002F70" />
+                                <path
+                                    d="M12.8933 11.9085H11.1067V10H10V15H11.1067V12.9299H12.8933V15H14V10H12.8933V11.9085Z"
+                                    fill="#002F70" />
+                                <rect x="2.5" y="5.5" width="19" height="13" rx="1.5" stroke="#002F70" />
+                            </svg>
+
+                        </div>
+                        <div class="eligibility-text">
+                            Valid employee badge required
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M8.11874 8.36994H9.44622V9.84071H10.2691V6.28906H9.44622V7.64467H8.11874V6.28906H7.2959V9.84071H8.11874V8.36994Z"
+                                    fill="#002F70" />
+                                <path d="M18.4316 11.2871H16.2883V14.1443H18.4316V11.2871Z" fill="#002F70" />
+                                <path d="M18.4316 16.2891H16.2883V19.1462H18.4316V16.2891Z" fill="#002F70" />
+                                <path
+                                    d="M21.2774 20.5855V10.4747C21.2774 9.35472 20.3657 8.44308 19.2457 8.44308H14.8598V5.78901C14.8563 2.13099 11.3319 2 11.3319 2C11.3319 2 13.3846 3.15077 13.4391 5.93407C13.4409 6.02286 13.4427 17.5279 13.4427 20.5855H11.9903V12.7279H5.58156V20.5855H4.13627C4.13627 17.5209 4.13803 6.02813 4.13979 5.93846C4.19429 3.15516 6.24704 2.0044 6.24704 2.0044C6.24704 2.0044 2.72265 2.13538 2.71914 5.79341V20.5855H2V21.9921H19.8681V22.0026H21.2747V21.9921H22V20.5855H21.2747H21.2774ZM10.5855 20.5855H6.98989V14.1345H10.5855V20.5855ZM19.8708 20.5855H14.8598V9.84967H19.2457C19.5903 9.84967 19.8708 10.1301 19.8708 10.4747V20.5855Z"
+                                    fill="#002F70" />
+                            </svg>
+
+                        </div>
+                        <div class="eligibility-text">
+                            Available at all Dubai Health locations
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div class="validity-period mt-5 w-100 p-5">
+                    <div class="d-flex">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M8.75 2.25V4.05H15.25V2.25H16.75V4.05042C17.3291 4.05192 17.815 4.05863 18.2254 4.0888C18.7662 4.12858 19.2376 4.21217 19.6746 4.41255C20.3727 4.7327 20.9553 5.25045 21.3257 5.90473C21.5627 6.32344 21.6604 6.77547 21.7061 7.27884C21.75 7.76313 21.75 8.35871 21.75 9.08526V16.7147C21.75 17.4413 21.75 18.0369 21.7061 18.5212C21.6604 19.0245 21.5627 19.4766 21.3257 19.8953C20.9553 20.5495 20.3727 21.0673 19.6746 21.3875C19.2376 21.5878 18.7662 21.6714 18.2254 21.7112C17.6975 21.75 17.0445 21.75 16.2292 21.75H7.77076C6.95547 21.75 6.30246 21.75 5.7746 21.7112C5.23375 21.6714 4.76235 21.5878 4.3254 21.3875C3.62725 21.0673 3.04473 20.5495 2.67432 19.8953C2.43727 19.4766 2.33964 19.0245 2.29394 18.5212C2.24998 18.0369 2.24999 17.4413 2.25 16.7147V9.08527C2.24999 8.35871 2.24998 7.76313 2.29394 7.27884C2.33964 6.77547 2.43727 6.32344 2.67432 5.90473C3.04473 5.25045 3.62725 4.7327 4.3254 4.41255C4.76235 4.21217 5.23375 4.12858 5.77461 4.0888C6.18496 4.05863 6.67094 4.05192 7.25 4.05042V2.25H8.75ZM7.25 5.55048C6.68003 5.55202 6.24341 5.55838 5.88461 5.58477C5.42495 5.61857 5.15544 5.68211 4.95066 5.77602C4.51983 5.97358 4.18448 6.28192 3.97965 6.64372C3.88971 6.80257 3.82385 7.01736 3.7878 7.41445C3.75072 7.82293 3.75 8.35019 3.75 9.12V9.45H20.25V9.12C20.25 8.3502 20.2493 7.82293 20.2122 7.41445C20.1761 7.01736 20.1103 6.80257 20.0204 6.64372C19.8155 6.28192 19.4802 5.97358 19.0493 5.77602C18.8446 5.68211 18.5751 5.61857 18.1154 5.58477C17.7566 5.55838 17.32 5.55202 16.75 5.55048V7.35H15.25V5.55H8.75V7.35H7.25V5.55048ZM20.25 10.95H3.75V16.68C3.75 17.4498 3.75072 17.9771 3.7878 18.3855C3.82385 18.7826 3.88971 18.9974 3.97965 19.1563C4.18448 19.5181 4.51983 19.8264 4.95066 20.024C5.15544 20.1179 5.42495 20.1814 5.88461 20.2152C6.35097 20.2495 6.94877 20.25 7.8 20.25H16.2C17.0512 20.25 17.649 20.2495 18.1154 20.2152C18.5751 20.1814 18.8446 20.1179 19.0493 20.024C19.4802 19.8264 19.8155 19.5181 20.0204 19.1563C20.1103 18.9974 20.1761 18.7826 20.2122 18.3855C20.2493 17.9771 20.25 17.4498 20.25 16.68V10.95Z"
+                                fill="#002F70" />
+                            <path
+                                d="M10.4969 19L7 15.6819L7.87423 14.8524L10.4969 17.341L16.1258 12L17 12.8295L10.4969 19Z"
+                                fill="#002F70" />
+                        </svg>
+                        <div class="d-flex flex-column mx-3">
+                            <div class="title mb-4">
+                                Validity Period
+                            </div>
+                            <div class="d-flex">
+                                <div class="d-flex flex-column date">
+                                    <div class="date-title">
+                                        Start Date
+                                    </div>
+                                    <div class="date-value">
+                                        1 January 2025
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column date mx-5">
+                                    <div class="date-title">
+                                        End Date
+                                    </div>
+                                    <div class="date-value">
+                                        10 January 2025
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mt-4">
+            <div class="offer-details">
+                <div class="offer-detail-subtitle">
+                    How to Redeem?
+                </div>
+                <div class="redeem-desc mt-4">
+                    Follow these simple steps to claim your exclusive offer
+                </div>
+                <div class="mt-4">
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-num">
+                            1
+
+                        </div>
+                        <div class="eligibility-text-redeem">
+                            Browse our authorized medical equipment store through the official Dubai Health partner
+                            link.
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-num">
+                            2
+
+                        </div>
+                        <div class="eligibility-text-redeem">
+                            Select your preferred doctor tool (e.g., stethoscope, diagnostic kit, or thermometer).
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-num">
+                            3
+
+                        </div>
+                        <div class="eligibility-text-redeem">
+                            Add a second item of equal or lesser value to your cart.
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-num">
+                            4
+
+                        </div>
+                        <div class="eligibility-text-redeem">
+                            Enter promo code: DHDOCTOR50 at checkout.
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-4 mt-3">
+                        <div class="eligibility-num">
+                            5
+
+                        </div>
+                        <div class="eligibility-text-redeem">
+                            Complete your order and arrange for delivery to your preferred address.
+                        </div>
+                    </div>
+
+                </div>
+                <div class="promo-section p-4 my-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex flex-column">
+                            <div class="promo-title">
+                                Promo Code
+                            </div>
+                            <div class="promo-code">
+                                DH42025
+                            </div>
+                        </div>
+                        <a href="
+                        " class="copy-code-promo ">
+                            <div class="mx-3">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_245_16639)">
+                                        <path
+                                            d="M13.3335 5.33398H6.66683C5.93045 5.33398 5.3335 5.93094 5.3335 6.66732V13.334C5.3335 14.0704 5.93045 14.6673 6.66683 14.6673H13.3335C14.0699 14.6673 14.6668 14.0704 14.6668 13.334V6.66732C14.6668 5.93094 14.0699 5.33398 13.3335 5.33398Z"
+                                            stroke="#004B87" stroke-width="1.33333" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <path
+                                            d="M2.66683 10.6673C1.9335 10.6673 1.3335 10.0673 1.3335 9.33398V2.66732C1.3335 1.93398 1.9335 1.33398 2.66683 1.33398H9.3335C10.0668 1.33398 10.6668 1.93398 10.6668 2.66732"
+                                            stroke="#004B87" stroke-width="1.33333" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_245_16639">
+                                            <rect width="16" height="16" fill="white" />
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+
+                            </div>
+                            Copy Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "dahc-site-map",
+    "libraryId": "291f565a-6108-4ede-a2a3-a2f81022b96c",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-site-map",
+    "solutionShortDescription": "dahc-site-map description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

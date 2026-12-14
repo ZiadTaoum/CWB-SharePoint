@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/.schema.json",
+  "solution": {
+    "name": "survey-wp-client-side-solution",
+    "id": "90572c61-13e0-4306-968d-e50e910209a0",
+    "version": "1.0.0.1",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "survey-wp description"
+      },
+      "longDescription": {
+        "default": "survey-wp description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Form.Read.All"
+      },
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Form.ReadWrite.All"
+      }
+    ],
+    "features": [
+      {
+        "title": "survey-wp Feature",
+        "description": "The feature that activates elements of the survey-wp solution.",
+        "id": "843084e3-1c47-45ed-a628-c24d15a8d41c",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/survey-wp.sppkg"
+  }
+}

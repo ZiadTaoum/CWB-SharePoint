@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-statistics-dashboard-client-side-solution",
+    "id": "4ec0ceb0-8eb3-432f-9c90-781caea5748b",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-statistics-dashboard description"
+      },
+      "longDescription": {
+        "default": "dahc-statistics-dashboard description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-statistics-dashboard Feature",
+        "description": "The feature that activates elements of the dahc-statistics-dashboard solution.",
+        "id": "7a83a978-3312-41e5-b533-59ce9a118b71",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-statistics-dashboard.sppkg"
+  }
+}

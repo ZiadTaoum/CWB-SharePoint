@@ -1,0 +1,74 @@
+<div class="latest-survey-container">
+    <!-- Section Title -->
+    <div class="section-title">
+        <h1 class="hide-ar">Latest Survey</h1>
+        <h1 class="hide-en">أحدث استطلاع</h1>
+        <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+    </div>
+
+    <!-- Top row: Your voice matters + View all -->
+    <div class="d-flex justify-content-between align-items-center" style="align-items: baseline;">
+        <p class="hide-ar">Your Voice Matters</p>
+        <p class="hide-en">رأيك يهمنا</p>
+        <a href="/sites/DubaiHealth/English/SitePages/AllSurveys.aspx"
+            class="view-all-btn d-flex align-items-center hide-ar">
+            View All
+            <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg" alt="" class="arrow-icon" />
+        </a>
+        <a href="/sites/DubaiHealth/Arabic/SitePages/AllSurveys.aspx"
+            class="view-all-btn d-flex align-items-center hide-en">
+            عرض الكل
+            <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg" alt="" class="arrow-icon" />
+        </a>
+    </div>
+
+    <!-- Latest Survey block -->
+
+</div>
+<div class="latest-survey">
+    <h2 class="survey-heading hide-ar">Share your thoughts in a quick survey and earn points !</h2>
+    <h2 class="survey-heading hide-en">شارك بآرائك في استطلاع سريع واكسب !</h2>
+
+    <div class="survey-list">
+        <!-- Repeat survey card for each item -->
+        {{items}}
+        <!-- End survey card -->
+    </div>
+</div>
+<a href="{{Link}}" class="survey-card-link" target="{{target}}" rel="{{rel}}" data-interception="off">
+    <div class="survey-card" role="article" aria-label="{{Title}}">
+        <!-- Card Top -->
+        <div class="card-top">
+            <div class="card-title">{{Title}}</div>
+        </div>
+
+        <!-- Card Bottom -->
+        <div class="card-bottom">
+            <!-- Points block (hidden if IsExternal) -->
+            <div class="bottom-left">
+                <svg class="star-icon" width="16" height="16" viewBox="0 0 19 19" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10.0453 0.855145L12.3554 5.75975C12.4403 5.94502 12.612 6.07574 12.8132 6.10827L17.9788 6.89476C18.2123 6.94004 18.402 7.11009 18.4724 7.33729C18.5429 7.56449 18.4827 7.81203 18.3157 7.98148L14.5779 11.7992C14.4336 11.9488 14.3687 12.158 14.403 12.3631L15.2854 17.7538C15.3336 17.9855 15.2443 18.2243 15.056 18.3677C14.8677 18.511 14.6138 18.5335 14.4032 18.4254L9.78297 15.8803C9.60696 15.7827 9.3931 15.7827 9.21709 15.8803L4.59686 18.4254C4.3863 18.5335 4.13238 18.511 3.94406 18.3677C3.75574 18.2243 3.6665 17.9855 3.71464 17.7538L4.59702 12.3631C4.63135 12.158 4.56648 11.9488 4.42215 11.7992L0.684313 7.98148C0.517388 7.81202 0.457184 7.56449 0.527636 7.3373C0.598088 7.1101 0.787778 6.94006 1.02129 6.89478L6.18686 6.10827C6.38805 6.07574 6.55976 5.94502 6.64467 5.75976L8.95478 0.855145C9.0502 0.63926 9.264 0.5 9.50003 0.5C9.73606 0.5 9.94986 0.63926 10.0453 0.855145Z"
+                        fill="#F6AB27" />
+                </svg>
+                <div class="points-block">
+                    <strong class="points-value">{{Points}}</strong>
+                    <span class="points-label">{{pointsLabel}}</span>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bottom-right">
+                <span class="cta-text">{{startSurvey}}</span>
+                <svg width="10" height="12" viewBox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    class="cta-chevron">
+                    <path d="M1 1L6 6L1 11" stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</a>

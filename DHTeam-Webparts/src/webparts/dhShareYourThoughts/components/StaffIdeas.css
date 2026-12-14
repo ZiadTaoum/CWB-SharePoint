@@ -1,0 +1,52 @@
+/* Default state - custom border and box-shadow (for ideaTextarea) */
+[class*="ideaTextarea"] .ms-TextField-fieldGroup {
+    border: 1px solid #CCD6E0 !important;
+    box-shadow: 0px 4px 25px 0px #99ADC226 !important;
+}
+
+/* Focused state - slightly darker border (for ideaTextarea) */
+[class*="ideaTextarea"] .ms-TextField-fieldGroup:focus-within,
+[class*="ideaTextarea"] .ms-TextField-fieldGroup.is-focused {
+    border: 1px solid #A0B5C8 !important;
+    box-shadow: 0px 4px 25px 0px #99ADC226 !important;
+}
+
+/* Remove any default focus outline/border from Fluent UI (for ideaTextarea) */
+[class*="ideaTextarea"] .ms-TextField-fieldGroup::after {
+    display: none !important;
+}
+
+[class*="ideaTextarea"] .ms-TextField-fieldGroup:focus-within::after {
+    display: none !important;
+}
+
+/* Remove default green border on focus (for ideaTextarea) */
+[class*="ideaTextarea"] .ms-TextField-field:focus {
+    border: none !important;
+}
+
+.TypeLabel {
+  color: #002F70 ;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.CategoryLabel {
+  color: #002F70 ;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.ThoughtLabel {
+  color: #002F70 ;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 2rem;
+}
+
+.characterCounter{
+  color: #002F70 ;
+  font-size: 14px;
+  font-weight: 400;
+
+}

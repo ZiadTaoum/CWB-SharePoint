@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-my-courses-client-side-solution",
+    "id": "4b535253-0bd5-48f9-a5e9-5a39e00e4a99",
+    "version": "1.0.0.3",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-my-courses description"
+      },
+      "longDescription": {
+        "default": "dahc-my-courses description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-my-courses Feature",
+        "description": "The feature that activates elements of the dahc-my-courses solution.",
+        "id": "428118eb-6192-4483-93f0-f731d932013d",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-my-courses.sppkg"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-my-courses-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dahcMyCourses/DahcMyCoursesWebPart.js",
+          "manifest": "./src/webparts/dahcMyCourses/DahcMyCoursesWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DahcMyCoursesWebPartStrings": "lib/webparts/dahcMyCourses/loc/{locale}.js"
+  }
+}

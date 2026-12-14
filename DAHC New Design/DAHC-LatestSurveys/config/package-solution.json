@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-latest-surveys-client-side-solution",
+    "id": "b0ffcc81-ec5e-4d39-8e6a-c2229d6f92b9",
+    "version": "1.0.0.6",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-latest-surveys description"
+      },
+      "longDescription": {
+        "default": "dahc-latest-surveys description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-latest-surveys Feature",
+        "description": "The feature that activates elements of the dahc-latest-surveys solution.",
+        "id": "ae351478-2aae-48e8-a1a9-9501624126cd",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-latest-surveys.sppkg"
+  }
+}

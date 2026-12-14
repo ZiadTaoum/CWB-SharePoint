@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/Lists/DemoList/AllItems.aspx",
+      "formCustomizer": {
+        "componentId": "22ac1e38-0418-4c36-a900-0321db47d699",
+        "properties": {
+          "sampleText": "Hello from local workbench!"
+        }
+      }
+    },
+    "newForm": {
+      "pageUrl": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/Lists/DemoList/AllItems.aspx",
+      "formCustomizer": {
+        "componentId": "22ac1e38-0418-4c36-a900-0321db47d699",
+        "properties": { "sampleText": "New Form" }
+      }
+    },
+    "editForm": {
+      "pageUrl": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/Lists/DemoList/AllItems.aspx?id=1",
+      "formCustomizer": {
+        "componentId": "22ac1e38-0418-4c36-a900-0321db47d699",
+        "properties": { "sampleText": "Edit Form" }
+      }
+    },
+    "viewForm": {
+      "pageUrl": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/Lists/DemoList/AllItems.aspx?id=1&view=display",
+      "formCustomizer": {
+        "componentId": "22ac1e38-0418-4c36-a900-0321db47d699",
+        "properties": { "sampleText": "View Form" }
+      }
+    }
+  }
+}

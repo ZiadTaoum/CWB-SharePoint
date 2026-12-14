@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "dahc-contactus",
+    "libraryId": "0b2a3898-0bcb-490c-b722-1e2ebbb5e2e0",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-contactus",
+    "solutionShortDescription": "dahc-contactus description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

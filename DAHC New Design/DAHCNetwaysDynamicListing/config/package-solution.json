@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dynamic-listing-client-side-solution",
+    "id": "51407b52-f4ae-475a-abd4-d599f3469133",
+    "version": "1.0.1.16",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dynamic-listing description"
+      },
+      "longDescription": {
+        "default": "dynamic-listing description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dynamic-listing Feature",
+        "description": "The feature that activates elements of the dynamic-listing solution.",
+        "id": "9ed4ca2d-466a-4521-a073-189f436a8975",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dynamic-listing.sppkg"
+  }
+}

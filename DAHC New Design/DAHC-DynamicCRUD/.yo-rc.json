@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "dynamic-crud",
+    "libraryId": "a6079f96-e837-4ef1-abe7-40dcd53f0e96",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "DynamicCRUD",
+    "solutionShortDescription": "DynamicCRUD description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

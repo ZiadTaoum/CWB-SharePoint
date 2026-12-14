@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "flow-trigger-client-side-solution",
+    "id": "dccf4dce-5938-475c-8d0d-416fceef7cf5",
+    "version": "1.0.0.1",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Flow Trigger - List View Command Set to trigger Power Automate flows"
+      },
+      "longDescription": {
+        "default": "A list view customizer that adds a command to trigger Power Automate flows for selected list items"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "List View Command Set - Flow Trigger",
+        "description": "Deploys a custom action with ClientSideComponentId association",
+        "id": "dccf4dce-5938-475c-8d0d-416fceef7cf6",
+        "version": "1.0.0.0",
+        "assets": {
+          "elementManifests": [
+            "elements.xml",
+            "ClientSideInstance.xml"
+          ]
+        }
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/flow-trigger.sppkg"
+  }
+}
+

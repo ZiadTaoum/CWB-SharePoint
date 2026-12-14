@@ -1,0 +1,50 @@
+https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/admin/ManageCareer/_api/web/lists/getByTitle('Vacancies')/items?$top=1:
+
+{
+  "odata.metadata": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/admin/ManageCareer/_api/$metadata#SP.ListData.VacanciesListItems",
+  "odata.nextLink": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/admin/ManageCareer/_api/web/lists/getByTitle(%27Vacancies%27)/items?%24skiptoken=Paged%3dTRUE%26p_ID%3d17&%24top=1",
+  "value": [
+    {
+      "odata.type": "SP.Data.VacanciesListItem",
+      "odata.id": "10205cac-885e-4493-a2e3-a6be89ced9a1",
+      "odata.etag": "\"10\"",
+      "odata.editLink": "Web/Lists(guid'e5bdb0a2-04ad-4a4a-8058-f1972abaa41c')/Items(17)",
+      "FileSystemObjectType": 0,
+      "Id": 17,
+      "ServerRedirectedEmbedUri": null,
+      "ServerRedirectedEmbedUrl": "",
+      "ContentTypeId": "0x01008E0CE0BD5A2D884EAC03A8F6B201F1A2",
+      "Title": "JobTitle1",
+      "OData__ColorTag": null,
+      "ComplianceAssetId": null,
+      "ArabicTitle": null,
+      "StartDate": "2026-03-02T20:00:00Z",
+      "ClosingDate": "2026-02-23T20:00:00Z",
+      "PostedBy": "Ziad Youssef Taoum",
+      "Applicants": null,
+      "History": null,
+      "QualificationId": 3,
+      "SectorId": 7,
+      "EvaluationId": 1,
+      "CategoryId": 2,
+      "DepartmentId": 2,
+      "GradeId": 1,
+      "NationalityId": 1,
+      "JobPurpose": "\u003Cdiv class=\"ExternalClassD4ED00D9832041ED9C584466F87C9428\"\u003E\u003Cp\u003E\u003Cstrong style=\"margin&#58;0px;color&#58;rgb(0, 0, 0);font-family&#58;&quot;Open Sans&quot;, Arial, sans-serif;text-align&#58;justify;background-color&#58;rgb(255, 255, 255);\"\u003ELorem Ipsum\u003C/strong\u003E\u003Cspan style=\"color&#58;rgb(0, 0, 0);font-family&#58;&quot;Open Sans&quot;, Arial, sans-serif;text-align&#58;justify;background-color&#58;rgb(255, 255, 255);display&#58;inline !important;\"\u003E\u003Cspan\u003E&#160;\u003C/span\u003Eis simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\u003C/span\u003E\u003C/p\u003E\u003C/div\u003E",
+      "Experience": "4 Years",
+      "JobTitleId": 1,
+      "JobAttachmentsId": 13,
+      "Location": null,
+      "IsActive": true,
+      "Status": "Open",
+      "ID": 17,
+      "Modified": "2026-03-03T13:50:51Z",
+      "Created": "2026-02-24T11:39:13Z",
+      "AuthorId": 14,
+      "EditorId": 14,
+      "OData__UIVersionString": "10.0",
+      "Attachments": false,
+      "GUID": "41556ac7-051b-4a54-ba06-be9c0ccacd07"
+    }
+  ]
+}

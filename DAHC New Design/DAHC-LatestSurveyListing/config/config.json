@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-latest-surveys-listing-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dahcLatestSurveysListing/DahcLatestSurveysListingWebPart.js",
+          "manifest": "./src/webparts/dahcLatestSurveysListing/DahcLatestSurveysListingWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DahcLatestSurveysListingWebPartStrings": "lib/webparts/dahcLatestSurveysListing/loc/{locale}.js"
+  }
+}

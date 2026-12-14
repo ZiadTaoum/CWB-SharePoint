@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://neweratechnology.sharepoint.com/sites/ZiadFirstSite/SitePages/DAHC-NewDesign.aspx",
+      "customActions": {
+        "c2ac8037-7b38-48cd-8efe-8d4b542546e1": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "testMessage": "Test message"
+          }
+        }
+      }
+    },
+    "notificationCenter": {
+      "pageUrl": "https://neweratechnology.sharepoint.com/sites/ZiadFirstSite/SitePages/DAHC-NewDesign.aspx",
+      "customActions": {
+        "c2ac8037-7b38-48cd-8efe-8d4b542546e1": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "testMessage": "Test message"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@microsoft/generator-sharepoint": "^1.20.0",
+    "@pnp/nodejs": "^4.16.0"
+  }
+}

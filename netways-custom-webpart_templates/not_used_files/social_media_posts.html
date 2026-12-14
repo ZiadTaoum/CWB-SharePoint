@@ -1,0 +1,73 @@
+<div class="">
+    <div class="social-media-posts-container">
+        <div class="section-title">
+            <h1 class="hide-ar">Social Media Posts</h1>
+            <h1 class="hide-en">منشورات وسائل التواصل الاجتماعي</h1>
+            <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+            </svg>
+
+        </div>
+
+
+        <div class="d-flex justify-content-between align-items-center" style=" align-items: baseline !important;">
+            <p class="hide-ar">Stay Connected, See What We’re Sharing Online</p>
+            <p class="hide-en">ابقَ متواصلًا، شاهد ما ننشره على الإنترنت</p>
+            <a href="" class="view-all-btn d-flex align-items-center hide-en"> عرض الكل
+                <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg" style="transform: rotateY('180deg');" alt="">
+            </a>
+            <a href="" class="view-all-btn d-flex align-items-center hide-ar">View All
+                <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg"  alt="">
+            </a>
+        </div>
+        <div class="social-media-posts-container">
+
+            <div class="social-media-posts">
+
+                {{Item}}<div class="social-media-card">
+                    <div class="social-media-image">
+                        <img src="{{Image}}" alt="Hind Bint Maktoum College of Nursing and Midwifery">
+                    </div>
+                    <div class="social-media-content">
+                        <div class="social-media-platform">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M2.08334 10C2.08334 6.26837 2.08334 4.40171 3.2425 3.24254C4.40167 2.08337 6.2675 2.08337 10 2.08337C13.7317 2.08337 15.5983 2.08337 16.7575 3.24254C17.9167 4.40171 17.9167 6.26754 17.9167 10C17.9167 13.7317 17.9167 15.5984 16.7575 16.7575C15.5983 17.9167 13.7325 17.9167 10 17.9167C6.26834 17.9167 4.40167 17.9167 3.2425 16.7575C2.08334 15.5984 2.08334 13.7325 2.08334 10Z"
+                                    stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path
+                                    d="M14.59 5.41675H14.5817M13.75 10.0001C13.75 10.9946 13.3549 11.9485 12.6516 12.6517C11.9484 13.355 10.9946 13.7501 10 13.7501C9.00544 13.7501 8.05161 13.355 7.34835 12.6517C6.64509 11.9485 6.25 10.9946 6.25 10.0001C6.25 9.00552 6.64509 8.05169 7.34835 7.34843C8.05161 6.64517 9.00544 6.25008 10 6.25008C10.9946 6.25008 11.9484 6.64517 12.6516 7.34843C13.3549 8.05169 13.75 9.00552 13.75 10.0001Z"
+                                    stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span class="hide-en">
+                                {{SocialMediaAr}}
+                            </span>
+                            <span class="hide-ar">
+                                {{SocialMedia}}
+                            </span>
+
+                        </div>
+                        <p class="social-media-description hide-ar">
+                            {{Description}}
+                        </p>
+                        <p class="social-media-description hide-en">
+                            {{ArabicDescription}}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="social-media-date">{{Date}}</div>
+                            <a href="{{Link}} " class="social-media-view-post hide-ar">View Post <i
+                                    class="fa fa-chevron-right" style="color: #002F70; "></i></a>
+                            <a href="{{Link}} " class="social-media-view-post hide-en">عرض المنشور <i
+                                    class="fa fa-chevron-left" style="color: #002F70; "></i></a>
+                        </div>
+                    </div>
+                </div>{{/Item}}
+
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+.imagePickerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.dropdown {
+  min-width: 220px;
+}
+
+.preview {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid "[theme:neutralLight, default:#d0d0d0]";
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.message {
+  color: "[theme:neutralSecondary, default:#666666]";
+}
+
+.error {
+  color: "[theme:errorText, default:#a4262c]";
+}

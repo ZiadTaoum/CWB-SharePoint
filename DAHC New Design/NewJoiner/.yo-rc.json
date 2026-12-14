@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "new-joiner",
+    "libraryId": "b64860b5-579d-4e92-afe8-9a19e01e7b01",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "new-joiner",
+    "solutionShortDescription": "new-joiner description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

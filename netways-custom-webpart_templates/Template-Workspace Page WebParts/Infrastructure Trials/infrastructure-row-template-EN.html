@@ -1,0 +1,72 @@
+<div class="infrastructure-listing-container">
+    <!-- Advanced Filters Section -->
+    <div class="infrastructure-filters-panel">
+        <button class="filters-toggle-btn" id="infrastructureFiltersToggle">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.5 5.83333H17.5M5.83333 10H14.1667M8.33333 14.1667H11.6667" stroke="#002F70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Filter Infrastructure</span>
+            <svg class="chevron-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        
+        <div class="filters-dropdown" id="infrastructureFiltersContent">
+            <div class="filters-accordion">
+                <!-- Facility Type Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="facilityType">
+                        <span>Facility Type</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="facilityTypeContent">
+                        <div class="checkbox-list" id="facilityTypeList"></div>
+                    </div>
+                </div>
+                
+                <!-- Location Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="location">
+                        <span>Location</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="locationContent">
+                        <div class="checkbox-list" id="locationCheckboxList"></div>
+                    </div>
+                </div>
+                
+                <!-- Access Restrictions Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="accessRestrictions">
+                        <span>Access Restrictions</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="accessRestrictionsContent">
+                        <div class="checkbox-list" id="accessCheckboxList"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filters-footer">
+                <button class="btn-clear-filters" id="clearInfrastructureFiltersBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Clear All Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Infrastructure Grid -->
+    <div class="infrastructure-grid">
+        {{items}}
+    </div>
+</div>
+

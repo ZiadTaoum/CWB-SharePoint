@@ -1,0 +1,109 @@
+/* =========================================================
+   DHC Side Nav (SCOPED)
+   Scope leaks are prevented by targeting body.dhc-sidenav-scope
+   for all SharePoint global selectors.
+   ========================================================= */
+
+/* ---------- Side nav column (module-scoped) ---------- */
+.wrapper {
+  width: 100%;
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+
+.card {
+  background: #ECF2F5;
+  border-radius: 12px;
+  padding: 10px;
+  margin-inline-start: 1rem; /* logical: left in LTR, right in RTL */
+}
+
+/* Left (EN) / Right (AR) fixed columns */
+.layoutWrapper      { flex: 0 0 260px; display: block; margin-inline-end: 20px; }
+.layoutWrapperRight { flex: 0 0 260px; display: block; margin-inline-start: 20px; }
+
+/* ---------- Nav list ---------- */
+.list { margin: 0; padding: 0; list-style: none; }
+
+.item + .item { border-top: 1px solid rgba(0, 47, 112, 0.08); }
+
+.link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  color: #002F70;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  text-align: start; /* logical */
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.link:hover { background: #fff; color: #002F70; }
+
+.active {
+  background: #fff;
+  color: #002F70;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.06);
+}
+
+.group { margin: 4px 0 8px; padding-inline-start: 8px; } /* logical */
+.group .item + .item { border-top: none; }
+.groupBtn { display: flex; align-items: center; justify-content: space-between; }
+.chev { opacity: .5; font-size: 12px; }
+.expanded .chev { transform: rotate(90deg); }
+
+/* =========================================================
+   Canvas behavior (SCOPED to body.dhc-sidenav-scope)
+   ========================================================= */
+
+/* Base layout for CanvasZone on target pages only */
+:global(.dhc-sidenav-scope [data-automation-id="CanvasZone"]) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;         /* default: normal SP wrapping */
+  align-items: stretch;    /* equal height per row */
+  overflow: visible;
+}
+
+/* RTL → nav on right, single row (content shrinks) */
+:global(html[dir="rtl"] .dhc-sidenav-scope [data-automation-id="CanvasZone"]) {
+  flex-direction: row-reverse !important;
+  flex-wrap: nowrap;
+}
+
+/* Section containers fill remaining space and can shrink */
+:global(.dhc-sidenav-scope [data-automation-id="CanvasZone-SectionContainer"]) {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 0%;   /* 0% basis helps distribute space evenly */
+  min-width: 0;
+}
+
+/* Make inner wrappers stretch and avoid overflow */
+:global(.dhc-sidenav-scope [data-automation-id="CanvasSection"]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+:global(.dhc-sidenav-scope [data-automation-id="CanvasControl"]),
+:global(.dhc-sidenav-scope .ControlZone--control),
+:global(.dhc-sidenav-scope .ms-SPLegacyFabricBlock) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- Small screens: stack (prevents squeeze) ---------- */
+@media (max-width: 992px) {
+  :global(html[dir="rtl"] .dhc-sidenav-scope [data-automation-id="CanvasZone"]) {
+    flex-wrap: wrap; /* allow wrapping on narrow viewports */
+  }
+}

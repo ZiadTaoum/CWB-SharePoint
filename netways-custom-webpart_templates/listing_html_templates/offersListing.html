@@ -1,0 +1,78 @@
+<div class="hide-ar">
+    <div class="section-title">
+        <h1> Offers!</h1>
+        <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <p>Wellness Program Discount</p>
+    </div>
+</div>
+<div class="hide-en">
+    <div class="section-title">
+        <h1> العروضات</h1>
+        <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <p>خصم برنامج العافية</p>
+    </div>
+</div>
+<div class="row mt-4 custom-container-listing">
+    {{items}}
+</div>
+<!-----English, Arabic-->
+
+<div class="col-lg-4  col-md-6 col-12 mt-3">
+    <div class="offers-card-list h-100 d-flex flex-column" style="max-height:600px;">
+        <img src="{{Image}}" alt="{{Title}}" srcset="">
+        <div class="offers-body   gap-4  d-flex flex-column h-100 p-4  justify-content-between ">
+            <div class="d-flex align-items-center gap-4">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.21491 12.5621H4.76562V17.3156H7.21491V12.5621Z" stroke="#233871" stroke-width="1.2"
+                        stroke-miterlimit="10" />
+                    <path
+                        d="M15.2028 15.7915C17.0968 15.7915 18.6322 12.8574 18.6322 9.23794C18.6322 5.61851 17.0968 2.68439 15.2028 2.68439C13.3088 2.68439 11.7734 5.61851 11.7734 9.23794C11.7734 12.8574 13.3088 15.7915 15.2028 15.7915Z"
+                        stroke="#233871" stroke-width="1.2" stroke-miterlimit="10" />
+                    <path
+                        d="M14.9473 15.7914L8.16719 12.5621H4.69231C2.85629 12.5621 1.36719 11.0739 1.36719 9.23694C1.36719 7.39997 2.85534 5.91182 4.69231 5.91182H8.16719L14.9473 2.68243"
+                        stroke="#233871" stroke-width="1.2" stroke-miterlimit="10" />
+                    <path
+                        d="M12.3135 7.30429H13.9542C15.1229 7.30429 16.0718 8.25311 16.0718 9.42183C16.0718 10.5905 15.1229 11.5394 13.9542 11.5394H12.3135C12.0992 11.5394 11.9258 11.3659 11.9258 11.1517V7.69102C11.9258 7.4768 12.0992 7.30334 12.3135 7.30334V7.30429Z"
+                        stroke="#233871" stroke-width="1.2" stroke-miterlimit="10" />
+                </svg>
+                <div class="offer-title-l hide-ar">
+                    {{SubTitle}}
+                </div>
+                <div class="offer-title-l hide-en" style="text-align: right;">
+                    {{Arabic_SubTitle}}
+                </div>
+            </div>
+            <div class="offers-desc hide-ar">
+                {{Description}}
+            </div>
+            <div class="offers-desc hide-en" style="text-align: right;">
+                {{Arabic_Description}}
+            </div>
+
+            <div class="d-flex justify-content-between w-100 align-items-center mt-auto mb-0 ">
+                <div class="news-card-date" style="width: fit-content;">{{Date_date}}</div>
+
+                <a href="../../English/SitePages/offerDetails.aspx?CustomID={{ID}}&English_Title={{Title}}&Parent_Page=AllOffers&Parent_Label=All Offers"
+                    class="news-learn-more hide-ar">
+                    Learn more <i class="fa fa-chevron-right" style="color: #002F70;
+                        "></i>
+                </a>
+                <a href="../../Arabic/SitePages/OfferDetails.aspx?CustomID={{ID}}&English_Title={{Arabic_Title}}&Parent_Page=AllOffers&Parent_Label=جميع العروضات"
+                    class="news-learn-more hide-en">
+                    عرض المزيد <i class="fa fa-chevron-right" style="color: #002F70;
+                        transform: rotateY(180deg);"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

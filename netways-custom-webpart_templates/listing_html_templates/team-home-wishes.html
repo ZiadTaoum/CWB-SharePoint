@@ -1,0 +1,172 @@
+<script>
+    async function updateBirthdayTemplate(id) {
+        const siteUrl = "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English";
+        const listName = "Team Celebrations";
+        const itemId = id;
+
+        const templateValue = `
+<div style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #dddddd;">
+    <tr>
+      <td align="center" style="padding: 40px 0 20px 0; background-color: #0078d4;">
+        <h1 style="color: #ffffff; margin: 0; font-size: 28px; text-transform: uppercase; letter-spacing: 2px;">Happy Birthday!</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding: 40px 30px;">
+        <p style="font-size: 18px; color: #333333; line-height: 1.6; margin-bottom: 20px;">Hi Team,</p>
+        <p style="font-size: 16px; color: #555555; line-height: 1.6;">
+          Today is a special day! Please join us in wishing a very <strong>Happy Birthday</strong> to our colleague. 
+          We hope your day is filled with joy, laughter, and plenty of cake! 🎂
+        </p>
+        <p style="font-size: 16px; color: #555555; line-height: 1.6;">
+          Wishing you a fantastic year ahead filled with great accomplishments and happiness.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding: 0 30px 40px 30px;">
+        <hr style="border: 0; border-top: 1px solid #eeeeee; margin-bottom: 20px;">
+        <p style="font-size: 14px; color: #888888; margin: 0;">
+          Best Regards,<br>
+          <strong>Team Celebrations</strong><br>
+          Dubai Health
+        </p>
+      </td>
+    </tr>
+  </table>
+</div>`;
+
+        try {
+            // --- STEP 1: GET THE REQUEST DIGEST ---
+            const digestResponse = await fetch(`${siteUrl}/_api/contextinfo`, {
+                method: "POST",
+                headers: { "Accept": "application/json;odata=verbose" }
+            });
+            const digestData = await digestResponse.json();
+            const requestDigest = digestData.d.GetContextWebInformation.FormDigestValue;
+
+            // --- STEP 2: UPDATE THE ITEM ---
+            const url = `${siteUrl}/_api/web/lists/getByTitle('${listName}')/items(${itemId})`;
+
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json;odata=verbose",
+                    "Content-Type": "application/json;odata=verbose",
+                    "X-HTTP-Method": "MERGE", // Tells SharePoint to update only specified fields
+                    "IF-MATCH": "*",           // Overwrite regardless of version
+                    "X-RequestDigest": requestDigest
+                },
+                body: JSON.stringify({
+                    "__metadata": { "type": "SP.Data.Team_x0020_CelebrationsListItem" },
+                    "SendWishesEmail": templateValue,
+                    "SendEmail": true
+                })
+            });
+
+            if (response.ok) {
+                console.log("✅ Success: Birthday template and SendEmail flag updated!");
+            } else {
+                const errorData = await response.json();
+                console.error("❌ Error updating item:", errorData);
+            }
+        } catch (err) {
+            console.error("❌ Critical Error:", err);
+        }
+    }
+    function initCelebrateGallery() {
+        var $carousel = $('#TeamCelebration');
+        if (!$carousel.length) return;
+
+        // Detect RTL / LTR
+        var isRTL = $('html').attr('lang') === 'ar' ||
+            $('html').attr('dir') === 'rtl' ||
+            $('body').css('direction') === 'rtl';
+
+        // Initialize Owl Carousel
+        $carousel.owlCarousel({
+            loop: false,
+            margin: 10,
+            nav: false,
+            dots: false,
+            rtl: isRTL,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 2 },
+                1000: { items: 5 }
+            }
+        });
+
+        var $prevBtn = $('#prevBtnCel');
+        var $nextBtn = $('#nextBtnCel');
+
+        // Enable both by default
+        $prevBtn.prop('disabled', false);
+        $nextBtn.prop('disabled', false);
+
+        // Get Owl instance
+        var owl = $carousel.data('owl.carousel');
+
+        // Update disabled state for arrows
+        function updateButtons() {
+            var current = owl.current();
+            var total = owl.items().length - owl.settings.items;
+
+            if (isRTL) {
+                // RTL reversed behavior
+                $prevBtn.prop("disabled", current === total);
+                $nextBtn.prop("disabled", current === 0);
+            } else {
+                $prevBtn.prop("disabled", current === 0);
+                $nextBtn.prop("disabled", current === total);
+            }
+        }
+
+        // Initial update
+        updateButtons();
+
+        // Prev click
+        $prevBtn.off('click').on('click', function (e) {
+            e.preventDefault();
+            if ($(this).prop("disabled")) return;
+
+            $carousel.trigger(isRTL ? 'next.owl.carousel' : 'prev.owl.carousel');
+        });
+
+        // Next click
+        $nextBtn.off('click').on('click', function (e) {
+            e.preventDefault();
+            if ($(this).prop("disabled")) return;
+
+            $carousel.trigger(isRTL ? 'prev.owl.carousel' : 'next.owl.carousel');
+        });
+
+        // Update buttons after carousel slides
+        $carousel.on("changed.owl.carousel", function () {
+            updateButtons();
+        });
+    }
+
+    // Initialize on DOM ready
+    $(document).ready(function () {
+        initCelebrateGallery();
+    });
+5
+
+</script>
+<div class="item">
+    <div class="celebrate-card d-flex flex-column">
+        <div class="celebration-image">
+            <img src="{{Image}}" alt="" class="celebrate-img">
+        </div>
+        <p class="celebrate-title">{{CelebrationTitle}}</p>
+        <p class="user-celeb-name">{{Name}}</p>
+        <div class="department">{{Department}}</div>
+        <div class="position">{{Position}}</div>
+        <a role="button" type="button" onclick="updateBirthdayTemplate({{Id}})" class="send-wishes">
+            <img src="../../Assets/DubaiHealth/images/gift.svg" alt="" class="gift mx-2">
+            Send a birthday wishes
+        </a>
+    </div>
+</div>

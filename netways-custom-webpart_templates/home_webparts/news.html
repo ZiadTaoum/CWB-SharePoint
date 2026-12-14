@@ -1,0 +1,107 @@
+<div class="news-section">
+    <div class="news-header">
+        <div class="section-title">
+            <h1 class="hide-ar">News</h1>
+            <h1 class="hide-en">الاخبار</h1>
+            <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+            </svg>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center" style="align-items: baseline;">
+            <p class="hide-ar">Innovating Care, Empowering Lives</p>
+            <p class="hide-en">نبدع في الرعاية، ونمكّن الحياة</p>
+            <a href="/sites/DubaiHealth/English/SitePages/AllNews.aspx" class="view-all-btn hide-ar"
+                style="color: white;">
+                View All <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg" alt="" />
+            </a>
+            <a href="/sites/DubaiHealth/Arabic/SitePages/AllNews.aspx" class="view-all-btn hide-en"
+                style="color: white;">
+                عرض الكل <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg" alt=""
+                    style="transform: rotateY(180deg);" />
+            </a>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-start mt-3"
+            style="align-items: baseline; margin-bottom: 3.5rem;">
+            <div class="news-tabs d-flex flex-wrap">
+                <!-- Tabs go here -->
+                <button class="news-tab active">
+                    <span class="hide-ar">All</span>
+                    <span class="hide-en">الكل</span>
+                </button>
+                <button class="news-tab">
+                    <span class="hide-ar">Category 1</span>
+                    <span class="hide-en">الفئة ١</span>
+                </button>
+            </div>
+
+            <div class="d-flex flex-column news-fitler position-relative">
+                <div class="align-items-center d-flex flex-column gap-4 news-filter-box news-sort-filter p-3">
+                    <button class="btn btn-sm btn-outline-primary w-100 sort-button">
+                        <span class="hide-ar">Sort by Oldest</span>
+                        <span class="hide-en">ترتيب من الأقدم</span>
+                    </button>
+                    <input type="text" class="form-control form-control-sm sort-input" placeholder="Search by title" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<!-- Carousel Container -->
+<div class="custom-carousel-container mt-4">
+    <div class="custom-carousel-wrapper"
+        style="position: relative; width: 100%; border-radius: 16px; box-shadow: 0px 4px 12px 0px #99ADC226;">
+        {{items}}
+
+
+    </div>
+</div>
+<!-- One News Item -->
+<div class="custom-carousel-slide" style="position: relative; width: 100%;">
+    <div class="news-card">
+        <div class="news-card-image">
+            <img src="{{Image}}" alt="News Title" class="d-block w-100" style="border-radius: 12px;" />
+        </div>
+        <div class="mx-4 d-flex flex-column" style="padding: 1rem; margin-top: 1rem;">
+
+            <div class="d-flex justify-content-end" style="margin: 0.5rem 0;">
+                <!-- SocialComponent placeholder -->
+                <div class="social-placeholder"> {{socialComponent}}</div>
+            </div>
+
+            <h2 class="news-card-title hide-ar">{{English_Title}}</h2>
+            <h2 class="news-card-title hide-en">{{Arabic_Title}}</h2>
+
+            <div class="news-card-description hide-ar">{{English_Description}}</div>
+            <div class="ar-news-card-description hide-en">{{Arabic_Description}}</div>
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="news-card-date">{{date_date}}</div>
+                <div lass="carousel-dots-container"> {{dots}}</div>
+
+
+                <a href="/sites/DubaiHealth/English/SitePages/NewsDetails.aspx?CustomID={{ID}}"
+                    class="news-learn-more hide-ar">
+                    Learn More <i class="fa fa-chevron-right" style="color: #002F70;"></i>
+                </a>
+                <a href="/sites/DubaiHealth/English/SitePages/NewsDetails.aspx?CustomID={{ID}}"
+                    class="news-learn-more hide-en">
+                    عرض المزيد <i class="fa fa-chevron-right" style="color: #002F70; transform: rotateY(180deg);"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- /One News Item -->
+ 
+<div class="no-items-found d-flex flex-column gap-5 p-4 align-items-center w-100 h-100 justify-content-center">
+    <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/warning.png" alt=" ">
+
+    <div class="agenda-title hide-ar" style="font-size: 2rem; font-weight: 700;">No Items Found</div>
+    <div class="agenda-title hide-en" style="font-size: 2rem; font-weight: 700;">لا يوجد عناصر</div>
+
+</div>

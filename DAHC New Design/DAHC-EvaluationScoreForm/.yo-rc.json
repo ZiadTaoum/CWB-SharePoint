@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "dahc-evaluation-score-form",
+    "libraryId": "08dd2776-dfb6-45dc-9aa0-0a57560491b3",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-evaluation-score-form",
+    "solutionShortDescription": "dahc-evaluation-score-form description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

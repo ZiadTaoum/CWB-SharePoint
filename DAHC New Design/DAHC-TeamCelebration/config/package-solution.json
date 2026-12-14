@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-team-celebration-client-side-solution",
+    "id": "bff46a72-79a3-4424-863f-6afda59a28ee",
+    "version": "1.0.0.5",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-team-celebration description"
+      },
+      "longDescription": {
+        "default": "dahc-team-celebration description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-team-celebration Feature",
+        "description": "The feature that activates elements of the dahc-team-celebration solution.",
+        "id": "9eb21011-4808-4574-af48-34663137acec",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-team-celebration.sppkg"
+  }
+}

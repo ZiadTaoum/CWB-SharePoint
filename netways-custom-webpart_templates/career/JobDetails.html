@@ -1,0 +1,88 @@
+<div class="job-summary-card">
+  <div class="job-summary-header">
+    Job Summary
+  </div>
+
+  <div class="job-summary-body">
+    <div class="job-summary-row">
+      <div class="job-summary-label">Closing Date</div>
+      <div class="job-summary-value">{{ClosingDate|date:dd MMM yyyy}}</div>
+    </div>
+
+    <div class="job-summary-row">
+      <div class="job-summary-label">Location</div>
+      <div class="job-summary-value">{{Location}}</div>
+    </div>
+
+    <div class="job-summary-row">
+      <div class="job-summary-label">Category</div>
+      <div class="job-summary-value">{{Category.Title}}</div>
+    </div>
+
+    <div class="job-summary-row">
+      <div class="job-summary-label">Department</div>
+      <div class="job-summary-value">{{Department.Title}}</div>
+    </div>
+
+    <div class="job-summary-row">
+      <div class="job-summary-label">Qualification</div>
+      <div class="job-summary-value">{{Qualification.Title}}</div>
+    </div>
+
+    <div class="job-summary-row">
+      <div class="job-summary-label">Nationality</div>
+      <div class="job-summary-value">{{Nationality.Title}}</div>
+    </div>
+
+    <div class="job-summary-row">
+      <div class="job-summary-label">Grade</div>
+      <div class="job-summary-value">{{Grade.Title}}</div>
+    </div>
+
+    <div class="job-summary-row">
+      <div class="job-summary-label">Experience</div>
+      <div class="job-summary-value">{{Experience}}</div>
+    </div>
+  </div>
+</div>
+
+.job-summary-card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #E6EEF6;
+}
+
+.job-summary-header{
+  background:#ECF2F5;
+  padding:18px 20px;
+  font-weight:700;
+  font-size:18px;
+  color:#0B3A73;
+}
+
+.job-summary-body{
+  padding:14px 20px 18px 20px;
+}
+
+.job-summary-row{
+  padding:12px 0;
+}
+
+.job-summary-row + .job-summary-row{
+  border-top:1px solid #EEF3F8;
+}
+
+.job-summary-label{
+  font-size:14px;
+  font-weight:500;
+  color:#7A8DA6;
+  margin-bottom:4px;
+}
+
+.job-summary-value{
+  font-size:14px;
+  font-weight:500;
+  color:#0B3A73;
+  line-height:1.3;
+}

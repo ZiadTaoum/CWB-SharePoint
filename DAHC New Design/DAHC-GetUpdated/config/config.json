@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "get-updated-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/getUpdated/GetUpdatedWebPart.js",
+          "manifest": "./src/webparts/getUpdated/GetUpdatedWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "GetUpdatedWebPartStrings": "lib/webparts/getUpdated/loc/{locale}.js"
+  }
+}

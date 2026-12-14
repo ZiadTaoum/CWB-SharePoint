@@ -1,0 +1,206 @@
+<div class="quote-carousel-wrapper">
+  <div class="quote-of-the-day m-0">
+    <div class="quote-header">
+      <svg width="72" height="3" viewBox="0 0 72 3" fill="none" xmlns="http://www.w3.org/2000/svg" class="line-svg">
+        <rect y="0.75" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+      </svg>
+      <h2 class="quote-title hide-ar">{{Title}}</h2>
+      <h2 class="quote-title hide-en">{{Arabic_Title}}</h2>
+    </div>
+    <div class="quote-items">
+      {{items}}
+    </div>
+  </div>
+</div>
+
+<div class="quote-item">
+  <div class="quote-body">
+    <div class="quote-svg top-left">
+      <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.51427 10.1039C2.83683 9.46575 2.47311 8.75 2.47311 7.58975..." fill="#3B4F63" />
+      </svg>
+    </div>
+    <p class="quote-author hide-ar">{{Author0}}</p>
+    <p class="quote-author hide-en">{{ArabicAuthor}}</p>
+    <p class="quote-text hide-ar">{{QuoteText}}</p>
+    <p class="quote-text hide-en">{{ArabicQuoteText}}</p>
+    <div class="quote-svg bottom-right">
+      <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.2707 10.1039C13.9482 9.46575 14.3119 8.75 14.3119 7.58975..." fill="#3B4F63" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Custom JS -->
+
+(function () {
+  'use strict';
+
+  function initQuoteCarousel() {
+    var $carousel = $('#quoteCarousel');
+    if (!$carousel.length) return;
+
+    var $items = $carousel.find('.carousel-item');
+    if ($items.length) {
+      $items.removeClass('active');
+      $items.first().addClass('active');
+    }
+
+    var $indicators = $carousel.find('.carousel-indicators [data-bs-target="#quoteCarousel"], .carousel-indicators button');
+    if ($indicators.length) {
+      $indicators.removeClass('active').removeAttr('aria-current');
+      $indicators.first().addClass('active').attr('aria-current', 'true');
+    }
+
+    $carousel.carousel({
+      interval: 4000,
+      pause: 'hover',
+      wrap: true
+    });
+  }
+
+  // Expose function globally for the extension to call
+  window.initQuoteCarousel = initQuoteCarousel;
+
+  function getEnglishSiteUrl() {
+    var currentUrl = window.location.href;
+    var url = new URL(currentUrl);
+    var pathSegments = url.pathname.split('/').filter(function (seg) { return seg.length > 0; });
+    var rootPath = '';
+
+    if (pathSegments.length >= 2) {
+      rootPath = '/' + pathSegments[0] + '/' + pathSegments[1];
+    } else if (pathSegments.length === 1) {
+      rootPath = '/' + pathSegments[0];
+    } else {
+      rootPath = url.pathname.split('/').slice(0, 3).join('/');
+    }
+
+    return url.origin + rootPath + '/English';
+  }
+
+  async function fetchSiteSettingsValue(key) {
+    try {
+      var englishUrl = getEnglishSiteUrl();
+      var apiUrl = englishUrl + "/_api/web/lists/getByTitle('Site Settings')/items?$select=Value&$filter=Key eq '" + encodeURIComponent(key) + "'";
+
+      var response = await fetch(apiUrl, {
+        headers: { 'Accept': 'application/json;odata=nometadata' },
+        credentials: 'include'
+      });
+
+      if (!response.ok) {
+        console.warn('Failed to fetch SiteSettings for key:', key, response.status);
+        return null;
+      }
+
+      var data = await response.json();
+      return (data && data.value && data.value.length > 0) ? data.value[0].Value : null;
+    } catch (error) {
+      console.error('Error fetching SiteSettings for key:', key, error);
+      return null;
+    }
+  }
+
+  async function replaceQuoteTitles() {
+    var quoteHeader = document.querySelector('.quote-header');
+    if (!quoteHeader) {
+      setTimeout(replaceQuoteTitles, 500);
+      return;
+    }
+
+    var titleKey = 'QuoteTitle';
+    var arabicTitleKey = 'QuoteArabicTitle';
+
+    var results = await Promise.all([
+      fetchSiteSettingsValue(titleKey),
+      fetchSiteSettingsValue(arabicTitleKey)
+    ]);
+
+    var title = results[0];
+    var arabicTitle = results[1];
+
+    var titleElements = quoteHeader.querySelectorAll('.quote-title.hide-ar');
+    var arabicTitleElements = quoteHeader.querySelectorAll('.quote-title.hide-en');
+
+    titleElements.forEach(function (el) {
+      if (el.textContent && el.textContent.trim() === '{{Title}}') {
+        el.textContent = title || el.textContent;
+      } else if (el.innerHTML && el.innerHTML.indexOf('{{Title}}') >= 0) {
+        el.innerHTML = el.innerHTML.replace(/\{\{Title\}\}/g, title || '{{Title}}');
+      }
+    });
+
+    arabicTitleElements.forEach(function (el) {
+      if (el.textContent && el.textContent.trim() === '{{Arabic_Title}}') {
+        el.textContent = arabicTitle || el.textContent;
+      } else if (el.innerHTML && el.innerHTML.indexOf('{{Arabic_Title}}') >= 0) {
+        el.innerHTML = el.innerHTML.replace(/\{\{Arabic_Title\}\}/g, arabicTitle || '{{Arabic_Title}}');
+      }
+    });
+
+    console.log('Quote titles updated from SiteSettings:', { title: title, arabicTitle: arabicTitle });
+  }
+
+  // Initialize when DOM is ready (same pattern as offers3.js)
+  $(document).ready(function () {
+    initQuoteCarousel();
+    replaceQuoteTitles(); // safety run for dynamic loads
+  });
+})();
+
+
+
+
+
+
+
+
+
+
+
+old quote of the day html:
+
+<div class="quote-of-the-day m-0 ">
+    <div class="quote-header">
+        <svg width="72" height="3" viewBox="0 0 72 3" fill="none" xmlns="http://www.w3.org/2000/svg" class="line-svg">
+            <rect y="0.75" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+        <h2 class="quote-title hide-ar">{{Title}}</h2>
+        <h2 class="quote-title hide-en">{{Arabic_Title}}</h2>
+    </div>
+
+    <div class="quote-body">
+        <div class="quote-svg top-left">
+            <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.51427 10.1039C2.83683 9.46575 2.47311 8.75 2.47311 7.58975..." fill="#3B4F63" />
+            </svg>
+        </div>
+
+        <p class="quote-author hide-ar">{{Author0}}</p>
+        <p class="quote-author hide-en">{{ArabicAuthor}}</p>
+        <p class="quote-text hide-ar">{{QuoteText}}</p>
+        <p class="quote-text hide-en">{{ArabicQuoteText}}</p>
+
+        <div class="quote-svg bottom-right">
+            <svg width="17" height="14" viewBox="0 0 17 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.2707 10.1039C13.9482 9.46575 14.3119 8.75 14.3119 7.58975..." fill="#3B4F63" />
+            </svg>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="no-items-found d-flex flex-column gap-5 p-4 align-items-center w-100 h-100 justify-content-center">
+    <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/warning.png" alt=" ">
+
+    <div class="agenda-title hide-ar" style="font-size: 2rem; font-weight: 700;">No Items Found</div>
+    <div class="agenda-title hide-en" style="font-size: 2rem; font-weight: 700;">لا يوجد عناصر</div>
+
+</div>

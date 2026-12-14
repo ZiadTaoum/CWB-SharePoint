@@ -1,0 +1,38 @@
+<article class="ar-offer-details" dir="rtl">
+  <!-- Title above the media -->
+  <header class="od-title-container">
+    <h1 class="od-title">{{Arabic_Title||Title}}</h1>
+  </header>
+
+  {{#if Image}}
+    <div class="od-media">
+      <img src="{{Image}}" alt="{{ArabicTitle||Title}}" />
+    </div>
+  {{/if}}
+  
+  <!-- Date and Time row - following NewsDetails pattern -->
+  <div class="od-header-row">
+    <div class="od-date-container">
+      {{#if Date}}
+        <div class="od-date">{{Date|date}}</div>
+      {{/if}}
+    </div>
+    <div class="ar-offer-details-time">
+      {{#if Date}}
+        <div class="od-time">{{Date|time}}</div>
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if Arabic_SubTitle}}
+    <div class="offer-subtitle">{{Arabic_SubTitle}}</div>
+  {{/if}}
+  
+  <section class="od-body">
+    <div class="offer-full-description">
+      {{Arabic_Description||Description}}
+    </div>
+  </section>
+  
+
+</article>

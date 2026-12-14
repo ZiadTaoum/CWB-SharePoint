@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-contactus-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dahcContactus/DahcContactusWebPart.js",
+          "manifest": "./src/webparts/dahcContactus/DahcContactusWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DahcContactusWebPartStrings": "lib/webparts/dahcContactus/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-my-tasks-with-agenda-client-side-solution",
+    "id": "7b776dfe-545a-4712-912f-890f6d5fbc6a",
+    "version": "1.0.0.3",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-my-tasks-with-agenda description"
+      },
+      "longDescription": {
+        "default": "dahc-my-tasks-with-agenda description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-my-tasks-with-agenda Feature",
+        "description": "The feature that activates elements of the dahc-my-tasks-with-agenda solution.",
+        "id": "efd25796-6b02-44c3-b159-bc80f6d5afda",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-my-tasks-with-agenda.sppkg"
+  }
+}

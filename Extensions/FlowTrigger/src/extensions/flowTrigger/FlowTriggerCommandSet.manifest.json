@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-extension-manifest.schema.json",
+
+  "id": "dccf4dce-5938-475c-8d0d-416fceef7cf4",
+  "alias": "FlowTriggerCommandSet",
+  "componentType": "Extension",
+  "extensionType": "ListViewCommandSet",
+
+  "version": "*",
+  "manifestVersion": 2,
+
+  "items": {
+    "APPROVE_ITEMS": {
+      "title": {
+        "default": "Approve",
+        "en-us": "Approve",
+        "ar-sa": "الموافقة"
+      },
+      "iconImageUrl": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEzLjg1NCAzLjE0NkwxMy4xNDYgMi40MzlDMTIuOTUxIDIuMjQzIDEyLjYzNCAxLjk5IDEyLjE0NiAyLjQzOUw2LjUgOC4wODVMNC44NTQgNi40MzlDNC42NTkgNi4yNDMgNC4zNDEgNi4yNDMgNC4xNDYgNi40MzlMMy40MzkgNy4xNDZDMy4yNDMgNy4zNDEgMy4yNDMgNy42NTkgMy40MzkgNy44NTRMNi4xNDYgMTAuNTYxQzYuMzQxIDEwLjc1NyA2LjY1OSAxMC43NTcgNi44NTQgMTAuNTYxTDEzLjg1NCAzLjU2MUMxNC4wNDkgMy4zNjYgMTQuMDQ5IDMuMDQ5IDEzLjg1NCAyLjg1NFYzLjE0NloiIGZpbGw9IiMxMDdDMTAiLz4KPC9zdmc+",
+      "type": "command"
+    },
+    "REJECT_ITEMS": {
+      "title": {
+        "default": "Reject",
+        "en-us": "Reject",
+        "ar-sa": "رفض"
+      },
+      "iconImageUrl": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyLjg1NCAzLjE0NkwxMi4xNDYgMi40MzlDMTEuOTUxIDIuMjQzIDExLjYzNCAyLjI0MyAxMS40MzkgMi40MzlMOCA1Ljg3OEw0LjU2MSAyLjQzOUM0LjM2NiAyLjI0MyA0LjA0OSAyLjI0MyAzLjg1NCAyLjQzOUwzLjE0NiAzLjE0NkMyLjk1MSAzLjM0MSAyLjk1MSAzLjY1OSAzLjE0NiAzLjg1NEw2LjU4NSA3LjI5M0wzLjE0NiAxMC43MzJDMi45NTEgMTAuOTI3IDIuOTUxIDExLjI0NCAzLjE0NiAxMS40MzlMMy44NTQgMTIuMTQ2QzQuMDQ5IDEyLjM0MSA0LjM2NiAxMi4zNDEgNC41NjEgMTIuMTQ2TDggOC43MDdMMTEuNDM5IDEyLjE0NkMxMS42MzQgMTIuMzQxIDExLjk1MSAxMi4zNDEgMTIuMTQ2IDEyLjE0NkwxMi44NTQgMTEuNDM5QzEzLjA0OSAxMS4yNDQgMTMuMDQ5IDEwLjkyNyAxMi44NTQgMTAuNzMyTDkuNDE1IDcuMjkzTDEyLjg1NCAzLjg1NEMxMy4wNDkgMy42NTkgMTMuMDQ5IDMuMzQxIDEyLjg1NCAzLjE0NloiIGZpbGw9IiNBODAwMDAiLz4KPC9zdmc+",
+      "type": "command"
+    }
+    // "PENDING_ITEMS": {
+    //   "title": {
+    //     "default": "Set Pending",
+    //     "en-us": "Set Pending",
+    //     "ar-sa": "تعيين قيد الانتظار"
+    //   },
+    //   "iconImageUrl": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjYiIGZpbGw9IiNGRkE3MDAiLz4KPHBhdGggZD0iTTggM1Y4TDExIDEwLjUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+",
+    //   "type": "command"
+    // }
+  },
+
+  "requiresCustomScript": false
+}
+

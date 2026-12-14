@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "bread-crumb",
+    "libraryId": "044eb76e-4dd0-47f3-a0df-1a0188379ad5",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "bread-crumb",
+    "solutionShortDescription": "bread-crumb description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "image-picker-form-client-side-solution",
+    "id": "00489ec9-10ac-48e6-9c84-03264052d4e8",
+    "version": "1.0.0.6",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "ImagePickerForm description"
+      },
+      "longDescription": {
+        "default": "ImagePickerForm description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "image-picker-form Feature",
+        "description": "The feature that activates elements of the image-picker-form solution.",
+        "id": "9b70eca5-f908-4e3c-a9bf-55e557052fa3",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/image-picker-form.sppkg"
+  }
+}

@@ -1,0 +1,16 @@
+<div class="d-flex flex-column ">
+    <div class="mytasks-header d-flex align-items-center justify-content-between">
+        <span class="title">My tasks</span>
+        <button class="btn dots"><img src="/sites/DubaiHealth/Assets/DubaiHealth/images/dots.svg" alt=""></button>
+    </div> {{Item}}
+    <div class="task-row my-2 d-flex justify-content-between">
+        <div class="d-flex flex-column">
+            <div class="title">{{Title}}</div>
+            <div class="desc">Due Date: <div class="value">{{English_Date}}</div>
+            </div>
+        </div>
+        <div class="status {{Status}}">
+            {{Status}}
+        </div>
+    </div>{{/Item}}
+</div>

@@ -1,0 +1,2422 @@
+﻿<div class="dashboard-container p-5">
+  <div class="d-flex flex-column gap-4">
+    <nav class="side-nav my-prof-details">
+      <div class="nav-group static">
+        <div class="nav-header">
+          My Profile
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item" data-target="profile-section">
+            My Profile
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-header nav-toggle">
+          My Jobs
+          <span class="arrow"></span>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item" data-target="job-section" data-filter="Saved">Saved</li>
+          <li class="nav-item" data-target="job-section" data-filter="In Progress">In Progress</li>
+          <li class="nav-item" data-target="job-section" data-filter="Applied">Applied</li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="status-job-section" class="bg-white p-4">
+      <div class="status-title">Status</div>
+      <div class="status-pill-list">
+        <div class="status-pill status-closed">
+          <span>Closed</span>
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">Closed</span>
+        </div>
+        <div class="status-pill status-opened">
+          <span>Opened</span>
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">Opened</span>
+        </div>
+        <div class="status-pill status-canceled">
+          <span>Canceled</span>
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">Canceled</span>
+        </div>
+        <div class="status-pill status-deactivated">
+          <span>Deactivated</span>
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">Deactivated</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content">
+
+    <section id="profile-section" class="content-pane active">
+      <details class="employee-card mb-5" open>
+        <summary class="employee-summary">
+          <span>Employee Details</span>
+
+        </summary>
+
+        <div class="employee-content">
+          <div class="employee-avatar">
+            <img id="empPhoto" src="https://via.placeholder.com/120" alt="Employee Photo">
+          </div>
+
+          <div class="employee-info">
+            <div class="info-row">
+              <div class="label">Name</div>
+              <div class="value" id="empName"></div>
+            </div>
+
+            <div class="info-row">
+              <div class="label">Email</div>
+              <div class="value" id="empEmail"></div>
+            </div>
+
+            <div class="info-row">
+              <div class="label">Employee ID</div>
+              <div class="value" id="empId"></div>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="cv-card" open>
+        <summary class="cv-summary">
+          <span>Resume / CV Upload</span>
+
+        </summary>
+
+        <div class="cv-content">
+          <div class="cv-subtitle">Update your CV</div>
+
+          <div class="cv-upload-row">
+            <input id="cvFileInput" class="cv-input" type="file" accept=".pdf" />
+          </div>
+
+          <div class="cv-help">Allowed formats: PDF. Max size: 5 MB.</div>
+
+          <div id="cvCurrentWrap" class="cv-current" style="display:none;">
+            <a id="cvCurrentLink" class="cv-tile" href="#" rel="noopener">
+              <div class="cv-icon">PDF</div>
+              <div id="cvCurrentName" class="cv-filename"></div>
+            </a>
+          </div>
+
+          <div class="cv-actions">
+            <button id="cvSaveBtn" type="button" class="cv-save">SAVE</button>
+          </div>
+
+          <div id="cvStatus" class="cv-status"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="job-section" class="content-pane">
+      <h2 id="job-title-display">Saved Jobs</h2>
+      <div id="jobListContainer" class="job-grid">
+      </div>
+    </section>
+
+  </main>
+</div>
+<style>
+.chevron::before,
+.cv-chevron::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #0f3c64;
+    border-bottom: 2px solid #0f3c64;
+    display: block;
+    transform: rotate(-135deg);
+    margin: 7px auto 0;
+}
+
+ .status-label {
+    font-size: 16px;
+    color: #002F70;
+    font-weight: 600;
+  }
+
+  #status-job-section {
+    position: relative;
+    display: none;
+  }
+
+  /* 1. Hide the info text initially */
+  .info {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    background-color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #002F70;
+    position: absolute;
+    width: 244px;
+    left: 50%;
+    z-index: 10;
+    top: -4rem;
+    border: 1px solid #d9e2ec;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  /* 2. Show the info text when hovering over the image */
+  .img-info:hover+.info {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 3. Ensure the parent container can handle absolute positioning */
+  .status-job {
+    position: relative;
+    /* Context for the absolute info box */
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .img-info {
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+  }
+
+  .statuscount {
+    background-color: #c2d0eb;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 50%;
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+  }
+
+  .dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+  }
+
+  /* SIDE NAV */
+  .side-nav {
+    width: 260px;
+    height: fit-content;
+    background: white;
+    border-right: 1px solid #e6e6e6;
+    padding: 20px 0;
+  }
+
+  .nav-group {
+    margin-bottom: 25px;
+  }
+
+  .nav-header {
+    padding: 0 24px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #002F70;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .nav-item {
+    padding: 12px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #4d77a3;
+    transition: all 0.2s;
+    border-left: 4px solid transparent;
+  }
+
+  .nav-item:hover {
+    background: #f0f4f8;
+  }
+
+  .nav-item.active {
+    background: #eef2f6;
+    color: #0f3c64;
+    font-weight: 600;
+    border-left: 4px solid #0f3c64;
+  }
+
+  /* CONTENT PANES */
+  .main-content {
+    flex: 1;
+    padding: 0 40px;
+  }
+
+  .content-pane {
+    display: none;
+  }
+
+  .content-pane.active {
+    display: block;
+  }
+
+  /* Reusing your card styles */
+  .mb-3 {
+    margin-bottom: 1rem;
+  }
+
+  .mb-5 {
+    margin-bottom: 2rem;
+  }
+
+  .employee-card,
+  #status-job-section{
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    width: 100%;
+    font-family: "Segoe UI", sans-serif;
+  }
+ .side-nav.my-prof-details {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    width: 300px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .info-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Remove default marker */
+  .employee-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .employee-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .employee-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f3c64;
+  }
+
+  .employee-card[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .chevron {
+    transition: transform 0.3s ease;
+  }
+
+  /* Content */
+  .employee-content {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .employee-avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .employee-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 16px 40px;
+  }
+
+  .info-row .label {
+    font-size: 14px;
+    color: #8a8a8a;
+  }
+
+  .info-row .value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0f3c64;
+  }
+
+  .cv-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    max-width: 100%;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .cv-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .cv-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cv-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f3c64;
+  }
+
+  .cv-card[open] .cv-chevron {
+    transform: rotate(180deg);
+  }
+
+  .cv-chevron {
+    transition: transform 0.25s ease;
+  }
+
+  .cv-content {
+    margin-top: 14px;
+  }
+
+  .cv-subtitle {
+    color: #4d77a3;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .cv-upload-row {
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .cv-help {
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 12px;
+  }
+
+  .cv-current {
+    margin-top: 12px;
+  }
+
+  .cv-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .cv-icon {
+    width: 52px;
+    height: 52px;
+    border: 2px solid #a22;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #a22;
+    background: #fff;
+  }
+
+  .cv-filename {
+    font-size: 12px;
+    color: #111827;
+  }
+
+  .cv-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .cv-save {
+    border: 1px solid #002F70;
+    color: #002F70;
+    background: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .cv-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .table-wrapper {
+    display: none;
+  }
+
+  .cv-status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #374151;
+  }
+
+  .nav-list {
+  display: none;
+  padding-left: 0;
+}
+
+.nav-group.open .nav-list {
+  display: block;
+}
+
+.nav-toggle {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.nav-group.open .arrow {
+  transform: rotate(180deg);
+}
+
+ .status-label {
+    font-size: 16px;
+    color: #002F70;
+    font-weight: 600;
+  }
+
+  #status-job-section {
+    position: relative;
+    display: none;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    background: #fff;
+    width: 300px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .status-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f3c64;
+    margin-bottom: 12px;
+  }
+
+  .status-pill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .status-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid #e6e6e6;
+    font-size: 12px;
+    color: #0f3c64;
+    background: #fff;
+  }
+
+  .status-pill .img-info {
+    width: 16px;
+    height: 16px;
+  }
+
+  .status-closed {
+    background: #ffecec;
+    border-color: #ffb7b7;
+  }
+
+  .status-opened {
+    background: #eafff0;
+    border-color: #9be6b4;
+  }
+
+  .status-canceled {
+    background: #fff5e6;
+    border-color: #ffd18a;
+  }
+
+  .status-deactivated {
+    background: #eef4ff;
+    border-color: #b8cffc;
+  }
+
+  /* Remove default marker */
+  .employee-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .employee-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .employee-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f3c64;
+  }
+
+  .employee-card[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .chevron {
+    transition: transform 0.3s ease;
+  }
+
+  /* Content */
+  .employee-content {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .employee-avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .employee-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 16px 40px;
+  }
+
+  .info-row .label {
+    font-size: 14px;
+    color: #8a8a8a;
+  }
+
+  .info-row .value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0f3c64;
+  }
+
+  .cv-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    max-width: 900px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .cv-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .cv-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cv-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f3c64;
+  }
+
+  .cv-card[open] .cv-chevron {
+    transform: rotate(180deg);
+  }
+
+  .cv-chevron {
+    transition: transform 0.25s ease;
+  }
+
+  .cv-content {
+    margin-top: 14px;
+  }
+
+  .cv-subtitle {
+    color: #4d77a3;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .cv-upload-row {
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .cv-help {
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 12px;
+  }
+
+  .cv-current {
+    margin-top: 12px;
+  }
+
+  .cv-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .cv-icon {
+    width: 52px;
+    height: 52px;
+    border: 2px solid #a22;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #a22;
+    background: #fff;
+  }
+
+  .cv-filename {
+    font-size: 12px;
+    color: #111827;
+  }
+
+  .cv-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .cv-save {
+    border: 1px solid #002F70;
+    color: #002F70;
+    background: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .cv-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .table-wrapper {
+    display: none;
+  }
+
+  .cv-status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #374151;
+  }
+
+  .nav-list {
+    display: none;
+    padding-left: 0;
+  }
+
+  .nav-group.open .nav-list {
+    display: block;
+  }
+
+  .nav-group.static .nav-list {
+    display: block;
+  }
+
+  .nav-toggle {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .nav-group.open .arrow {
+    transform: rotate(180deg);
+  }
+
+   .status-label {
+    font-size: 16px;
+    color: #002F70;
+    font-weight: 600;
+  }
+
+  #status-job-section {
+    position: relative;
+    display: none;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    background: #fff;
+    width: 300px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .status-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f3c64;
+    margin-bottom: 12px;
+  }
+
+  .status-pill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .status-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid #e6e6e6;
+    font-size: 12px;
+    color: #0f3c64;
+    background: #fff;
+  }
+
+  .status-pill .img-info {
+    width: 16px;
+    height: 16px;
+  }
+
+  .status-closed {
+    background: #ffecec;
+    border-color: #ffb7b7;
+  }
+
+  .status-opened {
+    background: #eafff0;
+    border-color: #9be6b4;
+  }
+
+  .status-canceled {
+    background: #fff5e6;
+    border-color: #ffd18a;
+  }
+
+  .status-deactivated {
+    background: #eef4ff;
+    border-color: #b8cffc;
+  }
+
+  /* Remove default marker */
+  .employee-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .employee-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .employee-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f3c64;
+  }
+
+  .employee-card[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .chevron {
+    transition: transform 0.3s ease;
+  }
+
+  /* Content */
+  .employee-content {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .employee-avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .employee-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 16px 40px;
+  }
+
+  .info-row .label {
+    font-size: 14px;
+    color: #8a8a8a;
+  }
+
+  .info-row .value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0f3c64;
+  }
+
+  .cv-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    max-width: 900px;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .cv-card summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .cv-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cv-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f3c64;
+  }
+
+  .cv-card[open] .cv-chevron {
+    transform: rotate(180deg);
+  }
+
+  .cv-chevron {
+    transition: transform 0.25s ease;
+  }
+
+  .cv-content {
+    margin-top: 14px;
+  }
+
+  .cv-subtitle {
+    color: #4d77a3;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .cv-upload-row {
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .cv-help {
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 12px;
+  }
+
+  .cv-current {
+    margin-top: 12px;
+  }
+
+  .cv-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .cv-icon {
+    width: 52px;
+    height: 52px;
+    border: 2px solid #a22;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #a22;
+    background: #fff;
+  }
+
+  .cv-filename {
+    font-size: 12px;
+    color: #111827;
+  }
+
+  .cv-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .cv-save {
+    border: 1px solid #002F70;
+    color: #002F70;
+    background: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .cv-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .table-wrapper {
+    display: none;
+  }
+
+  .cv-status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #374151;
+  }
+
+  .nav-list {
+    display: none;
+    padding-left: 0;
+  }
+
+  .nav-group.open .nav-list {
+    display: block;
+  }
+
+  .nav-group.static .nav-list {
+    display: block;
+  }
+
+  .nav-toggle {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+  }
+
+  .arrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #0f3c64;
+    border-bottom: 2px solid #0f3c64;
+    display: block;
+    transform: rotate(45deg);
+  }
+
+  .nav-group.open .arrow {
+    transform: none;
+  }
+
+  .nav-group.open .arrow::before {
+    transform: rotate(-135deg);
+  }
+
+  .job-card {
+    padding: 12px 16px;
+  }
+
+  .job-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .job-left {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .job-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .job-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f3c64;
+  }
+
+  .job-sub {
+    font-size: 11px;
+    color: #4d77a3;
+  }
+
+  .job-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .job-status-pill {
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 11px;
+    border: 1px solid #e6e6e6;
+    background: #f5f7fb;
+    color: #0f3c64;
+    min-width: 88px;
+    text-align: center;
+  }
+
+  .job-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #002F70;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .job-card .employee-content {
+    margin-top: 0;
+    gap: 0;
+    align-items: center;
+    display: block;
+    width: 100%;
+  }
+</style>
+<script>
+  (function () {
+    try {
+      window.__jobDash = window.__jobDash || {};
+      window.__jobDash.loadedAt = new Date().toISOString();
+      window.__jobDash.location = String(window.location && window.location.href ? window.location.href : "");
+    } catch (e) {
+      console.error(e);
+    }
+
+    console.log("Employee card customScript loaded", (window.__jobDash && window.__jobDash.loadedAt) ? window.__jobDash.loadedAt : "");
+    const BASE_URL = "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/admin/ManageCareer";
+    const JOB_DETAILS_BASE_URL = "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/Career";
+
+    let allJobs = [];
+    let savedInterested = [];
+    let savedVacancyIds = [];
+    let vacanciesStatusInternalName = "Status";
+    let vacanciesTitleInternalName = "Title";
+    let vacanciesTitleIsLookup = false;
+    let vacanciesClosingDateInternalName = "";
+    let loggedVacancyFvtKeys = false;
+    let defaultStatusBoxHtml = "";
+    initDashboard();
+
+    function jobDetailsHref(jobId) {
+      const id = String(jobId || "").trim();
+      return JOB_DETAILS_BASE_URL + "/SitePages/JobDetails.aspx?JobID=" + encodeURIComponent(id);
+    }
+
+    async function initDashboard() {
+      try {
+        const status = document.getElementById('status-job-section');
+        defaultStatusBoxHtml = status ? (status.innerHTML || "") : "";
+      } catch (e) {
+        console.error(e);
+      }
+
+      try {
+        autoFillEmployeeDetails();
+      } catch (e) {
+        console.error(e);
+      }
+
+      document.querySelectorAll('.nav-toggle').forEach(header => {
+        header.addEventListener('click', function () {
+          const group = this.parentElement;
+          group.classList.toggle('open');
+        });
+      });
+
+      const navItems = document.querySelectorAll('.my-prof-details .nav-item');
+
+      navItems.forEach(item => {
+        item.addEventListener('click', async function () {
+          const targetId = this.getAttribute('data-target');
+          document.querySelectorAll('.content-pane').forEach(p => p.classList.remove('active'));
+          document.getElementById(targetId).classList.add('active');
+
+          if (targetId === 'job-section') {
+            const filter = this.getAttribute('data-filter');
+            const status = document.getElementById('status-job-section');
+            status.style.display = 'block';
+            if (filter === 'Applied') {
+              status.innerHTML = `<div class="d-flex flex-column">
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">1</span>
+            <div class="status-label mx-3">
+              Recieved
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The application has been submitted but has not yet been reviewed.
+          </span>
+        </div>
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">2</span>
+            <div class="status-label mx-3">
+              Under Process with HR
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The application is currently under process with HR.
+          </span>
+        </div>
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">3</span>
+            <div class="status-label mx-3">
+              Under Evaluation
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The application is currently being reviewed by Evaluator.
+          </span>
+        </div>
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">4</span>
+            <div class="status-label mx-3">
+              Shortlisted for Interview
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The applicant progressed to the interview stage.
+          </span>
+        </div>
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">5</span>
+            <div class="status-label mx-3">
+              Selected
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The applicant successfully passed the interview stage.
+          </span>
+        </div>
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">6</span>
+            <div class="status-label mx-3">
+              Approved
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The applicant accepted the offer for the new role.
+          </span>
+        </div>
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">7</span>
+            <div class="status-label mx-3">
+              Declined
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The applicant declined the offer.
+          </span>
+        </div>
+        <div class="status-job d-flex justify-content-between align-items-center">
+          <div class="d-flex ga-4">
+            <span class="statuscount ">8</span>
+            <div class="status-label mx-3">
+              Try Again
+            </div>
+          </div>
+
+          <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt="" srcset="">
+          <span class="info">
+            The applicant was not considered for this role but is encouraged to apply for other opportunities.
+          </span>
+        </div>
+
+
+      </div>`;
+            } else {
+              status.innerHTML = defaultStatusBoxHtml;
+            }
+            document.getElementById('job-title-display').innerText = `${filter} Jobs`;
+            await loadJobs(filter);
+          } else {
+            const status = document.getElementById('status-job-section');
+            if (status) status.style.display = 'none';
+          }
+        });
+      });
+    }
+
+    async function autoFillEmployeeDetails() {
+      try {
+        const user = await getCurrentUser();
+
+        let attempts = 0;
+        const interval = setInterval(() => {
+          const nameEl = document.getElementById('empName');
+          const emailEl = document.getElementById('empEmail');
+          const idEl = document.getElementById('empId');
+          const photoEl = document.getElementById('empPhoto');
+
+          if (nameEl && emailEl && idEl && photoEl) {
+            const email = user.Email || user.email || "";
+            const title = user.Title || "";
+            const id = user.Id != null ? String(user.Id) : "";
+
+            nameEl.textContent = title;
+            emailEl.textContent = email;
+            idEl.textContent = id;
+
+            if (email) {
+              const photoUrl = window.location.origin.replace(/\/$/, "") +
+                "/_layouts/15/userphoto.aspx?size=L&accountname=" + encodeURIComponent(email);
+              photoEl.src = photoUrl;
+            }
+
+            clearInterval(interval);
+          }
+
+          attempts++;
+          if (attempts > 10) {
+            clearInterval(interval);
+          }
+        }, 500);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadJobs(filterType) {
+      const container = document.getElementById('jobListContainer');
+      container.innerHTML = "<p>Loading jobs...</p>";
+
+      try {
+        console.log("[Jobs] loadJobs", { filterType, cached: allJobs.length });
+
+        if (filterType === "Saved") {
+          const user = await getCurrentUser();
+          const employeeIdText = String(user && user.Id != null ? user.Id : "");
+
+          const interestedRes = await spJson(
+            webUrl() +
+            "/_api/web/lists/getbytitle('Interested Jobs')/items" +
+            "?$select=Id,JobID,EmployeeID" +
+            "&$filter=EmployeeID eq '" + employeeIdText.replace(/'/g, "''") + "'",
+            { method: "GET" }
+          );
+
+          savedInterested = interestedRes.value || [];
+          savedVacancyIds = Array.from(new Set(savedInterested.map(x => String(x.JobID || "").trim()).filter(Boolean)));
+
+          try {
+            window.__jobDash = window.__jobDash || {};
+            window.__jobDash.savedInterested = savedInterested;
+            window.__jobDash.savedVacancyIds = savedVacancyIds;
+          } catch (e) {
+            console.error(e);
+          }
+
+          await ensureVacanciesForVacancyIds(savedVacancyIds);
+          renderFilteredJobs(filterType);
+          return;
+        }
+
+        if (allJobs.length === 0) {
+          const res = await fetch(
+            `${BASE_URL}/_api/web/lists/getbytitle('Employee Job')/items` +
+            `?$select=Id,Title,Status,AppliedDate,IsFavorite,Modified,JobID/Id,JobID/Title,JobIDId&$expand=JobID`,
+            {
+              headers: { "Accept": "application/json;odata=nometadata" }
+            }
+          );
+          const data = await res.json();
+
+          allJobs = data.value || [];
+          console.log("[Jobs] fetched Employee Job", allJobs.length);
+        }
+
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.allJobs = allJobs;
+          window.__jobDash.jobIdsRaw = allJobs.map(j => j.JobID);
+          window.__jobDash.jobIDs = allJobs.map(j => {
+            const fromId = (typeof j.JobIDId === "number" || typeof j.JobIDId === "string") ? j.JobIDId : null;
+            const fromObj = j.JobID && (typeof j.JobID.Id === "number" || typeof j.JobID.Id === "string") ? j.JobID.Id : null;
+            const vId = fromId != null ? fromId : fromObj;
+            return vId != null ? String(vId).trim() : "";
+          }).filter(Boolean);
+        } catch (e) {
+          console.error(e);
+        }
+
+        await ensureVacanciesForJobs(allJobs);
+        renderFilteredJobs(filterType);
+      } catch (e) {
+        console.error("[Jobs] loadJobs error", e);
+        container.innerHTML = "Error loading jobs.";
+      }
+    }
+
+    let vacanciesByJobId = {};
+
+    function getFieldText(v) {
+      if (v == null) return "";
+      if (typeof v === "string" || typeof v === "number") return String(v);
+      if (Array.isArray(v)) return v.map(getFieldText).filter(Boolean).join(", ");
+      if (v && typeof v === "object" && Array.isArray(v.results)) return v.results.map(getFieldText).filter(Boolean).join(", ");
+      return String(v);
+    }
+
+    function getVacancyStatusText(v) {
+      if (!v) return "";
+
+      const direct =
+        getFieldText(v[vacanciesStatusInternalName]) ||
+        getFieldText(v.Status);
+
+      if (direct) return direct;
+
+      const fvt = v.FieldValuesAsText;
+      if (fvt && typeof fvt === "object") {
+        const byKnown =
+          getFieldText(fvt[vacanciesStatusInternalName]) ||
+          getFieldText(fvt.Status);
+
+        if (byKnown) return byKnown;
+
+        const key = Object.keys(fvt).find(k => k && String(k).toLowerCase().includes("status") && getFieldText(fvt[k]));
+        if (key) return getFieldText(fvt[key]);
+      }
+
+      if (!loggedVacancyFvtKeys && v && v.FieldValuesAsText) {
+        loggedVacancyFvtKeys = true;
+        try {
+          console.log("[Vacancies] FieldValuesAsText keys", Object.keys(v.FieldValuesAsText));
+          console.log("[Vacancies] FieldValuesAsText sample", v.FieldValuesAsText);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      return "";
+    }
+
+    async function ensureVacancyFieldValuesAsText(v) {
+      try {
+        if (!v || !v.Id) return;
+        if (v.FieldValuesAsText && typeof v.FieldValuesAsText === "object") return;
+
+        const fvt = await spJson(
+          webUrl() +
+          "/_api/web/lists/getbytitle('Vacancies')/items(" + v.Id + ")/FieldValuesAsText",
+          { method: "GET" }
+        );
+
+        if (fvt && typeof fvt === "object") v.FieldValuesAsText = fvt;
+
+        if (!loggedVacancyFvtKeys && v && v.FieldValuesAsText) {
+          loggedVacancyFvtKeys = true;
+          try {
+            console.log("[Vacancies] FieldValuesAsText keys", Object.keys(v.FieldValuesAsText));
+            console.log("[Vacancies] FieldValuesAsText sample", v.FieldValuesAsText);
+          } catch (e) {
+            console.error(e);
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function ensureVacanciesStatusInternalName() {
+      if (vacanciesStatusInternalName && vacanciesStatusInternalName !== "Status") return vacanciesStatusInternalName;
+
+      try {
+        const fields = await spJson(
+          webUrl() +
+          "/_api/web/lists/getbytitle('Vacancies')/fields?$select=Title,InternalName",
+          { method: "GET" }
+        );
+
+        const match = (fields.value || []).find(f => String(f.Title || "").toLowerCase().indexOf("status") !== -1);
+        if (match && match.InternalName) vacanciesStatusInternalName = match.InternalName;
+      } catch (e) {
+        console.error(e);
+      }
+
+      return vacanciesStatusInternalName;
+    }
+
+    async function ensureVacanciesTitleInternalName() {
+      if (vacanciesTitleInternalName && vacanciesTitleInternalName !== "Title") return vacanciesTitleInternalName;
+
+      try {
+        const fields = await spJson(
+          webUrl() +
+          "/_api/web/lists/getbytitle('Vacancies')/fields?$select=Title,InternalName",
+          { method: "GET" }
+        );
+
+        const preferredTitles = [
+          "jobid: title",
+          "job id: title",
+          "jobid title",
+          "job id title"
+        ];
+
+        const lower = (fields.value || []).map(f => ({
+          Title: f.Title,
+          InternalName: f.InternalName,
+          t: String(f.Title || "").toLowerCase().trim()
+        }));
+
+        let match = lower.find(f => preferredTitles.includes(f.t));
+
+        if (!match) {
+          match = lower.find(f => f.t.includes("job") && f.t.includes("title") && f.InternalName);
+        }
+
+        if (match && match.InternalName) vacanciesTitleInternalName = match.InternalName;
+
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.vacanciesTitleInternalName = vacanciesTitleInternalName;
+        } catch (e) {
+          console.error(e);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      return vacanciesTitleInternalName;
+    }
+
+    async function ensureVacanciesClosingDateInternalName() {
+      if (vacanciesClosingDateInternalName) return vacanciesClosingDateInternalName;
+
+      try {
+        const fields = await spJson(
+          webUrl() +
+          "/_api/web/lists/getbytitle('Vacancies')/fields?$select=Title,InternalName,TypeAsString",
+          { method: "GET" }
+        );
+
+        const candidates = (fields.value || [])
+          .map(f => ({
+            Title: f.Title,
+            InternalName: f.InternalName,
+            TypeAsString: f.TypeAsString,
+            t: String(f.Title || "").toLowerCase().trim()
+          }))
+          .filter(f => String(f.TypeAsString || "").toLowerCase().indexOf("datetime") !== -1);
+
+        const match = candidates.find(f => f.t.includes("closing")) ||
+          candidates.find(f => f.t.includes("close") && f.t.includes("date")) ||
+          candidates.find(f => f.t.includes("end") && f.t.includes("date"));
+
+        vacanciesClosingDateInternalName = match && match.InternalName ? match.InternalName : "";
+
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.vacanciesClosingDateInternalName = vacanciesClosingDateInternalName;
+        } catch (e) {
+          console.error(e);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      return vacanciesClosingDateInternalName;
+    }
+
+    async function getVacanciesFieldType(internalName) {
+      try {
+        const f = await spJson(
+          webUrl() +
+          "/_api/web/lists/getbytitle('Vacancies')/fields/getbyinternalnameortitle('" +
+          encodeURIComponent(internalName) +
+          "')?$select=InternalName,TypeAsString",
+          { method: "GET" }
+        );
+        return f && f.TypeAsString ? String(f.TypeAsString) : "";
+      } catch (e) {
+        console.error(e);
+        return "";
+      }
+    }
+
+    async function debugVacanciesSample() {
+      try {
+        const sample = await spJson(
+          webUrl() +
+          "/_api/web/lists/getbytitle('Vacancies')/items" +
+          "?$select=Id,Title&$top=5",
+          { method: "GET" }
+        );
+
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.vacanciesSample = sample;
+        } catch (e) {
+          console.error(e);
+        }
+
+        console.log("[Vacancies] sample (top 5)", sample);
+      } catch (e) {
+        console.error("[Vacancies] sample fetch error", e);
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.vacanciesSampleError = String(e && e.message ? e.message : e);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+
+    async function ensureVacanciesForJobs(jobs) {
+      const vacancyIds = Array.from(
+        new Set(
+          (jobs || [])
+            .map(j => {
+              const fromId = (typeof j.JobIDId === "number" || typeof j.JobIDId === "string") ? j.JobIDId : null;
+              const fromObj = j.JobID && (typeof j.JobID.Id === "number" || typeof j.JobID.Id === "string") ? j.JobID.Id : null;
+              const vId = fromId != null ? fromId : fromObj;
+              return vId != null ? String(vId).trim() : "";
+            })
+            .filter(x => /^\d+$/.test(x))
+        )
+      );
+
+      await ensureVacanciesForVacancyIds(vacancyIds);
+    }
+
+    async function ensureVacanciesForVacancyIds(vacancyIds) {
+      const ids = (vacancyIds || []).map(x => String(x).trim()).filter(Boolean).filter(x => /^\d+$/.test(x));
+
+      try {
+        window.__jobDash = window.__jobDash || {};
+        window.__jobDash.vacancyIds = ids;
+      } catch (e) {
+        console.error(e);
+      }
+
+      const missing = ids.filter(id => !vacanciesByJobId[id]);
+      if (!missing.length) return;
+
+      const statusInternal = await ensureVacanciesStatusInternalName();
+      const titleInternal = await ensureVacanciesTitleInternalName();
+      const closingInternal = await ensureVacanciesClosingDateInternalName();
+
+      const titleType = await getVacanciesFieldType(titleInternal);
+      const titleIsLookup =
+        String(titleType).toLowerCase().indexOf("lookup") !== -1 ||
+        (!titleType && String(titleInternal).toLowerCase() === "jobtitle");
+      vacanciesTitleIsLookup = titleIsLookup;
+
+      try {
+        window.__jobDash = window.__jobDash || {};
+        window.__jobDash.vacanciesTitleType = titleType;
+        window.__jobDash.vacanciesTitleIsLookup = titleIsLookup;
+      } catch (e) {
+        console.error(e);
+      }
+
+      try {
+        window.__jobDash = window.__jobDash || {};
+        window.__jobDash.vacanciesStatusInternalName = statusInternal;
+        window.__jobDash.vacanciesTitleInternalName = titleInternal;
+        window.__jobDash.vacanciesClosingDateInternalName = closingInternal;
+      } catch (e) {
+        console.error(e);
+      }
+
+      const parts = missing.map(id => "Id eq " + Number(id));
+      const filter = parts.join(' or ');
+
+      try {
+        console.log("[Vacancies] fetching", { missing: missing.length, statusInternal });
+
+        const selectParts = ["Id", statusInternal];
+        const expandParts = [];
+
+        if (closingInternal) {
+          selectParts.push(closingInternal);
+        }
+
+        if (vacanciesTitleIsLookup) {
+          selectParts.push(titleInternal + "/Id");
+          selectParts.push(titleInternal + "/Title");
+          expandParts.push(titleInternal);
+        } else {
+          selectParts.push(titleInternal);
+        }
+
+        const res = await spJson(
+          webUrl() +
+          "/_api/web/lists/getbytitle('Vacancies')/items" +
+          "?$select=" + selectParts.join(",") +
+          (expandParts.length ? "&$expand=" + expandParts.join(",") : "") +
+          (filter ? "&$filter=" + encodeURIComponent(filter) : ""),
+          { method: 'GET' }
+        );
+
+        console.log("[Vacancies] fetched", (res.value || []).length);
+
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.lastVacanciesResponse = res;
+        } catch (e) {
+          console.error(e);
+        }
+
+        if (!res.value || !res.value.length) {
+          await debugVacanciesSample();
+        }
+
+        for (const v of (res.value || [])) {
+          const id = String(v.Id || '').trim();
+          if (!id) continue;
+
+          if (!getVacancyStatusText(v)) {
+            await ensureVacancyFieldValuesAsText(v);
+          }
+
+          vacanciesByJobId[id] = v;
+        }
+
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.vacanciesByJobId = vacanciesByJobId;
+          const firstKey = Object.keys(vacanciesByJobId || {})[0];
+          window.__jobDash.sampleVacancy = firstKey ? vacanciesByJobId[firstKey] : null;
+        } catch (e) {
+          console.error(e);
+        }
+      } catch (e) {
+        console.error("[Vacancies] ensureVacanciesForJobs error", e);
+
+        try {
+          window.__jobDash = window.__jobDash || {};
+          window.__jobDash.lastVacanciesError = String(e && e.message ? e.message : e);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+
+    function fmtDate(d) {
+      try {
+        const dt = d instanceof Date ? d : new Date(d);
+        if (isNaN(dt.getTime())) return "";
+        return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(dt);
+      } catch {
+        return "";
+      }
+    }
+
+    function renderFilteredJobs(filter) {
+      const container = document.getElementById('jobListContainer');
+
+      if (filter === "Saved") {
+        const ids = savedVacancyIds || [];
+        if (!ids.length) {
+          container.innerHTML = `<p>No ${filter} jobs found.</p>`;
+          return;
+        }
+
+        container.innerHTML = "";
+
+        ids.forEach(vacancyId => {
+          const v = vacanciesByJobId[String(vacancyId || "").trim()] || {};
+
+          const rawTitleVal = v[vacanciesTitleInternalName];
+          const displayTitle = (
+            vacanciesTitleIsLookup
+              ? ((rawTitleVal && (rawTitleVal.Title || rawTitleVal.title)) ? (rawTitleVal.Title || rawTitleVal.title) : "")
+              : (rawTitleVal != null ? String(rawTitleVal) : "")
+          ) || v.Title || 'Untitled Job';
+
+          const closingVal = vacanciesClosingDateInternalName ? v[vacanciesClosingDateInternalName] : "";
+          const closingDate = fmtDate(closingVal);
+          const vStatus = getVacancyStatusText(v);
+
+          const interested = (savedInterested || []).find(x => String(x.JobID || "").trim() === String(vacancyId || "").trim());
+          const interestedId = interested ? interested.Id : "";
+
+          const jobDetailsUrl = jobDetailsHref(String(vacancyId || '').trim());
+          container.innerHTML += `
+      <div class="employee-card mb-3 job-card" style="cursor:pointer;"
+           data-id="${interestedId}"
+           data-interestedid="${interestedId}"
+           data-jobid="${String(vacancyId || '').trim()}">
+
+        <div class="employee-content" style="margin-top:0;">
+          <div class="job-row">
+            <div class="job-left">
+              <input type="checkbox" class="job-checkbox" onclick="event.stopPropagation();">
+              <a class="job-link" href="${jobDetailsUrl}" style="text-decoration:none;color:inherit;display:block;">
+                <div class="job-main">
+                  <div class="job-title">${displayTitle}</div>
+                  <div class="job-sub">Closing Date: ${closingDate}</div>
+                </div>
+              </a>
+            </div>
+
+            <a class="job-link" href="${jobDetailsUrl}" style="text-decoration:none;color:inherit;display:block;">
+              <div class="job-right">
+                <div class="job-status-pill">${vStatus}</div>
+                <div class="job-chevron">›</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+        });
+
+        container.innerHTML += `
+    <div style="margin-top:20px; text-align:right;">
+      <button id="bulkActionBtn"
+              class="cv-save"
+              data-action="Delete"
+              data-filter="${filter}">
+        Delete
+      </button>
+    </div>
+  `;
+        return;
+      }
+
+      const filtered = allJobs.filter(job => {
+        if (filter === 'Saved') return job.Status === "Draft";
+        if (filter === 'Applied') return job.Status === "Recieved";
+        if (filter === 'In Progress') return job.Status === "New" && !job.IsFavorite;
+        return false;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<p>No ${filter} jobs found.</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+
+      filtered.forEach(job => {
+
+        const vacancyId = (
+          (typeof job.JobIDId === "number" || typeof job.JobIDId === "string") ? String(job.JobIDId).trim() :
+          (job.JobID && (typeof job.JobID.Id === "number" || typeof job.JobID.Id === "string")) ? String(job.JobID.Id).trim() :
+          ""
+        );
+
+        const v = vacancyId ? (vacanciesByJobId[vacancyId] || {}) : {};
+        const rawTitleVal = v[vacanciesTitleInternalName];
+        const displayTitle = (
+          vacanciesTitleIsLookup
+            ? ((rawTitleVal && (rawTitleVal.Title || rawTitleVal.title)) ? (rawTitleVal.Title || rawTitleVal.title) : "")
+            : (rawTitleVal != null ? String(rawTitleVal) : "")
+        ) || v.Title || job.Title || 'Untitled Job';
+        const closingDate = fmtDate(job.Modified);
+        const vStatus = (filter === "Applied") ? String(job.Status || "") : getVacancyStatusText(v);
+        const appliedDate = (filter === "Applied") ? fmtDate(job.AppliedDate) : "";
+
+        const jobDetailsUrl = jobDetailsHref(vacancyId);
+        container.innerHTML += `
+      <div class="employee-card mb-3 job-card" style="cursor:pointer;"
+           data-id="${job.Id}"
+           data-jobid="${vacancyId}">
+
+        <div class="employee-content" style="margin-top:0;">
+          <div class="job-row">
+            <div class="job-left">
+              <input type="checkbox" class="job-checkbox" onclick="event.stopPropagation();">
+              <a class="job-link" href="${jobDetailsUrl}" style="text-decoration:none;color:inherit;display:block;">
+                <div class="job-main">
+                  <div class="job-title">${displayTitle}</div>
+                  <div class="job-sub">Closing Date: ${closingDate}</div>
+                </div>
+              </a>
+            </div>
+
+            <a class="job-link" href="${jobDetailsUrl}" style="text-decoration:none;color:inherit;display:block;">
+              <div class="job-right">
+                <div class="job-status-pill">${vStatus}</div>
+                 ${appliedDate ? `<div class="job-sub" style="font-size:10px;color:#6b7280;">Applied: ${appliedDate}</div>` : ''}
+                <div class="job-chevron">›</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+      });
+
+      const actionText = filter === "Applied" ? "Withdraw" : "Delete";
+
+      container.innerHTML += `
+    <div style="margin-top:20px; text-align:right;">
+      <button id="bulkActionBtn"
+              class="cv-save"
+              data-action="${actionText}"
+              data-filter="${filter}">
+        ${actionText}
+      </button>
+    </div>
+  `;
+    }
+
+    function webUrl() {
+      if (typeof BASE_URL !== "undefined" && BASE_URL) return BASE_URL;
+      var ctx = window._spPageContextInfo;
+      return (ctx && ctx.webAbsoluteUrl) ? ctx.webAbsoluteUrl : "";
+    }
+
+    async function getJson(url) {
+      const res = await fetch(url, {
+        headers: { Accept: "application/json;odata=nometadata" },
+        credentials: "same-origin"
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error("HTTP " + res.status + " for " + url + " :: " + text);
+      return text ? JSON.parse(text) : {};
+    }
+
+    async function spJson(url, options) {
+      const res = await fetch(url, {
+        credentials: "same-origin",
+        ...options,
+        headers: {
+          Accept: "application/json;odata=nometadata",
+          ...(options && options.headers ? options.headers : {})
+        }
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error(res.status + " :: " + text);
+      return text ? JSON.parse(text) : {};
+    }
+
+    async function spDigest() {
+      const data = await spJson(webUrl() + "/_api/contextinfo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json;odata=nometadata" }
+      });
+      return data.FormDigestValue;
+    }
+
+    async function getCurrentUser() {
+      return await spJson(webUrl() + "/_api/web/currentuser", { method: "GET" });
+    }
+
+    document.addEventListener("click", async function (e) {
+
+      if (e.target.id === "bulkActionBtn") {
+
+        const btn = e.target;
+        const filter = btn.dataset.filter;
+
+        const selected = document.querySelectorAll(".job-checkbox:checked");
+
+        if (!selected.length) {
+          alert("Select at least one item.");
+          return;
+        }
+
+        btn.disabled = true;
+
+        try {
+
+          const digest = await spDigest();
+          const user = await getCurrentUser();
+          const employeeIdText = String(user.Id);
+
+          for (let cb of selected) {
+
+            const card = cb.closest(".job-card");
+            const itemId = card.dataset.id;
+            const jobId = card.dataset.jobid;
+
+            if (filter === "Saved") {
+              const interestedId = card.dataset.interestedid || itemId;
+              if (interestedId) {
+                try {
+                  const delInterested = await fetch(
+                    webUrl() +
+                    "/_api/web/lists/getbytitle('Interested Jobs')/items(" + interestedId + ")",
+                    {
+                      method: "POST",
+                      credentials: "same-origin",
+                      headers: {
+                        "X-RequestDigest": digest,
+                        "IF-MATCH": "*",
+                        "X-HTTP-Method": "DELETE"
+                      }
+                    }
+                  );
+                  if (!delInterested.ok && delInterested.status !== 404) {
+                    const t = await delInterested.text();
+                    throw new Error(delInterested.status + " :: " + t);
+                  }
+                } catch (err) {
+                  console.error(err);
+                }
+              }
+
+              savedInterested = (savedInterested || []).filter(x => String(x.Id) !== String(interestedId));
+              savedVacancyIds = Array.from(new Set((savedInterested || []).map(x => String(x.JobID || "").trim()).filter(Boolean)));
+              continue;
+            }
+
+            try {
+              const delRes = await fetch(
+                webUrl() +
+                "/_api/web/lists/getbytitle('Employee Job')/items(" + itemId + ")",
+                {
+                  method: "POST",
+                  credentials: "same-origin",
+                  headers: {
+                    "X-RequestDigest": digest,
+                    "IF-MATCH": "*",
+                    "X-HTTP-Method": "DELETE"
+                  }
+                }
+              );
+              if (!delRes.ok && delRes.status !== 404) {
+                const t = await delRes.text();
+                throw new Error(delRes.status + " :: " + t);
+              }
+            } catch (err) {
+              console.error(err);
+            }
+
+            const safeJobId = String(jobId || "").trim();
+            if (safeJobId) {
+              try {
+                const interestedRes = await spJson(
+                  webUrl() +
+                  "/_api/web/lists/getbytitle('Interested Jobs')/items" +
+                  "?$select=Id,JobID,EmployeeID" +
+                  "&$filter=JobID eq '" + safeJobId.replace(/'/g, "''") +
+                  "' and EmployeeID eq '" + employeeIdText.replace(/'/g, "''") + "'" +
+                  "&$top=1",
+                  { method: "GET" }
+                );
+
+                if (interestedRes.value && interestedRes.value.length) {
+
+                  const interestedId = interestedRes.value[0].Id;
+
+                  const delInterested = await fetch(
+                    webUrl() +
+                    "/_api/web/lists/getbytitle('Interested Jobs')/items(" + interestedId + ")",
+                    {
+                      method: "POST",
+                      credentials: "same-origin",
+                      headers: {
+                        "X-RequestDigest": digest,
+                        "IF-MATCH": "*",
+                        "X-HTTP-Method": "DELETE"
+                      }
+                    }
+                  );
+
+                  if (!delInterested.ok && delInterested.status !== 404) {
+                    const t = await delInterested.text();
+                    throw new Error(delInterested.status + " :: " + t);
+                  }
+                }
+              } catch (err) {
+                console.error(err);
+              }
+            }
+
+            allJobs = allJobs.filter(j => String(j.Id) !== String(itemId));
+          }
+
+          alert(filter === "Applied"
+            ? "Selected applications withdrawn."
+            : "Selected jobs deleted.");
+
+          renderFilteredJobs(filter);
+
+        } catch (err) {
+          console.error(err);
+          alert("Error occurred during action.");
+        }
+
+        btn.disabled = false;
+      }
+    });
+
+    async function getListEntityType(listTitle) {
+      const info = await spJson(
+        webUrl() + "/_api/web/lists/getbytitle('" + encodeURIComponent(listTitle) + "')?$select=ListItemEntityTypeFullName",
+        { method: "GET" }
+      );
+      return info.ListItemEntityTypeFullName;
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById("cvStatus");
+      if (el) el.textContent = msg || "";
+    }
+
+    function setDisabledSave(disabled) {
+      const btn = document.getElementById("cvSaveBtn");
+      if (btn) btn.disabled = !!disabled;
+    }
+
+    function showCurrent(serverRelativeUrl, fileName) {
+      const wrap = document.getElementById("cvCurrentWrap");
+      const link = document.getElementById("cvCurrentLink");
+      const name = document.getElementById("cvCurrentName");
+      if (!wrap || !link || !name) return;
+
+      const downloadUrl = toDownloadUrl(serverRelativeUrl);
+      link.href = downloadUrl || '#';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      if (fileName) {
+        link.setAttribute('download', String(fileName));
+      } else {
+        link.removeAttribute('download');
+      }
+      name.textContent = fileName || "";
+      wrap.style.display = "block";
+    }
+
+    function hideCurrent() {
+      const wrap = document.getElementById("cvCurrentWrap");
+      if (wrap) wrap.style.display = "none";
+    }
+
+    async function getLibraryRootFolderServerRelativeUrl() {
+      return LIB_SERVER_RELATIVE_URL;
+    }
+
+    async function getOrCreateEmployeeDetailsItemId(userId, digest) {
+      const userIdText = String(userId);
+
+      // Find by EmployeeID text field
+      const items = await spJson(
+        webUrl() +
+        "/_api/web/lists/getbytitle('" + encodeURIComponent(LIST_NAME) + "')/items" +
+        "?$select=Id,EmployeeID" +
+        "&$filter=EmployeeID eq '" + userIdText.replace(/'/g, "''") + "'" +
+        "&$top=1",
+        { method: "GET" }
+      );
+
+      const existing = items && items.value && items.value[0] ? items.value[0] : null;
+      if (existing) return existing.Id;
+
+      // Create if not found
+      const entityType = await getListEntityType(LIST_NAME);
+
+      const created = await spJson(
+        webUrl() + "/_api/web/lists/getbytitle('" + encodeURIComponent(LIST_NAME) + "')/items",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json;odata=nometadata",
+            "X-RequestDigest": digest
+          },
+          body: JSON.stringify({
+            Title: "Resume - " + userIdText,
+            EmployeeID: userIdText
+          })
+        }
+      );
+
+      return created.Id;
+    }
+
+    async function getFieldInfo(listTitle, fieldTitleOrInternalName) {
+      // Try by internal name first
+      try {
+        const f = await spJson(
+          webUrl() + "/_api/web/lists/getbytitle('" + encodeURIComponent(listTitle) + "')/fields/getbyinternalnameortitle('" +
+          encodeURIComponent(fieldTitleOrInternalName) + "')?$select=Title,InternalName,TypeAsString,AllowMultipleValues",
+          { method: "GET" }
+        );
+        return f;
+      } catch {
+        // fallback: search by Title
+      }
+
+      const fields = await spJson(
+        webUrl() + "/_api/web/lists/getbytitle('" + encodeURIComponent(listTitle) + "')/fields?$select=Title,InternalName,TypeAsString,AllowMultipleValues",
+        { method: "GET" }
+      );
+
+      const match = (fields.value || []).find(x => String(x.Title).toLowerCase() === String(fieldTitleOrInternalName).toLowerCase());
+      if (!match) throw new Error("Field not found: " + fieldTitleOrInternalName);
+      return match;
+    }
+
+
+    async function updateResumeLookup(employeeItemId, libraryItemId, digest) {
+      // Detect field config (internal name + single/multi lookup)
+      const field = await getFieldInfo(LIST_NAME, LOOKUP_INTERNAL_NAME);
+
+      if (String(field.TypeAsString).toLowerCase().indexOf("lookup") === -1) {
+        throw new Error(`Field '${field.Title}' is not a Lookup field (TypeAsString=${field.TypeAsString}).`);
+      }
+
+      const internal = field.InternalName; // this is the TRUE internal name
+      const updateFieldName = internal + "Id";
+
+      const body = {};
+      if (field.AllowMultipleValues) {
+        body[updateFieldName] = { results: [Number(libraryItemId)] };
+      } else {
+        body[updateFieldName] = Number(libraryItemId);
+      }
+
+      const url =
+        webUrl() +
+        "/_api/web/lists/getbytitle('" + encodeURIComponent(LIST_NAME) + "')/items(" +
+        employeeItemId +
+        ")";
+
+      const res = await fetch(url, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          Accept: "application/json;odata=nometadata",
+          "Content-Type": "application/json;odata=nometadata",
+          "X-RequestDigest": digest,
+          "IF-MATCH": "*",
+          "X-HTTP-Method": "MERGE"
+        },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(res.status + " :: " + text);
+      }
+
+      // Verify (read back)
+      const verify = await spJson(
+        webUrl() +
+        "/_api/web/lists/getbytitle('" + encodeURIComponent(LIST_NAME) + "')/items(" +
+        employeeItemId +
+        ")?$select=Id," + encodeURIComponent(internal) + "/Id&$expand=" + encodeURIComponent(internal),
+        { method: "GET" }
+      );
+
+      console.log("[CV] Resume lookup updated", {
+        employeeItemId,
+        libraryItemId,
+        fieldInternalName: internal,
+        allowMultiple: field.AllowMultipleValues,
+        verify
+      });
+    }
+
+    async function uploadOverwrite(file, folderServerRelUrl, fileName, digest) {
+      const url =
+        webUrl() +
+        "/_api/web/GetFolderByServerRelativeUrl('" +
+        encodeURIComponent(folderServerRelUrl).replace(/%2F/g, "/") +
+        "')/Files/add(url='" +
+        encodeURIComponent(fileName).replace(/'/g, "''") +
+        "',overwrite=true)";
+
+      const res = await fetch(url, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          Accept: "application/json;odata=nometadata",
+          "X-RequestDigest": digest
+        },
+        body: file
+      });
+
+      const text = await res.text();
+      if (!res.ok) throw new Error(res.status + " :: " + text);
+      return text ? JSON.parse(text) : {};
+    }
+
+    async function getFileInfoByUrl(serverRelUrl) {
+      return await spJson(
+        webUrl() +
+        "/_api/web/GetFileByServerRelativeUrl('" +
+        encodeURIComponent(serverRelUrl).replace(/%2F/g, "/") +
+        "')?$select=ServerRelativeUrl,Name,ListItemAllFields/Id&$expand=ListItemAllFields",
+        { method: "GET" }
+      );
+    }
+
+    async function loadCurrentForUser(user) {
+      try {
+        const folderUrl = await getLibraryRootFolderServerRelativeUrl();
+        const safeName = sanitizeFilePart(user.Title || "User");
+        const fileName = safeName + "_" + user.Id + ".pdf";
+        const serverRelUrl = folderUrl.replace(/\/$/, "") + "/" + fileName;
+
+        const info = await getFileInfoByUrl(serverRelUrl);
+
+        showCurrent(info.ServerRelativeUrl, info.Name || fileName);
+      } catch (e) {
+        // If not found, hide current
+        hideCurrent();
+      }
+    }
+
+    async function init() {
+      let tries = 0;
+      while (tries < 60 && !document.getElementById("cvSaveBtn")) {
+        await new Promise(r => setTimeout(r, 200));
+        tries++;
+      }
+
+      const input = document.getElementById("cvFileInput");
+      const saveBtn = document.getElementById("cvSaveBtn");
+      if (!input || !saveBtn) return;
+
+      setDisabledSave(false);
+      setStatus("Loading current CV...");
+      const user = await getCurrentUser();
+      await loadCurrentForUser(user);
+      setStatus("");
+
+      saveBtn.addEventListener("click", async function () {
+        try {
+          const file = input.files && input.files[0];
+          if (!file) {
+            setStatus("Please choose a PDF first.");
+            return;
+          }
+
+          const isPdf =
+            (file.type && file.type.toLowerCase() === "application/pdf") ||
+            (file.name && file.name.toLowerCase().endsWith(".pdf"));
+
+          if (!isPdf) {
+            setStatus("Only PDF files are allowed.");
+            return;
+          }
+
+          const maxBytes = MAX_MB * 1024 * 1024;
+          if (file.size > maxBytes) {
+            setStatus("File is too large. Max size is " + MAX_MB + " MB.");
+            return;
+          }
+
+          setDisabledSave(true);
+          setStatus("Saving...");
+
+          const digest = await spDigest();
+          const me = await getCurrentUser();
+
+          const safeName = sanitizeFilePart(me.Title || "User");
+          const fileName = safeName + "_" + me.Id + ".pdf";
+
+          const folderUrl = await getLibraryRootFolderServerRelativeUrl();
+          const uploaded = await uploadOverwrite(file, folderUrl, fileName, digest);
+
+          // resolve library item id + url (upload response varies)
+          let libraryItemId = uploaded && uploaded.ListItemAllFields && uploaded.ListItemAllFields.Id;
+          let serverRel = uploaded && uploaded.ServerRelativeUrl;
+
+          if (!libraryItemId || !serverRel) {
+            const info = await getFileInfoByUrl(folderUrl.replace(/\/$/, "") + "/" + fileName);
+            libraryItemId = info.ListItemAllFields.Id;
+            serverRel = info.ServerRelativeUrl;
+          }
+
+          const employeeItemId = await getOrCreateEmployeeDetailsItemId(me.Id, digest);
+          await updateResumeLookup(employeeItemId, libraryItemId, digest);
+
+          showCurrent(serverRel, fileName);
+
+          setStatus("Saved.");
+          input.value = "";
+        } catch (e) {
+          console.error(e);
+          setStatus("Save failed: " + (e && e.message ? e.message : e));
+        } finally {
+          setDisabledSave(false);
+        }
+      });
+    }
+
+    init().catch(function (e) {
+      console.error(e);
+      setStatus("Init failed: " + (e && e.message ? e.message : e));
+    });
+  })();
+</script>

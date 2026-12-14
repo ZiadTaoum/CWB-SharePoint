@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "lost-and-found-client-side-solution",
+    "id": "45037d87-f2c3-44fd-a347-973b3bd042aa",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "lost-and-found description"
+      },
+      "longDescription": {
+        "default": "lost-and-found description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "lost-and-found Feature",
+        "description": "The feature that activates elements of the lost-and-found solution.",
+        "id": "24815853-dd6d-476f-9060-51e8e0072369",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/lost-and-found.sppkg"
+  }
+}

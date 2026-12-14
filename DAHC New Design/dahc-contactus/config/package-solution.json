@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-contactus-client-side-solution",
+    "id": "0b2a3898-0bcb-490c-b722-1e2ebbb5e2e0",
+    "version": "1.0.0.1",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-contactus description"
+      },
+      "longDescription": {
+        "default": "dahc-contactus description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-contactus Feature",
+        "description": "The feature that activates elements of the dahc-contactus solution.",
+        "id": "f03dd6ca-09fa-43b4-9640-01b545748958",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-contactus.sppkg"
+  }
+}

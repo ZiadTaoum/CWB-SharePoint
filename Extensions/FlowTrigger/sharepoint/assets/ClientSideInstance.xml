@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <ClientSideComponentInstance
+        Title="FlowTrigger"
+        Location="ClientSideExtension.ListViewCommandSet.CommandBar"
+        ComponentId="dccf4dce-5938-475c-8d0d-416fceef7cf4"
+        Properties="{&quot;flowUrl&quot;:&quot;https://prod-xx.westus.logic.azure.com:443/workflows/xxxxx/triggers/manual/paths/invoke?api-version=2016-10-01&amp;sp=%2Ftriggers%2Fmanual%2Frun&amp;sv=1.0&amp;sig=xxxxx&quot;,&quot;targetListTitle&quot;:&quot;&quot;}"
+        ListTemplateId="100">
+    </ClientSideComponentInstance>
+</Elements>
+

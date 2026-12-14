@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "my-information",
+    "libraryId": "6d4a9893-5f35-4579-a8bc-2a8d59c01b1b",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "MyInformation",
+    "solutionShortDescription": "MyInformation description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "header-footer-extension-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/headerFooterExtension/HeaderFooterExtensionApplicationCustomizer.js",
+          "manifest": "./src/extensions/headerFooterExtension/HeaderFooterExtensionApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "HeaderFooterExtensionApplicationCustomizerStrings": "lib/extensions/headerFooterExtension/loc/{locale}.js"
+  }
+}

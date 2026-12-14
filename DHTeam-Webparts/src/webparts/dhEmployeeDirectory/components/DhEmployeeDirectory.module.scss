@@ -1,0 +1,106 @@
+.dhEmployeeDirectory {
+
+  .dir-letters a {
+    font-family: "DubaiFont Light", Helvetica, Arial, sans-serif;
+    color: #32affc;
+    font-size: 14px;
+    line-height: 20px;
+    border: solid 1px #E5EBF0 !important;
+    padding: 3px 7px;
+    text-decoration: none !important;
+    border-radius: 5px;
+    margin: 0 2px;
+  }
+
+  #AZList a:last-child {
+    border: solid 1px transparent !important;
+    min-width: max-content;
+    font-weight: bold;
+    padding: 3px 7px;
+    text-decoration: none !important;
+    border-radius: 5px;
+    color: #32affc !important;
+  }
+
+  .ed_listTitle {
+    color: #002F70;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 24px;
+    margin: 10px 0px;
+  }
+
+  #directoryList {
+    min-height: 320px;
+  }
+
+  .EdList_item {
+    padding: 20px;
+    border: 1px solid #E5EBF0;
+    border-radius: 16px;
+    margin: 10px 0px;
+  }
+
+  .profile-head {
+    display: flex;
+  }
+
+  .profile-head .thumbnail {
+    margin-top: 0px;
+    margin-right: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 90px;
+    min-width: 90px;
+    height: 90px;
+    background: #ccc;
+  }
+
+  .profile-head .thumbnail img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .profile-head .infos span {
+    margin-top: 8px;
+    font-family: "DubaiFont Regular", Helvetica, Arial, sans-serif;
+    text-decoration: none;
+    color: #002F70;
+    display: flex;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .profile-head .infos .designation {
+    font-family: "DubaiFont Medium", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 28px;
+    color: #002F70;
+  }
+
+  .Ed_searcform {
+    max-width: 100%;
+    position: relative;
+  }
+
+  .Ed_searcform .Ed_searchInput {
+    width: 450px;
+    padding: 10px 20px 10px 44px !important;
+    outline: none;
+  }
+
+  .Ed_searcform .search-button {
+    align-items: center;
+    background: 0 0;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    left: 34.5%;
+    padding: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: opacity .2s ease;
+  }
+}

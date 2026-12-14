@@ -1,0 +1,28 @@
+<div class="d-flex flex-column ">
+    <span class="title-OurCareer">
+
+        Our Career
+    </span>
+    <div class="d-flex justify-content-between align-items-center">
+        <span class="subtitle-OurCareer">Enjoy Every Holiday</span>
+        <a href="../../English/SitePages/AllCourses.aspx"
+            class="view-all-btn d-flex align-items-center">View All
+            <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+        </a>
+    </div>
+
+    <div class="mt-4 OurCareers">
+        {{Item}} <div class="OurCareer-row d-flex justify-content-between">
+            <div class="d-flex flex-column">
+                <div class="title">{{English_Title}}</div>
+                <div class="desc">
+                    Posted on : 
+                    <div class="value">{{English_Date}}</div>
+                </div>
+            </div>
+            <button href ="{{Link}}">
+                Apply
+            </button>
+        </div>{{/Item}}
+    </div>
+</div>

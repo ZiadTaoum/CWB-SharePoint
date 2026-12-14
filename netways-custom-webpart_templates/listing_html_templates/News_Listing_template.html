@@ -1,0 +1,397 @@
+<!-------RoW Template-->
+<div class="row custom-container-listing g-5">
+    {{items}}
+</div>
+<style>
+    .new-joiner-listing {
+        display: none;
+    }
+</style>
+<!-----------------------English item template-->
+<div class="col-md-6 mb-4">
+    <div class="news-card" style="border-radius: 16px ; box-shadow: 0px 4px 12px 0px #99ADC226;">
+        <div class="news-card-image">
+            <img src="{{Image}}" alt="{{Title}}" class="d-block w-100" style="border-radius: 12px;" />
+        </div>
+        <div class="mx-4 d-flex flex-column"
+            style=" padding: 1rem ; min-height: 185px;  margin-bottom: 0; margin-top: 1rem;">
+            {{socialComponent}}
+            <h2 className="news-card-title hide-ar">{{Title}}</h2>
+      
+            <div class="news-card-description hide-ar"
+                style=" display: -webkit-box; webkit-box-orient: vertical; webkit-lineclamp: 2; overflow:hidden; ">
+                {{English_Description}}</div>
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="news-card-date">{{date_date}}</div>
+
+
+                <a href="../../English/SitePages/NewsDetails.aspx?CustomID={{ID}}&English_Title={{Title}}&Parent_Page=AllNews&Parent_Label=All News"
+                    class="news-learn-more hide-ar">
+                    Learn more <i class="fa fa-chevron-right" style="color: #002F70;
+                        "></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-----------------------Arabic item template-->
+<div class="col-md-6 mb-4">
+    <div class="news-card" style="border-radius: 16px ; box-shadow: 0px 4px 12px 0px #99ADC226;">
+        <div class="news-card-image">
+            <img src="{{Image}}" alt="{{Title}}" class="d-block w-100" style="border-radius: 12px;" />
+        </div>
+        <div class="mx-4 d-flex flex-column"
+            style=" padding: 1rem ; min-height: 185px;  margin-bottom: 0; margin-top: 1rem;">
+            {{socialComponent}}
+            <h2 className="news-card-title hide-en">{{Arabic_Title}}</h2>
+
+            <div class="news-card-description hide-en"
+                style=" display: -webkit-box; webkit-box-orient: vertical; webkit-lineclamp: 2; overflow:hidden; ">
+                {{Arabic_Description}}</div>
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="news-card-date" style="width: fit-content;">{{date_date}}</div>
+
+
+                <a href="../../GeneralWorkspaceTemplate/SitePages/NewsDetails.aspx?CustomID={{ID}}&English_Title={{Arabic_Title}}&Parent_Page=AllNews&Parent_Label=جميع الاخبار"
+                    class="news-learn-more hide-en">
+                    عرض المزيد <i class="fa fa-chevron-right" style="color: #002F70; transform:rotateY(-180deg);
+                        "></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        'use strict';
+
+        console.log('🔧 Property Pane JS Code: Initializing...');
+
+        let isInitialized = false;
+        let retryCount = 0;
+        const maxRetries = 10;
+        let cachedPeriodDays = null;
+        let initialFilterDone = false;
+        let pendingMutationNodes = new Set();
+        let mutationDebounceTimer = null;
+
+        // Helpers
+        function getRootWin() {
+            return (window.top && window.top.document) ? window.top : window;
+        }
+
+        function getRootDoc() {
+            return (window.top && window.top.document) ? window.top.document : document;
+        }
+
+        function getSiteUrl() {
+            const ctx = window._spPageContextInfo || (window.top && window.top._spPageContextInfo);
+            if (ctx && (ctx.webAbsoluteUrl || ctx.siteAbsoluteUrl)) return ctx.webAbsoluteUrl || ctx.siteAbsoluteUrl;
+            const win = getRootWin();
+            return win.location.origin + win.location.pathname.split('/').slice(0, 4).join('/');
+        }
+
+        function addVisibilityBlocker() {
+            if (document.getElementById('dahcFilterBlocker')) return;
+            const style = document.createElement('style');
+            style.id = 'dahcFilterBlocker';
+            style.textContent = `
+          [data-automation-id*="dahcNetwaysDynamicListing"],
+          .dahc-netways-dynamic-listing,
+          [class*="dahcNetwaysDynamicListing"],
+          .item-card,
+          .new-joiners-card,
+          .new-joiner-wrapper .col-md-3,
+          .new-joiner-wrapper [class*="card"] {
+            visibility: hidden !important;
+          }
+        `;
+            document.head.appendChild(style);
+        }
+
+        function removeVisibilityBlocker() {
+            const el = document.getElementById('dahcFilterBlocker');
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+        }
+
+        function parseDateFromElement(dateElement) {
+            if (!dateElement) return null;
+            const attrDate = dateElement.getAttribute('datetime') || dateElement.getAttribute('data-date');
+            const dateStr = (attrDate || dateElement.textContent || '').trim();
+            return parseDateFromString(dateStr);
+        }
+
+        function filterElements(elements, cutoffDate, days) {
+            let removed = 0;
+            elements.forEach((container) => {
+                const dateElement = container.querySelector('[class*="date"], [class*="time"], .date, .time, .new-joiners-card-time');
+                const itemDate = parseDateFromElement(dateElement);
+                if (itemDate && !isNaN(itemDate.getTime())) {
+                    const itemUtcStart = new Date(Date.UTC(
+                        itemDate.getFullYear(),
+                        itemDate.getMonth(),
+                        itemDate.getDate()
+                    ));
+                    if (itemUtcStart < cutoffDate) {
+                        if (container && container.parentNode) {
+                            container.parentNode.removeChild(container);
+                            removed++;
+                        }
+                    }
+                }
+            });
+            return removed;
+        }
+
+        // Parse various date formats safely
+        function parseDateFromString(text) {
+            if (!text) return null;
+            const raw = String(text).trim();
+            if (!raw) return null;
+            const native = new Date(raw);
+            if (!isNaN(native.getTime())) return native;
+            const tokenMatch = raw.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{4}[\-\/]\d{1,2}[\-\/]\d{1,2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{2,4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{2,4})/);
+            const token = tokenMatch ? tokenMatch[1] : raw;
+            let m = token.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+            if (m) {
+                const d = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, y = m[3].length === 2 ? (2000 + parseInt(m[3], 10)) : parseInt(m[3], 10);
+                const dt = new Date(y, mo, d);
+                return isNaN(dt.getTime()) ? null : dt;
+            }
+            m = token.match(/^(\d{4})[\-\/](\d{1,2})[\-\/](\d{1,2})$/);
+            if (m) {
+                const y = parseInt(m[1], 10), mo = parseInt(m[2], 10) - 1, d = parseInt(m[3], 10);
+                const dt = new Date(y, mo, d);
+                return isNaN(dt.getTime()) ? null : dt;
+            }
+            const monthNames = { january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
+            m = token.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{2,4})$/);
+            if (m) {
+                const d = parseInt(m[1], 10), mo = monthNames[m[2].toLowerCase()], y = m[3].length === 2 ? (2000 + parseInt(m[3], 10)) : parseInt(m[3], 10);
+                if (mo !== undefined) {
+                    const dt = new Date(y, mo, d);
+                    return isNaN(dt.getTime()) ? null : dt;
+                }
+            }
+            m = token.match(/^([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{2,4})$/);
+            if (m) {
+                const mo = monthNames[m[1].toLowerCase()], d = parseInt(m[2], 10), y = m[3].length === 2 ? (2000 + parseInt(m[3], 10)) : parseInt(m[3], 10);
+                if (mo !== undefined) {
+                    const dt = new Date(y, mo, d);
+                    return isNaN(dt.getTime()) ? null : dt;
+                }
+            }
+            m = token.match(/^([A-Za-z]{3,9})\s+(\d{1,2})$/);
+            if (m) {
+                const mo = monthNames[m[1].toLowerCase()];
+                const d = parseInt(m[2], 10);
+                if (mo !== undefined) {
+                    const y = new Date().getFullYear();
+                    const dt = new Date(y, mo, d);
+                    return isNaN(dt.getTime()) ? null : dt;
+                }
+            }
+            m = token.match(/^(\d{1,2})\s+([A-Za-z]{3,9})$/);
+            if (m) {
+                const d = parseInt(m[1], 10);
+                const mo = monthNames[m[2].toLowerCase()];
+                if (mo !== undefined) {
+                    const y = new Date().getFullYear();
+                    const dt = new Date(y, mo, d);
+                    return isNaN(dt.getTime()) ? null : dt;
+                }
+            }
+            return null;
+        }
+
+        // Get period from SiteSettings (default 14 days)
+        async function getPeriod() {
+            try {
+                console.log('📅 Getting period from SiteSettings...');
+                if (cachedPeriodDays !== null) {
+                    return cachedPeriodDays;
+                }
+                const siteUrl = getSiteUrl();
+
+                console.log(`🌐 Site URL: ${siteUrl}`);
+
+                const response = await fetch(
+                    `${siteUrl}/_api/web/lists/getbytitle('SiteSettings')/items?$filter=Key eq 'NewJoinerPeriod'&$select=Value`,
+                    {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json;odata=nometadata' },
+                        credentials: 'same-origin'
+                    }
+                );
+
+                const data = await response.json();
+                console.log('📊 SiteSettings response:', data);
+
+                if (data.value && data.value.length > 0) {
+                    const period = data.value[0].Value;
+                    const days = parseInt(period);
+                    const result = isNaN(days) ? 14 : days;
+                    console.log(`✅ Found period setting: "${period}" -> ${result} days`);
+                    cachedPeriodDays = result;
+                    return cachedPeriodDays;
+                }
+                console.log('⚠️ No period setting found, using default: 14 days');
+                cachedPeriodDays = 14;
+                return cachedPeriodDays;
+            } catch (error) {
+                console.error('❌ Error getting period:', error);
+                cachedPeriodDays = 14;
+                return cachedPeriodDays;
+            }
+        }
+
+        // Apply date filtering
+        async function filterItems() {
+            try {
+                console.log('🔍 Starting client-side filtering...');
+                const rootDoc = getRootDoc();
+
+                const newJoinerPresence = rootDoc.querySelector('.new-joiner-wrapper, .new-joiner-container, [class*="newJoiner"], [class*="NewJoiner"]');
+                if (newJoinerPresence) {
+                    console.log('⏭️ Skipping New Joiner (server-side filtering)');
+                    removeVisibilityBlocker();
+                    initialFilterDone = true;
+                    return;
+                }
+
+                const days = await getPeriod();
+                const cutoffDate = new Date(Date.now() - (days * 24 * 60 * 60 * 1000));
+                const cutoffStartOfDay = new Date(cutoffDate);
+                cutoffStartOfDay.setUTCHours(0, 0, 0, 0);
+                console.log(`📅 Cutoff start of day (UTC): ${cutoffStartOfDay.toISOString()} (${days} days ago)`);
+
+                const webpartContainers = rootDoc.querySelectorAll('[data-automation-id*="dahcNetwaysDynamicListing"], .dahc-netways-dynamic-listing, [class*="dahcNetwaysDynamicListing"]');
+
+                if (webpartContainers.length === 0) {
+                    console.log('⚠️ No webpart containers found for filtering');
+                    const fallbackItems = rootDoc.querySelectorAll('.item-card, .col-md-3, .col-lg-3, [class*="item"], [class*="card"]');
+                    if (fallbackItems.length === 0) {
+                        return;
+                    }
+                    console.log(`🎯 Fallback: Found ${fallbackItems.length} items to filter`);
+                    const removed = filterElements(fallbackItems, cutoffStartOfDay, days);
+                    console.log(`🧹 Fallback removed ${removed} items`);
+                    return;
+                }
+
+                console.log(`🎯 Found ${webpartContainers.length} webpart containers to filter`);
+
+                webpartContainers.forEach((webpartContainer, index) => {
+                    const containers = webpartContainer.querySelectorAll('.item-card, .col-md-3, .col-lg-3, [class*="item"], [class*="card"], .new-joiners-card');
+                    const removed = filterElements(containers, cutoffStartOfDay, days);
+                    console.log(`🧹 Container ${index + 1} removed ${removed} items`);
+                });
+
+                console.log('✅ Client-side filtering completed');
+            } catch (error) {
+                console.error('❌ Error during client-side filtering:', error);
+            } finally {
+                removeVisibilityBlocker();
+                initialFilterDone = true;
+
+                // ✅ NEW: Show .new-joiner-listing after filtering
+                const joinerList = document.querySelectorAll('.new-joiner-listing');
+                joinerList.forEach(el => el.style.display = 'flex');
+            }
+        }
+
+        // Initialize with retry logic
+        function init() {
+            if (isInitialized) {
+                console.log('⏭️ Already initialized, skipping...');
+                return;
+            }
+
+            addVisibilityBlocker();
+            console.log(`🔄 Initialization attempt ${retryCount + 1}/${maxRetries + 1}`);
+
+            const rootDoc = getRootDoc();
+            const hasContent = rootDoc.querySelector('.item-card, .col-md-3, .col-lg-3, [class*="dahcNetwaysDynamicListing"], .new-joiner-container');
+
+            if (!hasContent && retryCount < maxRetries) {
+                retryCount++;
+                console.log(`⏳ No content found, retrying in 1 second... (${retryCount}/${maxRetries})`);
+                setTimeout(init, 1000);
+                return;
+            }
+
+            if (hasContent) {
+                console.log('✅ Content found, starting filtering...');
+                filterItems();
+
+                const observer = new MutationObserver((mutations) => {
+                    if (!initialFilterDone) return;
+                    let foundRelevant = false;
+                    mutations.forEach(m => {
+                        m.addedNodes && m.addedNodes.forEach((n) => {
+                            if (n && n.nodeType === 1) {
+                                pendingMutationNodes.add(n);
+                                foundRelevant = true;
+                            }
+                        });
+                    });
+                    if (!foundRelevant) return;
+                    if (mutationDebounceTimer) clearTimeout(mutationDebounceTimer);
+                    mutationDebounceTimer = setTimeout(async () => {
+                        try {
+                            const days = await getPeriod();
+                            const cutoffDate = new Date(Date.now() - (days * 24 * 60 * 60 * 1000));
+                            const cutoffStartOfDay = new Date(cutoffDate);
+                            cutoffStartOfDay.setUTCHours(0, 0, 0, 0);
+                            const nodes = Array.from(pendingMutationNodes);
+                            pendingMutationNodes.clear();
+                            nodes.forEach((node) => {
+                                if (!(node instanceof Element)) return;
+                                const containers = node.querySelectorAll('.item-card, .col-md-3, .col-lg-3, [class*="item"], [class*="card"], .new-joiners-card');
+                                if (containers.length > 0) {
+                                    filterElements(containers, cutoffStartOfDay, days);
+                                } else if (node.matches && node.matches('.item-card, .col-md-3, .col-lg-3, [class*="item"], [class*="card"], .new-joiners-card')) {
+                                    filterElements([node], cutoffStartOfDay, days);
+                                }
+                            });
+                        } catch (e) {
+                            console.warn('Deferred filter error:', e);
+                        }
+                    }, 200);
+                });
+                observer.observe(rootDoc.body, { childList: true, subtree: true });
+
+                isInitialized = true;
+                console.log('🎉 Initialization completed successfully');
+
+                // ✅ NEW: Show .new-joiner-listing after init completes
+                const joinerList = document.querySelectorAll('.new-joiner-listing');
+                joinerList.forEach(el => el.style.visibility = 'visible');
+            } else {
+                console.log('⚠️ Max retries reached, initialization failed');
+                removeVisibilityBlocker();
+            }
+        }
+
+        const rootWinStart = getRootWin();
+        const rootDocStart = getRootDoc();
+        if (rootDocStart.readyState === 'loading') {
+            console.log('📄 Document still loading, waiting for DOMContentLoaded...');
+            rootDocStart.addEventListener('DOMContentLoaded', () => {
+                console.log('📄 DOMContentLoaded fired, starting initialization immediately...');
+                setTimeout(init, 0);
+            });
+        } else {
+            console.log('📄 Document already loaded, starting initialization immediately...');
+            setTimeout(init, 0);
+        }
+
+        rootWinStart.addEventListener('load', () => {
+            console.log('🌐 Window load event fired, ensuring initialization...');
+            setTimeout(init, 0);
+        });
+
+        console.log('🔧 Property Pane JS Code: Setup completed');
+
+    })();
+</script>

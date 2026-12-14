@@ -1,0 +1,23 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "ImagePickerForm",
+    "componentType": "extension",
+    "extensionType": "FormCustomizer",
+    "template": "react",
+    "componentName": "ImagePickerForm",
+    "componentDescription": "Custom form to select images from a document library",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "image-picker-form",
+    "libraryId": "00489ec9-10ac-48e6-9c84-03264052d4e8",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionShortDescription": "ImagePickerForm description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "loader",
+    "libraryId": "90d94ed0-8c7d-4097-a9bd-365e6eb8fe5a",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "loader",
+    "solutionShortDescription": "loader description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer"
+  }
+}

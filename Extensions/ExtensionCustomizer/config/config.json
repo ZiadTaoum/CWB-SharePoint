@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "extension-customizer-dahc-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/extensionCustomizerDahc/ExtensionCustomizerDahcApplicationCustomizer.js",
+          "manifest": "./src/extensions/extensionCustomizerDahc/ExtensionCustomizerDahcApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "ExtensionCustomizerDahcApplicationCustomizerStrings": "lib/extensions/extensionCustomizerDahc/loc/{locale}.js"
+  }
+}

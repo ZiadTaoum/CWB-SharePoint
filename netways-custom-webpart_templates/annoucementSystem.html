@@ -1,0 +1,468 @@
+<div id="directorPopup" class="director-popup-content">
+    <div class="content-popup-ourteam" id="our-teampopupContent">
+
+    </div>
+</div>
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+
+<div class="d-flex justify-content-between align-items-center w-100">
+    <div class="section-title w-100" style="margin-top:0px !important">
+        <div class="main-title">
+            <h1 class="hide-ar">Manage Announcements</h1>
+            <h1 class="hide-en"> استبيان رضا الموظفين
+            </h1>
+            <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+            </svg>
+        </div>
+        <div class="events-header d-flex flex-column  align-items-start">
+            <p class="hide-ar mb-2" style="text-align:start;">Check all Announcements!</p>
+            <p class="hide-en mb-2" style="text-align:start;"> اطلع على جميع استبيانات الموظفين!</p>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end align-items-center">
+        <div id="search-box-a" class="mx-3"></div>
+
+        <button class="btn btn-annoucement-system" onclick="addAnnouncement()">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M5 6.66667H0.833336C0.597225 6.66667 0.399447 6.58667 0.240003 6.42667C0.0805585 6.26667 0.000558429 6.06889 2.87356e-06 5.83334C-0.000552682 5.59778 0.0794474 5.4 0.240003 5.24C0.400559 5.08 0.598336 5 0.833336 5H5V0.833336C5 0.597225 5.08 0.399447 5.24 0.240003C5.4 0.0805585 5.59778 0.000558429 5.83334 2.87356e-06C6.06889 -0.000552682 6.26695 0.0794474 6.4275 0.240003C6.58806 0.400559 6.66778 0.598336 6.66667 0.833336V5H10.8333C11.0694 5 11.2675 5.08 11.4275 5.24C11.5875 5.4 11.6672 5.59778 11.6667 5.83334C11.6661 6.06889 11.5861 6.26695 11.4267 6.4275C11.2672 6.58806 11.0694 6.66778 10.8333 6.66667H6.66667V10.8333C6.66667 11.0694 6.58667 11.2675 6.42667 11.4275C6.26667 11.5875 6.06889 11.6672 5.83334 11.6667C5.59778 11.6661 5.4 11.5861 5.24 11.4267C5.08 11.2672 5 11.0694 5 10.8333V6.66667Z"
+                    fill="white" />
+            </svg>
+            <div class="hide-en">اضافة </div>
+            <div class="hide-ar">Add </div>
+        </button>
+    </div>
+</div>
+
+
+<div class="d-flex flex-column  w-100">
+
+
+    <div class="annoucementSystemTable1">
+        <table class="table table-striped table-responsive annoucementSystemTable">
+            <thead>
+                <tr>
+                    <th data-column="ID" data-type="number">#
+                        <span class="sort-arrow">⇅</span>
+                    </th>
+                    <th data-column="Date_date" data-type="date">Date
+                        <span class="sort-arrow">⇅</span>
+                    </th>
+                    <th data-column="Subject" data-type="string">Subject
+                        <span class="sort-arrow">⇅</span>
+                    </th>
+                    <th data-column="Types" data-type="string">Type
+                        <span class="sort-arrow">⇅</span>
+                    </th>
+                    <th data-column="Sender" data-type="string">Sender
+                        <span class="sort-arrow">⇅</span>
+                    </th>
+                    <th data-column="Departments" data-type="string">Department
+                        <span class="sort-arrow">⇅</span>
+                    </th>
+                    <th data-column="Status" data-type="string">Status
+                        <span class="sort-arrow">⇅</span>
+                    </th>
+                    <th>Action</th>
+
+                </tr>
+            </thead>
+            <tbody>
+
+                {{items}}
+
+
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form" id="add-announcement-popup-content" style="display: none;">
+        <div id="add-announcement-form" class="p-3">
+            <div id="form-loader">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="add-announcement-popup" class="popup-scroll-inner p-4">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <div class="section-title w-100" style="margin-top:0px !important">
+                        <div class="main-title">
+                            <h1 class="hide-ar">Add Announcement</h1>
+                            </h1>
+
+                        </div>
+
+                    </div>
+                    <svg width="36" height="36" viewBox="0 0 36 36" onclick="closePopup()" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="18" cy="18" r="18" fill="#E5EBF0" />
+                        <path d="M24 12L12 24M12 12L24 24" stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mt-3">
+                        <label for="department">Department <span class="required">*</span></label>
+                        <select name="department" id="department-add-announcement" class="form-control">
+                            <option value="">Select Department</option>
+
+                        </select>
+                        <small class="field-error"></small>
+
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="type">Type <span class="required">*</span></label>
+                        <select name="type" id="type-add-announcement" class="form-control">
+                            <option value="">Select Type</option>
+
+                        </select>
+                        <small class="field-error"></small>
+
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-12 mt-3">
+                        <label for="subject">Subject <span class="required">*</span></label>
+                        <input type="text" name="subject" id="subject-add-announcement" class="form-control">
+                    </div>
+                    <div class="col-md-12 mt-3">
+                        <label for="to-groups">To <span class="required">*</span></label>
+                        <div class="d-flex gap-3 align-items-center flex-wrap" id="groupes">
+                        </div>
+                        <small id="error-groupes" class="field-error text-danger"></small>
+                    </div>
+                    <div class="col-md-12 mt-3">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="template" value="0" id="template" onchange="displayArEditor()">
+                            <label for="template">Do you have an arabic template?</label>
+                            <small class="field-error"></small>
+
+                        </div>
+
+
+
+                    </div>
+                    <div class="col-md-12">
+                        <label for="editor">English Template <span class="required">*</span></label>
+                        <textarea name="content" id="my-editor"></textarea>
+                        <small id="error-my-editor" class="field-error text-danger"></small>
+                    </div>
+
+                    <div class="col-md-12" id="ar-editor" style="display: none;">
+                        <label for="editor" class="mt-4">Arabic Template </label>
+                        <textarea name="content" id="my-ar-editor"></textarea>
+                        <small id="error-my-ar-editor" class="field-error text-danger"></small>
+                    </div>
+
+                </div>
+                <div class="col-md-12 d-flex justify-content-end gap-2 flex-md-row flex-column">
+                    <button type="button" class="btn  btn-annoucement-system"
+                        style="background-color: #002F70; border: none; padding: 10px 30px; width: 200px;"
+                        onclick="testSubmit()">
+                        Send Test Copy
+                    </button>
+                    <button type="button" class="btn btn-annoucement-system"
+                        style="background-color: #002F70; border: none; padding: 10px 30px;" onclick="submit()">
+                        Send
+                    </button>
+                    <button type="button" class="btn btn-annoucement-system-outline"
+                        onclick="closePopup()">Cancel</button>
+                </div>
+                <span class="btn-msg" id="test-submit-msg"></span>
+                <span class="btn-msg" id="submit-msg"></span>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<tr>
+    <th scope="row">{{ID}}</th>
+    <th scope="col">{{Date_date}}</th>
+    <th scope="col">{{Subject}}</th>
+    <th scope="col">{{Types}}</th>
+    <th scope="col">{{Sender}}</th>
+    <th scope="col">{{Departments}}</th>
+    <th scope="col">
+        <div class="status-{{Status}}"> {{Status}}</div>
+    </th>
+    <th scope="col"><button class="btn" onclick="addAnnouncementById({{ID}})">
+            <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/email.png" style="width: 40px; height: 40px;"
+                alt=""></button></th>
+</tr>
+
+
+
+<!----------------  Archive   ------------>
+<div class="d-flex justify-content-between align-items-center w-100">
+    <div class="section-title w-100" style="margin-top:0px !important">
+        <div class="main-title">
+            <h1 class="hide-ar">Archive </h1>
+            <h1 class="hide-en"> استبيان رضا الموظفين
+            </h1>
+            <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+            </svg>
+        </div>
+        <div class="events-header d-flex flex-column  align-items-start">
+            <p class="hide-ar mb-2" style="text-align:start;">Check the archive of announcements!</p>
+            <p class="hide-en mb-2" style="text-align:start;"> اطلع على جميع استبيانات الموظفين!</p>
+        </div>
+    </div>
+    <!-- <div class="d-flex justify-content-end align-items-center">
+        <button class="btn btn-annoucement-system" onclick="addAnnouncement()">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M5 6.66667H0.833336C0.597225 6.66667 0.399447 6.58667 0.240003 6.42667C0.0805585 6.26667 0.000558429 6.06889 2.87356e-06 5.83334C-0.000552682 5.59778 0.0794474 5.4 0.240003 5.24C0.400559 5.08 0.598336 5 0.833336 5H5V0.833336C5 0.597225 5.08 0.399447 5.24 0.240003C5.4 0.0805585 5.59778 0.000558429 5.83334 2.87356e-06C6.06889 -0.000552682 6.26695 0.0794474 6.4275 0.240003C6.58806 0.400559 6.66778 0.598336 6.66667 0.833336V5H10.8333C11.0694 5 11.2675 5.08 11.4275 5.24C11.5875 5.4 11.6672 5.59778 11.6667 5.83334C11.6661 6.06889 11.5861 6.26695 11.4267 6.4275C11.2672 6.58806 11.0694 6.66778 10.8333 6.66667H6.66667V10.8333C6.66667 11.0694 6.58667 11.2675 6.42667 11.4275C6.26667 11.5875 6.06889 11.6672 5.83334 11.6667C5.59778 11.6661 5.4 11.5861 5.24 11.4267C5.08 11.2672 5 11.0694 5 10.8333V6.66667Z"
+                    fill="white" />
+            </svg>
+            <div class="hide-en">اضافة </div>
+            <div class="hide-ar">Add </div>
+        </button>
+    </div> -->
+</div>
+<div class="annoucementSystemTable1">
+    <table class="table table-striped table-responsive annoucementSystemTable">
+        <thead>
+            <tr>
+                <th data-column="ID" data-type="number">#
+                    <span class="sort-arrow">⇅</span>
+                </th>
+                <th data-column="Date_date" data-type="date">Date
+                    <span class="sort-arrow">⇅</span>
+                </th>
+                <th data-column="Subject" data-type="string">Subject
+                    <span class="sort-arrow">⇅</span>
+                </th>
+                <th data-column="Types" data-type="string">Type
+                    <span class="sort-arrow">⇅</span>
+                </th>
+                <th data-column="Sender" data-type="string">Sender
+                    <span class="sort-arrow">⇅</span>
+                </th>
+                <th data-column="Departments" data-type="string">Department
+                    <span class="sort-arrow">⇅</span>
+                </th>
+                <th data-column="Status" data-type="string">Status
+                    <span class="sort-arrow">⇅</span>
+                </th>
+                <th>Action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+
+            {{items}}
+
+
+
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<tr>
+    <th scope="row">{{ID}}</th>
+    <th scope="col">{{Date_date}}</th>
+    <th scope="col">{{Subject}}</th>
+    <th scope="col">{{Types}}</th>
+    <th scope="col">{{Sender}}</th>
+    <th scope="col">{{Departments}}</th>
+    <th scope="col">
+        <div class="status-{{Status}}"> {{Status}}</div>
+    </th>
+    <th scope="col"><a class="btn"
+            href="/sites/Dev-DubaiHealth/English/admin/AnnouncementSystem/SitePages/AnnouncementDetails.aspx?CustomID={{ID}}">
+            <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/email.png" style="width: 40px; height: 40px;"
+                alt=""></a></th>
+</tr>
+
+<!--------------Announcement Details------>
+<article class="news-details">
+    <!-- Title above the media -->
+    <header class="ar-nd-title-container">
+        <h1 class="ar-nd-title">{{Subject||Title}}</h1>
+    </header>
+
+    <!-- Media/Image section -->
+
+
+    <!-- Date and Social actions row -->
+    <section class="nd-body">
+        <b>Sender:</b>
+        {{Sender|raw}}
+        <br></br>
+        <b>Department :</b>
+        {{Departments|raw}}
+        <br></br>
+        <b>Type :</b>
+        {{Types|raw}}
+    </section>
+    <!-- Body content -->
+    <section class="nd-body">
+        {{Body|raw}}
+    </section>
+    <section class="nd-body">
+        {{ArabicBody|raw}}
+    </section>
+</article>
+
+<div class="news-tabs d-flex flex-wrap">
+    <button class="news-tab active"><span class="hide-ar">English</span>
+    </button>
+    <button class="news-tab "><span class="hide-ar">Arabic</span>
+    </button>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="Departments" class="form-label">Department</label>
+        <select name="Departments" id="Departments" class="form-control" required>
+            <option value="">Select Department</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="Types" class="form-label">Type</label>
+        <select name="Types" id="Types" class="form-control" required>
+            <option value="">Select Type</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="Subject" class="form-label">Subject</label>
+    <input type="text" name="Subject" id="Subject" class="form-control" required>
+</div>
+
+<div class="mb-3">
+    <label for="Group" class="form-label">Recipients (You can select multi recipient by using ctrl button )</label>
+    <select name="Group" id="Group" class="form-control" multiple required>
+        <option value="">Select Recipients</option>
+    </select>
+</div>
+<div class=" mb-3">
+    <div class="checkbox-item">
+        <input type="checkbox" name="template" value="0" id="template" onchange="displayArEditor()">
+        <label for="template">Do you have an arabic template?</label>
+        <small class="field-error"></small>
+
+    </div>
+
+
+
+</div>
+<div class="mb-3">
+    <label for="Body" class="form-label">English Template</label>
+    <textarea name="Body" id="Body" class="form-control" rows="8" required></textarea>
+</div>
+
+<div class="mb-3" id="ar-editor" style="display:none;">
+    <label for="ArabicBody" class="form-label">Arabic Template</label>
+    <textarea name="ArabicBody" id="ArabicBody" class="form-control" rows="8"></textarea>
+</div>
+<input type="hidden" name="Date" value="{{Date.now}}" />
+<input type="hidden" name="Sender" value="Dubai Health Announcement System" />
+<input type="hidden" name="EmailBody" id="EmailBody" value="" />
+
+<input type="hidden" name="Status" id="Status" value="Not Sent" />
+
+
+<script>
+
+
+
+</script>
+
+
+
+<ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home"
+            type="button" role="tab" aria-controls="pills-home" aria-selected="true">Home</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile"
+            type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Profile</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact"
+            type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Contact</button>
+    </li>
+</ul>
+<div class="tab-content" id="pills-tabContent">
+    <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">...</div>
+    <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">...</div>
+    <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">...</div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="Departments" class="form-label">Department</label>
+        <select name="Departments" id="Departments" class="form-control" required>
+            <option value="">Select Department</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="Types" class="form-label">Type</label>
+        <select name="Types" id="Types" class="form-control" required>
+            <option value="">Select Type</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="Subject" class="form-label">Subject</label>
+    <input type="text" name="Subject" id="Subject" class="form-control" required>
+</div>
+
+<div class="mb-3">
+    <label for="Group" class="form-label">Recipients (You can select multi recipient by using ctrl button )</label>
+    <select name="Group" id="Group" class="form-control" multiple required>
+        <option value="">Select Recipients</option>
+    </select>
+</div>
+
+
+<ul class="nav nav-pills news-tabs mb-3" id="pills-tab" role="tablist">
+    <li class="nav-item" role="presentation" >
+        <a class="nav-link news-tab active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home"
+            type="button" role="tab" aria-controls="pills-home" aria-selected="true">English</a>
+    </li>
+    <li class="nav-item" role="presentation" >
+        <a class="nav-link news-tab" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile"
+            type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Arabic</a>
+    </li>
+   
+</ul>
+<div class="tab-content" id="pills-tabContent">
+    <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+        <div class="mb-3" id="en-editor">
+            <label for="Body" class="form-label">English Template</label>
+            <textarea name="Body" id="Body" class="form-control" rows="8" required></textarea>
+        </div>
+
+    </div>
+    <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+        <div class="mb-3 " id="ar-editor">
+            <label for="ArabicBody" class="form-label">Arabic Template</label>
+            <textarea name="ArabicBody" id="ArabicBody" class="form-control" rows="8"></textarea>
+        </div>
+    </div>
+</div>
+
+
+<input type="hidden" name="Date" value="{{Date.now}}" />
+<input type="hidden" name="Sender" value="Dubai Health Announcement System" />
+<input type="hidden" name="EmailBody" id="EmailBody" value="" />
+
+<input type="hidden" name="Status" id="Status" value="Not Sent" />

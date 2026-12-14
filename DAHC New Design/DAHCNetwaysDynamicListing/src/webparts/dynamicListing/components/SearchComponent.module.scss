@@ -1,0 +1,233 @@
+/* ===== SEARCH SECTION ===== */
+.searchSection {
+  margin-bottom: 24px;
+
+}
+
+/* ===== YEAR / MONTH LAYOUT (bootstrap-agnostic) ===== */
+.searchDateRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+}
+
+.searchDateCol {
+  padding: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.searchDateColSearch {
+  flex: 1 1 320px;
+  min-width: 240px;
+}
+
+.searchDateColSelect {
+  flex: 0 1 220px;
+  min-width: 160px;
+}
+
+@media (max-width: 768px) {
+  .searchDateRow {
+    gap: 12px;
+  }
+  .searchDateColSearch,
+  .searchDateColSelect {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+/* ===== YEAR / MONTH DROPDOWN ===== */
+.searchDateSelect {
+  width: 100%;
+  padding: 14px 20px !important;
+  font-size: 14px;
+  border: 1px solid #E5EBF0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #1A1A1A;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1L6 6L11 1' stroke='%23002F70' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #002F70;
+    box-shadow: 0 0 0 3px rgba(0, 47, 112, 0.1);
+  }
+
+  [dir="rtl"] & {
+    background-position: left 16px center;
+    padding-right: 20px !important;
+    padding-left: 44px !important;
+  }
+}
+
+.searchForm {
+  position: relative;
+
+  max-width: 100%;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 14px 20px 14px 48px !important;
+  font-size: 14px;
+  border: 1px solid #E5EBF0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #1A1A1A;
+  transition: all 0.2s ease;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: #002F70;
+    box-shadow: 0 0 0 3px rgba(0, 47, 112, 0.1);
+  }
+
+  &::placeholder {
+    color: #9CA3AF;
+  }
+
+  // RTL support
+  [dir="rtl"] & {
+    padding: 14px 48px 14px 20px !important;
+  }
+}
+
+.searchButton {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &:focus {
+    outline: 2px solid #002F70;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  // RTL support
+  [dir="rtl"] & {
+    left: auto;
+    right: 16px;
+  }
+
+  img, svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+}
+
+/* ===== SEARCH VARIANTS ===== */
+// Compact search (for use alongside filters)
+.searchSection.compact {
+  .searchInput {
+    padding: 12px 16px 12px 44px !important;
+    border-radius: 8px;
+    font-size: 14px;
+
+    [dir="rtl"] & {
+      padding: 12px 44px 12px 16px !important;
+    }
+  }
+
+  .searchButton {
+    left: 12px;
+
+    [dir="rtl"] & {
+      left: auto;
+      right: 12px;
+    }
+
+    img, svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+// Large search (hero style)
+.searchSection.large {
+  margin-bottom: 32px;
+
+  .searchInput {
+    padding: 18px 24px 18px 56px !important;
+    font-size: 16px;
+    border-radius: 16px;
+
+    [dir="rtl"] & {
+      padding: 18px 56px 18px 24px !important;
+    }
+  }
+
+  .searchButton {
+    left: 20px;
+
+    [dir="rtl"] & {
+      left: auto;
+      right: 20px;
+    }
+
+    img, svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .searchSection {
+    margin-bottom: 20px;
+  }
+
+  .searchInput {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .searchInput {
+    padding: 12px 16px 12px 44px !important;
+    font-size: 13px;
+
+    [dir="rtl"] & {
+      padding: 12px 44px 12px 16px !important;
+    }
+  }
+
+  .searchButton {
+    left: 12px;
+
+    [dir="rtl"] & {
+      left: auto;
+      right: 12px;
+    }
+  }
+}
+

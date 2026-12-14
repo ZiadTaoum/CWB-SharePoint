@@ -1,0 +1,47 @@
+<!-- Row Template: Comments Section Wrapper -->
+<!-- Use this as the rowTemplate in DahcNetwaysDynamicListing -->
+<!-- The {{items}} placeholder will be replaced with all rendered comment items -->
+
+<div class="case-comments-container">
+  <div class="case-section case-comments">
+    <h2 class="case-section-title">Case Comments</h2>
+    <div id="case-comments-container" class="case-comments-list">
+      {{items}}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Extract initials from all CommentBy avatars after items are rendered
+  (function() {
+    function initAvatars() {
+      const avatars = document.querySelectorAll('.case-comment-avatar[data-comment-by]');
+      avatars.forEach(avatar => {
+        // Skip if already initialized
+        if (avatar.textContent && avatar.textContent.trim() !== '') return;
+        
+        const commentBy = avatar.getAttribute('data-comment-by') || '';
+        // Extract first two letters (initials)
+        const words = commentBy.trim().split(/\s+/);
+        let initials = '';
+        if (words.length >= 2) {
+          initials = (words[0].charAt(0) + words[words.length - 1].charAt(0)).toUpperCase();
+        } else if (words.length === 1) {
+          initials = words[0].substring(0, 2).toUpperCase();
+        }
+        avatar.textContent = initials;
+      });
+    }
+    
+    // Run immediately and also on DOMContentLoaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAvatars);
+    } else {
+      initAvatars();
+    }
+    
+    // Also run after a short delay to catch dynamically added items
+    setTimeout(initAvatars, 100);
+  })();
+</script>
+

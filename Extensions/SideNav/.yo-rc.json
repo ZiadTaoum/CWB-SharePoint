@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "side-nav",
+    "libraryId": "f4c09aa3-a41f-4fd5-9511-e98e9c5f5cce",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "side-nav",
+    "solutionShortDescription": "side-nav description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer"
+  }
+}

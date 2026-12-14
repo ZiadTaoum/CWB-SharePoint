@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "upcoming-events-client-side-solution",
+    "id": "b032cde0-d487-486b-a2b8-3bd9ef3c7b77",
+    "version": "1.0.0.2",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "UpcomingEvents description"
+      },
+      "longDescription": {
+        "default": "UpcomingEvents description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "upcoming-events Feature",
+        "description": "The feature that activates elements of the upcoming-events solution.",
+        "id": "0b338932-9e3d-46df-a2f6-65e04e7c4662",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/upcoming-events.sppkg"
+  }
+}

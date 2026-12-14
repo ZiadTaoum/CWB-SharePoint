@@ -1,0 +1,128 @@
+<div class="d-flex flex-column ">
+    <span class="title-OurCareer">
+
+        Our Career
+    </span>
+    <div class="d-flex justify-content-between align-items-center">
+        <span class="subtitle-OurCareer">Enjoy Every Holiday</span>
+        <a href="/sites/DubaiHealth/English/SitePages/AllCourses.aspx"
+            class="view-all-btn d-flex align-items-center">View All
+            <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg" alt="">
+        </a>
+    </div>
+
+    <div class="mt-4 OurCareers">
+        {{Item}} <div class="OurCareer-row d-flex justify-content-between">
+            <div class="d-flex flex-column">
+                <div class="title">{{English_Title}}</div>
+                <div class="desc">
+                    Posted on :
+                    <div class="value">{{English_Date}}</div>
+                </div>
+            </div>
+            <button href="{{Link}}">
+                Apply
+            </button>
+        </div>{{/Item}}
+    </div>
+</div>
+
+
+
+
+<style>
+    .title-OurCareer {
+        font-size: 1.8rem;
+        font-weight: 400;
+        color: #4E7095;
+        position: relative;
+        text-align: start;
+    }
+
+    .title-OurCareer:after {
+        position: absolute;
+        content: "";
+        left: 22%;
+        top: 50%;
+        width: 72px;
+        height: 2px;
+        background-color: #0A233C;
+    }
+
+    .subtitle-OurCareer {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #3B4F63;
+    }
+
+
+
+    .OurCareers {
+        padding: 2.5rem;
+        box-shadow: 0px 5px 15px 0px #99ADC22E;
+        border-radius: 1.6rem;
+        height: 288px;
+        overflow-y: scroll;
+    }
+
+    .OurCareers::-webkit-scrollbar {
+        width: 3px;
+        margin: 10px;
+    }
+
+    .OurCareers::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    .OurCareers::-webkit-scrollbar-thumb {
+        background: #1B4778;
+        border-radius: 10px;
+    }
+
+    .OurCareers::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+
+    .OurCareer-row button {
+        font-weight: 700;
+        font-size: 13px;
+        color: white;
+        background-color: #002F70;
+        border-radius: 8px;
+        width: 90px;
+        cursor: pointer;
+        height: 30px;
+    }
+
+
+    .OurCareer-row {
+        padding: 1.07rem 2rem;
+        border-bottom: 1px solid #E4E4E7;
+        box-shadow: 0px 4px 15px 0px #0000000D;
+        padding-top: 1.5rem;
+        align-items: center;
+
+    }
+
+    .OurCareer-row .title {
+        font-size: 1.65rem;
+        color: #002F70;
+        font-weight: 500;
+    }
+
+
+
+    .OurCareer-row .desc {
+        display: flex;
+        font-size: 1.3rem;
+        color: #002F70;
+        font-weight: 400;
+    }
+
+    .OurCareer-row .value {
+        font-size: 1.3rem;
+        color: #71717A;
+        margin: 0 1rem;
+        font-weight: 500;
+    }

@@ -1,0 +1,143 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.dahcNetwaysDynamicListing {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}
+.eventsDateFilter {
+    display: flex;
+    margin-top: 12px;
+    color: #002F70;
+    font-weight: 400;
+    font-size: 14px;
+}
+/* DahcNetwaysDynamicListing.module.scss */
+.loaderContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #002F70;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+:global {
+  .dl-mobile-filters-host {
+    display: none;
+  }
+
+  .dl-page-main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .dl-page-filters {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  .dl-mobile-filters-toggle {
+    display: none;
+    width: 100%;
+    padding: 10px 14px;
+    margin: 12px 0;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .dl-filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .dl-filters-toggle__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+
+  .dl-filters-toggle__text {
+    display: inline-block;
+  }
+
+  @media (max-width: 768px) {
+    .dl-mobile-filters-host {
+      display: block;
+    }
+
+    .dl-pagination__nav-text {
+      display: none !important;
+    }
+
+    .dl-mobile-filters-host .dl-mobile-filters-toggle {
+      display: block;
+    }
+
+    .dl-mobile-filters-host .dl-filters-panel.dl-filters-panel--closed {
+      display: none;
+    }
+
+    .dl-mobile-filters-host .dl-filters-panel.dl-filters-panel--open {
+      display: block;
+    }
+
+    .dl-page-layout {
+      flex-direction: column;
+    }
+
+    .dl-page-main {
+      min-width: 100% !important;
+    }
+
+    .dl-page-filters {
+      display: none;
+      flex: 1 1 auto !important;
+      width: 100%;
+    }
+  }
+}

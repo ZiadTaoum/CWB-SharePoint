@@ -1,0 +1,73 @@
+<article class="event-details" dir="rtl">
+  <!-- Title above the media -->
+  <header class="ed-title-container">
+    <h1 class="ed-title">{{ArabicTitle||Title}}</h1>
+  </header>
+
+  {{#if ArabicImage}}
+    <div class="ed-media">
+      <img src="{{ArabicImage}}" alt="{{ArabicTitle||Title}}" />
+    </div>
+  {{/if}}
+  
+  <!-- Date and Time row - following NewsDetails pattern -->
+  <div class="ed-header-row">
+    <div class="ed-date-container">
+      {{#if StartDate_x002f_Time}}
+        <div class="ed-date">{{StartDate_x002f_Time|date}}</div>
+      {{/if}}
+    </div>
+    <div class="event-details-time">
+      {{#if StartDate_x002f_Time}}
+        <div class="ed-time">
+          {{StartDate_x002f_Time|time}}
+          {{#if EndDate_x002f_Time}} - {{EndDate_x002f_Time|time}}{{/if}}
+        </div>
+      {{/if}}
+    </div>
+  </div>
+
+  
+  <section class="ed-body">
+    <div class="event-full-description">
+      {{ArabicDescription||Description}}
+    </div>
+    
+    {{#if Location}}
+      <div class="event-details-section">
+        <h3>📍 الموقع</h3>
+        <p>{{Location}}</p>
+        {{#if LocationURL}}
+          <a href="{{LocationURL}}" target="_blank" class="location-link">عرض على الخريطة</a>
+        {{/if}}
+      </div>
+    {{/if}}
+    
+    {{#if Organization}}
+      <div class="event-details-section">
+        <h3>🏢 المنظم</h3>
+        <p>{{Organization}}</p>
+      </div>
+    {{/if}}
+    
+    {{#if ContactDetails}}
+      <div class="event-details-section">
+        <h3>📞 معلومات الاتصال</h3>
+        <p>{{ContactDetails}}</p>
+        {{#if ContactNumber}}
+          <p><strong>الهاتف:</strong> {{ContactNumber}}</p>
+        {{/if}}
+      </div>
+    {{/if}}
+    
+    {{#if AllDayEvent}}
+      {{#if AllDayEvent|raw}}
+        <div class="event-info-badge">
+          <span class="all-day-badge">فعالية طوال اليوم</span>
+        </div>
+      {{/if}}
+    {{/if}}
+  </section>
+  
+
+</article>

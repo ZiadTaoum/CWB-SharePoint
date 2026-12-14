@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-survey-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dahcSurvey/DahcSurveyWebPart.js",
+          "manifest": "./src/webparts/dahcSurvey/DahcSurveyWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DahcSurveyWebPartStrings": "lib/webparts/dahcSurvey/loc/{locale}.js"
+  }
+}

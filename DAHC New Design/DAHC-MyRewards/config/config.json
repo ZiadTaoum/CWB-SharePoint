@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "my-rewards-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/myRewards/MyRewardsWebPart.js",
+          "manifest": "./src/webparts/myRewards/MyRewardsWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "MyRewardsWebPartStrings": "lib/webparts/myRewards/loc/{locale}.js"
+  }
+}

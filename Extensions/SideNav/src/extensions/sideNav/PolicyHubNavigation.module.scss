@@ -1,0 +1,61 @@
+.rail {
+  position: fixed;
+  inset-inline-start: 12px;
+  top: var(--cwb-policy-rail-top, 120px);
+  z-index: 10;
+  box-sizing: border-box;
+  width: 210px;
+  max-height: calc(100vh - var(--cwb-policy-rail-top, 120px) - 12px);
+  overflow: auto;
+  padding: 23px 18px 18px;
+  background: linear-gradient(90deg, #a30000 0 34%, #ff0000 34% 46%, #ff8f00 46% 60%, #009bb9 60% 74%, #29a3ff 74% 87%, #002e72 87%) top / 100% 6px no-repeat #fff;
+  color: #000;
+  border: 1px solid #e6e6e6;
+  font: 400 14px/1.65 Montserrat, "Segoe UI", Arial, sans-serif;
+
+  h2 {
+    margin: 0 0 12px;
+    color: #002e72;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  a, summary {
+    display: block;
+    padding: 6px 0 5px;
+    border-bottom: 3px solid transparent;
+    color: #000;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  // Keep the browser's disclosure marker visible in the vertical version of the menu.
+  summary { display: list-item; }
+
+  a:hover, a[aria-current], summary:hover {
+    border-bottom-color: #a30000;
+    color: #a30000;
+  }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid #002e72;
+    outline-offset: 2px;
+  }
+  ul { list-style: none; padding-inline-start: 12px; margin: 0; }
+}
+.toggle { display: none; background: #fff; border: 1px solid #e6e6e6; color: #002e72; font: 600 13px/1.65 Montserrat, "Segoe UI", Arial, sans-serif; }
+.expanded { display: block; }
+:global(html.cwb-policy-hub-hide-app-bar) :global(#sp-appBar) { display: none !important; }
+
+@media (min-width: 1101px) {
+  :global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent) { margin-inline-start: 232px; }
+}
+@media (max-width: 1100px) {
+  .toggle { display: block; margin: 8px 16px; padding: 7px 12px; }
+  .rail { display: none; position: static; width: auto; max-height: 55vh; margin: 0 16px 8px; }
+  .expanded { display: block; }
+}

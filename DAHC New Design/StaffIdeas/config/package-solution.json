@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "staff-ideas-client-side-solution",
+    "id": "afa4c3b1-fecc-494e-b332-d8f6301e3946",
+    "version": "1.0.0.2",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "staff-ideas description"
+      },
+      "longDescription": {
+        "default": "staff-ideas description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "staff-ideas Feature",
+        "description": "The feature that activates elements of the staff-ideas solution.",
+        "id": "16f73e03-7983-43e5-a28e-d7a69ed41d46",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/staff-ideas.sppkg"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "dahc-news-details",
+    "libraryId": "386d58e4-2d34-4fa8-8202-b8f66d0cd9a9",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-news-details",
+    "solutionShortDescription": "dahc-news-details description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

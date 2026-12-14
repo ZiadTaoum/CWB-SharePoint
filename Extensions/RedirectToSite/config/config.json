@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "redirect-to-site-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/redirectToSite/RedirectToSiteApplicationCustomizer.js",
+          "manifest": "./src/extensions/redirectToSite/RedirectToSiteApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "RedirectToSiteApplicationCustomizerStrings": "lib/extensions/redirectToSite/loc/{locale}.js"
+  }
+}

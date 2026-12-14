@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dynamic-crud-client-side-solution",
+    "id": "a6079f96-e837-4ef1-abe7-40dcd53f0e96",
+    "version": "1.0.1.5",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "DynamicCRUD description"
+      },
+      "longDescription": {
+        "default": "DynamicCRUD description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dynamic-crud Feature",
+        "description": "The feature that activates elements of the dynamic-crud solution.",
+        "id": "10d72436-757a-4dda-b1d6-3fabe908f1e7",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dynamic-crud.sppkg"
+  }
+}

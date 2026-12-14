@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "my-tasks-with-agenda-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/myTasksWithAgenda/MyTasksWithAgendaWebPart.js",
+          "manifest": "./src/webparts/myTasksWithAgenda/MyTasksWithAgendaWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "MyTasksWithAgendaWebPartStrings": "lib/webparts/myTasksWithAgenda/loc/{locale}.js"
+  }
+}

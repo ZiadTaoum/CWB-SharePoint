@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "make-a-difference-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/makeADifference/MakeADifferenceWebPart.js",
+          "manifest": "./src/webparts/makeADifference/MakeADifferenceWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "MakeADifferenceWebPartStrings": "lib/webparts/makeADifference/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "internal-offers-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/internalOffers/InternalOffersWebPart.js",
+          "manifest": "./src/webparts/internalOffers/InternalOffersWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "InternalOffersWebPartStrings": "lib/webparts/internalOffers/loc/{locale}.js"
+  }
+}

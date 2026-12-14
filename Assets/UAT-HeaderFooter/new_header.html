@@ -1,0 +1,213 @@
+<div id="directorPopup" class="director-popup" style="display:none">
+    <div class="content-popup-ourteam " id="our-teampopupContent">
+
+    </div>
+</div>
+<div class="custom-header-container">
+    <div class="header-wrapper" style="background-color: rgba(0, 47, 112, 1)">
+        <div class="container header"
+            style="display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; padding-bottom: 1.5rem;">
+
+            <!-- Left Section: Logo + Nav Links -->
+            <div class="logo-and-nav" style="gap: 2rem; display: flex; flex-wrap: nowrap; align-items: flex-end;">
+                <!-- Logo English -->
+                <a class="navbar-brand hide-ar" href="/sites/UAT-DubaiHealth/English/SitePages/Home.aspx"
+                    data-interception="off">
+                    <img alt="logo" class="logo" id="logo"
+                        style="width: 84px; height: 63px;">
+                </a>
+
+                <!-- Logo Arabic -->
+                <a class="navbar-brand hide-en" href="/sites/UAT-DubaiHealth/Arabic/SitePages/Home.aspx"
+                    data-interception="off">
+                    <img alt="logo" class="logo" id="logo2"
+                        style="width: 84px; height: 63px;">
+                </a>
+                    <button id="dh-sidenav-burger-button" class="dh-sidenav-burger-button" aria-label="Toggle side navigation" aria-expanded="false" type="button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4 18H20C20.55 18 21 17.55 21 17C21 16.45 20.55 16 20 16H4C3.45 16 3 16.45 3 17C3 17.55 3.45 18 4 18ZM4 13H20C20.55 13 21 12.55 21 12C21 11.45 20.55 11 20 11H4C3.45 11 3 11.45 3 12C3 12.55 3.45 13 4 13ZM3 7C3 7.55 3.45 8 4 8H20C20.55 8 21 7.55 21 7C21 6.45 20.55 6 20 6H4C3.45 6 3 6.45 3 7Z" fill="currentColor" />
+                        </svg>
+                    </button>
+                <div id="dh-header-menu-root">
+
+                </div>
+            </div>
+
+
+
+            <!-- Right Section: Top Bar (icons, profile, etc.) -->
+            <div class="all-header-content" style="display: flex; flex-direction: column;">
+                <div class="header-top">
+                    <div
+                        class="header-top-info custom-container d-flex align-items-center flex-wrap gap-2">
+                        <div class="header-mobile-logo">
+                            <a class="navbar-brand-mobile hide-ar" href="../../English/SitePages/Home.aspx"
+                                data-interception="off">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/mobile-logo.svg" alt="logo"
+                                    class="mobile-large" id="">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/mobile-small-logo.svg" alt="logo"
+                                    class="mobile-small" id="">
+                            </a>
+                            <a class="navbar-brand-mobile hide-en" href="../../Arabic/SitePages/Home.aspx"
+                                data-interception="off">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/mobile-logo.svg" alt="logo"
+                                    class="mobile-large" id="">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/mobile-small-logo.svg" alt="logo"
+                                    class="mobile-small" id="">
+                            </a>
+                        </div>
+                        <div class="header-right-main">
+                            <div class="tour-button-placeholder"></div>
+
+                            <a href="/sites/UAT-DubaiHealth/English/SitePages/Rewards.aspx"
+                                class="header-top-link hide-ar star-points-link" data-interception="off">
+                                <span class="star-points star-points-en"></span>
+                            </a>
+
+                            <a href="/sites/UAT-DubaiHealth/Arabic/SitePages/Rewards.aspx"
+                                class="header-top-link hide-en star-points-link" data-interception="off">
+                                <span class="star-points star-points-ar"></span>
+                            </a>
+
+
+
+                            <button type="button" class="header-top-link header-notification">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/Notification.svg"
+                                    class="logo notification" alt="logo">
+                            </button>
+
+                            <button type="button" class="header-top-link hide-ar lang-btn" id="tr-ar">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/earth.svg" class="logo"
+                                    alt="logo">
+                                <span class="lang-txt">Ar</span>
+                            </button>
+
+                            <button type="button" class="header-top-link hide-en lang-btn" id="tr-en">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/earth.svg" class="logo"
+                                    alt="logo">
+                                <span class="lang-txt">En</span>
+                            </button>
+
+                            <button type="button" class="header-top-link settings-gear-btn">
+                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/HeaderGearIcon.svg" class="logo" alt="Settings">
+                            </button>
+
+                            <li class="nav-item position-relative profile-dropdown nojs-dropdown">
+                                <details class="nojs-dropdown">
+                                    <summary class="header-top-link profile-container" aria-haspopup="true" aria-expanded="false">
+                                        <span class="DynamicUsername"></span>
+                                        <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/arrow.svg" class="logo" alt="arrow">
+                                    </summary>
+
+                                    <!-- Only logout option with icon -->
+                                    <ul class="dropdown-menu nav-sub-menu profile-submenu">
+                                        <li>
+                                            <a class="dropdown-item hide-ar"
+                                                href="../../English/_layouts/15/SignOut.aspx" data-interception="off">
+                                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/logoutIcon.svg"
+                                                    alt="Logout" class="logout-icon">
+                                                Logout
+                                            </a>
+                                            <a class="dropdown-item hide-en"
+                                                href="../../Arabic/_layouts/15/SignOut.aspx" data-interception="off">
+                                                <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/logoutIcon.svg"
+                                                    alt="تسجيل الخروج" class="logout-icon">
+                                                تسجيل الخروج
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </details>
+                            </li>
+
+                        </div>
+                    </div>
+                    <div class="header-divider-line" style="position: relative;bottom:0;left:0;width:100%;z-index:9;">
+                        <svg class="header-divider" width="100%" height="2" viewBox="0 0 1244 2" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <!-- default: dark blue -> white (left -> right) -->
+                                <linearGradient id="headerGradient" x1="0" y1="1" x2="1244" y2="1"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0" stop-color="#0A233C" />
+                                    <stop offset="1" stop-color="white" />
+                                </linearGradient>
+                            </defs>
+                            <line x1="0" y1="1" x2="1244" y2="1" stroke="url(#headerGradient)" stroke-width="0.5" />
+                        </svg>
+                    </div>
+
+                </div>
+
+                <!-- Search & Widgets -->
+                <div class="custom-container"
+                    style="display: flex; align-items: flex-end; justify-content: flex-end; margin-right:0">
+
+                    <div id="dh-header-menu-root" class="mobile-menu-root"></div>
+
+                    <nav class="navbar navbar-expand-lg" style="padding: 0;">
+                        <div class="header-navbar collapse navbar-collapse mt-2 pt-2 justify-content-between d-flex"
+                            id="navbarTogglerDemo02" style="margin: 0 !important; padding: 0 !important;">
+                            <div class="search-and-prayer d-flex">
+                                <div class="search-mobile">
+                                    <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/search-mobile.svg"
+                                        alt="search">
+                                </div>
+                                <div class="side-menu-logo">
+                                    <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/frame.svg"
+                                        alt="sideMenu" style="filter: brightness(20);">
+                                </div>
+                                <form class="d-flex position-relative" role="search" style="align-items: flex-end;">
+                                    <div class="search-close">
+                                        <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/search-close.svg"
+                                            alt="close">
+                                    </div>
+                                    <input class="form-control me-2 hide-ar" type="search" id="search-box-en"
+                                        placeholder="Search..." aria-label="Search..."
+                                        style="max-height: 30px !important;">
+                                    <input class="form-control me-2 hide-en" type="search" id="search-box-ar"
+                                        placeholder="بحث..." aria-label="...بحث" style="max-height: 30px !important;">
+                                    <button class="btn search-btn" role="button" type="button">
+                                        <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/search.svg" alt="">
+                                    </button>
+                                </form>
+
+                                <div class="prayer-weather" style="gap: 0.9rem;">
+                                    <div
+                                        class="prayer-dropdown-container">
+                                        <img src="/sites/UAT-DubaiHealth/Assets/DubaiHealth/images/prayer.svg"
+                                            class="mx-2" alt="">
+                                        <span class="prayer-text prayer-dynamic" style="margin: 0 !important;"></span>
+                                        <div class="all-prayer-times"></div>
+                                    </div>
+
+                                    <div
+                                        class="weather-dropdown-container">
+                                        <span class="weather-text ms-1" weather-dynamic></span>
+                                        <div class="all-prayer-times weather-details">
+                                            <div class="prayer-item"><span class="prayer-name hide-ar">🌡
+                                                    High</span><span class="prayer-name hide-en">🌡 درجة الحرارة
+                                                    العليا</span><span class="prayer-time weather-high">--</span></div>
+                                            <div class="prayer-item"><span class="prayer-name hide-ar">🌡
+                                                    Low</span><span class="prayer-name hide-en">🌡 درجة الحرارة
+                                                    الدنيا</span><span class="prayer-time weather-low">--</span></div>
+                                            <div class="prayer-item"><span class="prayer-name hide-ar">🌬
+                                                    Wind</span><span class="prayer-name hide-en">🌬 الرياح</span><span
+                                                    class="prayer-time weather-wind">--</span></div>
+                                            <div class="prayer-item"><span class="prayer-name hide-ar">💧
+                                                    Humidity</span><span class="prayer-name hide-en">💧
+                                                    الرطوبة</span><span class="prayer-time weather-humidity">--</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="navy-space"></div>
+
+
+    </div>
+</div>

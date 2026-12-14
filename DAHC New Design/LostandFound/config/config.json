@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "lostand-found-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/lostandFound/LostandFoundWebPart.js",
+          "manifest": "./src/webparts/lostandFound/LostandFoundWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "LostandFoundWebPartStrings": "lib/webparts/lostandFound/loc/{locale}.js"
+  }
+}

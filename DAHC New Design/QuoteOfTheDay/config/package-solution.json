@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "quote-of-the-day-client-side-solution",
+    "id": "cb8a62e4-2fc3-4c2e-95c1-8c0b74c2ee24",
+    "version": "1.0.0.1",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "quote-of-the-day description"
+      },
+      "longDescription": {
+        "default": "quote-of-the-day description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "quote-of-the-day Feature",
+        "description": "The feature that activates elements of the quote-of-the-day solution.",
+        "id": "f4721412-506f-46c5-8267-59feddb908c3",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/quote-of-the-day.sppkg"
+  }
+}

@@ -1,0 +1,54 @@
+<!-- Template 2: Case Comments -->
+<!-- Use this template in the second GenericItemsDetails web part for comments -->
+<!-- OR use the separate item and row templates with DahcNetwaysDynamicListing -->
+
+<!-- For GenericItemsDetails (with {{#each items}} loop): -->
+<div class="case-comments-container">
+  <div class="case-section case-comments">
+    <h2 class="case-section-title">Case Comments</h2>
+    <div id="case-comments-container" class="case-comments-list">
+      {{#each items}}
+      <div class="case-comment-item">
+        <div class="case-comment-left">
+          <div class="case-comment-avatar" data-comment-by="{{CommentBy|text}}"></div>
+          <svg class="case-comment-timeline" width="2" height="78" viewBox="0 0 2 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="2" height="77.6" fill="#E5EBF0"/>
+          </svg>
+        </div>
+        <div class="case-comment-content">
+          <div class="case-comment-header">
+            <div class="case-comment-author-date">
+              <span class="case-comment-author">{{CommentBy|text}}</span>
+              <span class="case-comment-date">{{CommentTime_date}}</span>
+            </div>
+            <button class="case-comment-delete" title="Delete">
+              <img src="../../../../Assets/DubaiHealth/images/Delete-blue.svg" alt="Delete" />
+            </button>
+          </div>
+          <div class="case-comment-body">{{CommentBody}}</div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Extract initials from CommentBy and populate avatar
+  document.addEventListener('DOMContentLoaded', function() {
+    const avatars = document.querySelectorAll('.case-comment-avatar[data-comment-by]');
+    avatars.forEach(avatar => {
+      const commentBy = avatar.getAttribute('data-comment-by') || '';
+      // Extract first two letters (initials)
+      const words = commentBy.trim().split(/\s+/);
+      let initials = '';
+      if (words.length >= 2) {
+        initials = (words[0].charAt(0) + words[words.length - 1].charAt(0)).toUpperCase();
+      } else if (words.length === 1) {
+        initials = words[0].substring(0, 2).toUpperCase();
+      }
+      avatar.textContent = initials;
+    });
+  });
+</script>
+

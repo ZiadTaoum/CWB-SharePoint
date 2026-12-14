@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="Quick Tour"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ClientSideComponentId="85a67100-1f83-4d6d-b088-0cd78e4a16aa"
+        ClientSideComponentProperties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </CustomAction>
+</Elements>

@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "dahc-my-rewards",
+    "libraryId": "c0f53e3a-df86-443b-8436-518c274df69f",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-my-rewards",
+    "solutionShortDescription": "dahc-my-rewards description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

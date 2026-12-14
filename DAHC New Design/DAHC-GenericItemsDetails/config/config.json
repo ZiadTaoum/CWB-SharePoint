@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "generic-items-details-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/genericItemsDetails/GenericItemsDetailsWebPart.js",
+          "manifest": "./src/webparts/genericItemsDetails/GenericItemsDetailsWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "GenericItemsDetailsWebPartStrings": "lib/webparts/genericItemsDetails/loc/{locale}.js"
+  }
+}

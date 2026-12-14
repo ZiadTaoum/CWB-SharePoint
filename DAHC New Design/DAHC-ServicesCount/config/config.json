@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-servicescount-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dahcServicescount/DahcServicescountWebPart.js",
+          "manifest": "./src/webparts/dahcServicescount/DahcServicescountWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DahcServicescountWebPartStrings": "lib/webparts/dahcServicescount/loc/{locale}.js"
+  }
+}

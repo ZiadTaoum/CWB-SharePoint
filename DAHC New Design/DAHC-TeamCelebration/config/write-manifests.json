@@ -1,0 +1,4 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/write-manifests.schema.json",
+  "cdnBasePath": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/ClientSideAssets/bff46a72-79a3-4424-863f-6afda59a28ee"
+}

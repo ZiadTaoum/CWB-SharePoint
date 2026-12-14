@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "staff-ideas",
+    "libraryId": "afa4c3b1-fecc-494e-b332-d8f6301e3946",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "staff-ideas",
+    "solutionShortDescription": "staff-ideas description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

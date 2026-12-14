@@ -1,0 +1,74 @@
+<div class="row custom-container-listing">
+    {{items}}
+</div>
+<div class="event-gallery-container">
+    <div class="section-title">
+        <h1 class="hide-ar">Event Gallery</h1>
+        <h1 class="hide-en">معرض الفعاليات</h1>
+        <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <p class="hide-ar">Highlights From The Past</p>
+        <p class="hide-en">أبرز الأحداث من الماضي</p>
+
+    </div>
+
+    <div class="row custom-container-listing mt-4 " id="">
+        {{Item}}
+        <div class="col-md-3 mt-4">
+            <div class="item">
+                <div class="event-gallery-wrapper">
+                    <a class="event-gallery-card"
+                        href="../../English/SitePages/EventGalleryDetails.aspx?CustomID={{ID}}&English_Title={{EnglishName}}&Parent_Page=AllEventGalleries&Parent_Label=All Event Galleries">
+                        <img src="{{CoverImage}}" alt="{{FileLeafRef}}" class="event-gallery-image" />
+                        <span class="event-gallery-label event-gallery-label--orange hide-ar" id="label-{{Id}}">
+                            {{EnglishName}}
+                        </span>
+                        <span class="event-gallery-label event-gallery-label--orange hide-en" id="label-ar-{{Id}}">
+                            {{ArabicName}}
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {{/Item}}
+    </div>
+</div>
+<!-- English version -->
+    <div class="col-md-6 col-lg-3 col-12 mt-4">
+        <div class="item">
+            <div class="event-gallery-wrapper">
+                <a class="event-gallery-card"
+                    href="../../English/SitePages/EventGalleryDetails.aspx?CustomID={{Id}}&English_Title={{EnglishName}}&Parent_Page=AllEventGalleries&Parent_Label=All Event Galleries">
+                    <img src="{{CoverImage}}" alt="{{FileLeafRef}}" class="event-gallery-image" />
+                    <span class="event-gallery-label event-gallery-label--orange hide-ar" id="label-{{Id}}">
+                        {{EnglishName}}
+                    </span>
+                    <span class="event-gallery-label event-gallery-label--orange hide-en" id="label-ar-{{Id}}">
+                        {{ArabicName}}
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+<!-- Arabic version -->
+<div class="col-md-6 col-lg-3 col-12 mt-4">
+    <div class="item">
+        <div class="event-gallery-wrapper">
+            <a class="event-gallery-card"
+                href="../../English/SitePages/EventGalleryDetails.aspx?CustomID={{Id}}&English_Title={{ArabicName}}&Parent_Page=AllEventGalleries&Parent_Label=جميع معارض الفعاليات">
+                <img src="{{CoverImage}}" alt="{{FileLeafRef}}" class="event-gallery-image" />
+                <span class="event-gallery-label event-gallery-label--orange hide-ar" id="label-{{Id}}">
+                    {{EnglishName}}
+                </span>
+                <span class="event-gallery-label event-gallery-label--orange hide-en" id="label-ar-{{Id}}">
+                    {{ArabicName}}
+                </span>
+            </a>
+        </div>
+    </div>
+</div>

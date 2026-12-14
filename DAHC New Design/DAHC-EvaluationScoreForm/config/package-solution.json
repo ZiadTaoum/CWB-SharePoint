@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-evaluation-score-form-client-side-solution",
+    "id": "08dd2776-dfb6-45dc-9aa0-0a57560491b3",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-evaluation-score-form description"
+      },
+      "longDescription": {
+        "default": "dahc-evaluation-score-form description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-evaluation-score-form Feature",
+        "description": "The feature that activates elements of the dahc-evaluation-score-form solution.",
+        "id": "a12baa5d-b6c7-4f8e-b5d7-92adab899cea",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-evaluation-score-form.sppkg"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "dahc-my-courses",
+    "libraryId": "4b535253-0bd5-48f9-a5e9-5a39e00e4a99",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-my-courses",
+    "solutionShortDescription": "dahc-my-courses description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

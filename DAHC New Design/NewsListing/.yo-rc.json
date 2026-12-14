@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "news-listing",
+    "libraryId": "10c3ae70-47fc-4cf7-bf50-9f19e8ef4638",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "news-listing",
+    "solutionShortDescription": "news-listing description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

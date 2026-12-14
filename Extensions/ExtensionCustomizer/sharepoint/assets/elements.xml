@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="ExtensionCustomizerDahc"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ClientSideComponentId="9ff24554-798b-4851-8378-65cd7048baab"
+        ClientSideComponentProperties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </CustomAction>
+</Elements>

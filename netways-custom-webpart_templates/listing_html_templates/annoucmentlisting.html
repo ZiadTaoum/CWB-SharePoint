@@ -1,0 +1,62 @@
+<div class="row custom-container-listing">
+  {{items}}
+</div>
+<!---------English-->
+
+<div class="col-lg-2 col-md-4 col-12 mt-3">
+
+  <a class="announcement-card"
+    href="../../English/SitePages/AnnouncementDetails.aspx?CustomID={{ID}}&English_Title={{Title}}&Parent_Page=AllAnnouncements&Parent_Label=All Announcements">
+
+    <div class="announcement-header announcement-header--pink">
+
+      <span class="announcement-date">{{Date_date}}</span>
+
+      <span class="announcement-time">{{Date_time}}</span>
+
+    </div>
+
+    <div class="announcement-body" style="text-align:start;">
+
+      <h3 class="announcement-title">{{Title}}</h3>
+
+      <p class="announcement-description">{{Description}}</p>
+
+    </div>
+
+  </a>
+
+</div>
+
+<!-----------------Arabic--------->
+
+
+<div class="col-lg-2 col-md-4 col-12  mt-3">
+
+  <a class="announcement-card"
+    href="../../Arabic/SitePages/AnnouncementDetails.aspx?CustomID={{ID}}&English_Title={{Arabic_Title}}&Parent_Page=AllAnnouncements&Parent_Label=جميع الاعلانات">
+
+    <div class="announcement-header announcement-header--pink">
+
+      <span class="announcement-date">{{Date_date}}</span>
+
+      <span class="announcement-time">{{Date_time}}</span>
+
+    </div>
+
+    <div class="announcement-body" style="text-align:start;">
+
+      <h3 class="announcement-title">{{Arabic_Title}}</h3>
+
+      <p class="announcement-description">{{Arabic_Description}}</p>
+
+    </div>
+
+  </a>
+
+</div>
+<style>
+  .announcement-card {
+    width: 100%;
+  }
+</style>

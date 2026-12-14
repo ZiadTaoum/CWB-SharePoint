@@ -1,0 +1,26 @@
+<div class="under-quick-links-section">
+    <div class="agenda-card">
+        <div class="agenda-header hide-ar">Today's Agenda</div>
+        <div class="agenda-header hide-en">جدول أعمال اليوم</div>
+        <div class="agenda-items">
+            {{Item}}
+            <div class="agenda-item">
+                <div class="status {{Status}}"></div>
+                <div class="agenda-time hide-ar">{{English_Date}}</div>
+				<div class="agenda-time hide-en">{{Arabic_Date}}</div>
+                <div class="agenda-content {{ClassType}}">
+                    <div class="agenda-title hide-ar">{{Title}}</div>
+                    <div class="agenda-title hide-en">{{ArabicTitle}}</div>
+                    <div class="agenda-type hide-ar">{{Agenda_Type}}</div>
+                    <div class="agenda-type hide-en">{{Agenda_ArabicType}}</div>
+                </div>
+            </div>
+            {{/Item}}
+
+        </div>
+    </div>
+
+</div>
+<!---no items found-->
+<div class="agenda-title hide-ar">No Items Found</div>
+<div class="agenda-title hide-en">لا يوجد عناصر</div>

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "discussion-board-wp-client-side-solution",
+    "id": "523b191b-34f0-4212-9b19-fe3dbd0b8e78",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "discussion-board-wp description"
+      },
+      "longDescription": {
+        "default": "discussion-board-wp description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "discussion-board-wp Feature",
+        "description": "The feature that activates elements of the discussion-board-wp solution.",
+        "id": "be7e27a8-2458-405e-86e8-02cc0992ef50",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/discussion-board-wp.sppkg"
+  }
+}

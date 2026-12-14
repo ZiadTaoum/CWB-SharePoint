@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "dahc-team-celebration",
+    "libraryId": "bff46a72-79a3-4424-863f-6afda59a28ee",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-team-celebration",
+    "solutionShortDescription": "dahc-team-celebration description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

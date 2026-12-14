@@ -1,0 +1,73 @@
+<!----------- English Header ------------->
+<div class="section-title w-100">
+    <h1 class="">Services</h1>
+    <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+    </svg>
+</div>
+
+<div class="d-flex justify-content-between align-items-center">
+    <span class="subtitle-Services">Supporting Research, Empowering Progress</span>
+    <a href="../../English/SitePages/AllServices.aspx" class="view-all-btn d-flex align-items-center">
+        View All
+        <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+    </a>
+</div>
+
+<!----------- Arabic Header ------------->
+<div class="section-title w-100">
+    <h1 class="">الخدمات</h1>
+    <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+    </svg>
+</div>
+
+<div class="d-flex justify-content-between align-items-center">
+    <span class="subtitle-Services">دعم البحث، تعزيز التقدم</span>
+    <a href="../../Arabic/SitePages/AllServices.aspx" class="view-all-btn d-flex align-items-center">
+        عرض الكل
+        <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+    </a>
+</div>
+
+<!---------   Row Container  ----------->
+<div class="mt-4 Services row">
+    {{items}}
+</div>
+
+<!-------- English Items ---------->
+<div class="col-lg-3 col-md-6 col-12">
+    <div class="service-card w-100  mt-3"  style="max-height: 150px;">
+        <h3 class="service-title">{{English_Title}}</h3>
+        <p class="service-description trim1">{{English_Description}}</p>
+
+        <a href="{{URL}}" rel="noopener noreferrer" class="service-link">
+            Go To Service
+            <img src="../../Assets/DubaiHealth/images/blue-next-arrow.svg" alt="" class="blue-next-arrow-icon" />
+        </a>
+    </div>
+
+</div>
+
+<!-------- Arabic Items ---------->
+<div class="col-lg-3 col-md-6 col-12">
+    <div class="service-card  w-100 mt-3 " style="max-height: 140px;">
+        <h3 class="service-title">{{ArabicTitle}}</h3>
+        <p class="service-description trim1" >{{ArabicDescription}}</p>
+
+        <a href="{{URL}}" rel="noopener noreferrer" class=" service-link">
+            اذهب إلى الخدمة
+            <img src="../../Assets/DubaiHealth/images/blue-next-arrow.svg" alt="" class="blue-next-arrow-icon" />
+        </a>
+    </div>
+</div>
+<style>
+    .trim1 {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        /* عدد الأسطر */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>

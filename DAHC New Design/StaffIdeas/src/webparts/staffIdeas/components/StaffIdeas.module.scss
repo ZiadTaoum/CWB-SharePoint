@@ -1,0 +1,157 @@
+// StaffIdeas.module.scss
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.shareYourThoughtsContainer {
+  // width: 43%;
+
+  h1 {
+    color: #4E7095;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  p {
+    color: #3B4F63;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+
+.shareYourThoughtsContainer .fieldGroup-200{
+  border: none !important;
+  border-radius: 16px !important;
+}
+
+.shareYourThoughtsContainer .field-201{
+    padding-top: 14px !important;
+}
+
+.sectionTitle {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    // margin-bottom: 16px;
+    align-items: center;
+
+}
+
+.sloganRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.shareYourThoughts {
+  background: #D6EFFE;
+  margin-top: 38px;
+  border-radius: 16px;
+  padding: 25px 20px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 14px;
+
+  p {
+    color: #3b4f63;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  h3 {
+    margin: 0;
+    color: #002F70;
+    font-size: 24px;
+    font-weight: 700;
+  }
+}
+
+.ideaTextarea {
+  .ms-TextField-fieldGroup {
+    height: 70px; 
+  }
+
+  .ms-TextField-field {
+    // height: 100%; 
+    resize: none; 
+    overflow-y: auto; 
+  }
+}
+
+.subText {
+  color: #4E7095 !important;
+  font-size: 14px !important;
+  margin-bottom: 5px !important;
+  font-weight: 400 !important;
+  width: 355px;
+}
+
+.formRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  justify-content: flex-start;
+}
+
+.selectWrapper {
+  position: relative;
+  width: 160px;
+  height: 28px;
+}
+
+.ideaTextarea {
+  width: 100%;
+  padding: 10px 0;
+  padding-top: 0;
+  border: none;
+  // box-shadow: 0px 4px 25px 0px #99ADC226;
+  border-radius: 12px;
+  font-size: 14px;
+  resize: none;
+  
+  outline: none;
+
+  &::placeholder {
+    color: #99ADC2;
+    font-weight: 400;
+  }
+}
+
+.submitButton {
+  background: #002F70;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 4px 60px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  align-self: flex-end;
+
+  &:disabled {
+    background: #99ADC2;
+    cursor: not-allowed;
+  }
+}
+
+.messageBar {
+  margin-bottom: 10px;
+}
+
+.submitRow {
+  display: flex;
+  align-items: center;
+  gap: 12px; // space between button and message
+  margin-top: 15px; // optional, adjust spacing from textarea
+    justify-content: flex-end; // push everything to the right
+
+}
+
+.successMessage {
+  color: #107C10;
+  font-size: 14px;
+white-space: nowrap;
+}

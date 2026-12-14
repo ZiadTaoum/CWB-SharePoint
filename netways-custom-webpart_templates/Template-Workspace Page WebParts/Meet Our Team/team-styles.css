@@ -1,0 +1,472 @@
+/* Meet Our Team Component Styles */
+
+/* ===== HEADER STYLES ===== */
+.team-custom-header {
+    margin-bottom: 2rem;
+}
+
+.team-main-title-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.team-main-title-section svg {
+    flex-shrink: 0;
+}
+
+.team-main-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0A233C;
+    margin: 0;
+}
+
+.team-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 0 0 2rem 0;
+}
+
+.team-section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #0A233C;
+    margin: 2rem 0 1rem 0;
+}
+
+/* ===== FILTER & SEARCH ROW ===== */
+.team-filter-search-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.team-search-panel {
+    flex: 0 0 auto;
+    width: 360px;
+    height: 52px;
+}
+
+/* Ensure search input matches the height */
+.team-search-panel input,
+.team-search-panel .ms-SearchBox {
+    height: 52px !important;
+    box-sizing: border-box;
+}
+
+.team-filters-panel {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 360px;
+}
+
+/* ===== FILTER LABEL ===== */
+.filter-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    margin: 0;
+    line-height: 1.2;
+    align-self: flex-start;
+}
+
+/* ===== FILTER BUTTON ===== */
+.filters-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #002F70;
+    transition: all 0.2s ease;
+    width: 100%;
+    height: 52px;
+    box-sizing: border-box;
+}
+
+.filter-selected-text {
+    flex: 1;
+    text-align: left;
+    color: #002F70;
+}
+
+
+.filters-toggle-btn.active {
+    border-color: #002F70;
+    background: #002F70;
+    color: white;
+}
+
+.filters-toggle-btn.active .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.chevron-icon {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+}
+
+/* ===== FILTER DROPDOWN ===== */
+.filters-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    min-width: 280px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.filters-dropdown.open {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 0.5rem;
+}
+
+/* ===== ACCORDION STYLES ===== */
+.filters-accordion {
+    padding: 1rem;
+}
+
+.accordion-section {
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.accordion-section:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    transition: color 0.2s ease;
+}
+
+
+
+.accordion-header.active {
+    color: #002F70;
+}
+
+.accordion-chevron {
+    transition: transform 0.2s ease;
+}
+
+.accordion-header.active .accordion-chevron {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.accordion-content.open {
+    max-height: 200px;
+}
+
+/* ===== CHECKBOX LIST ===== */
+.checkbox-list {
+    padding: 0.5rem 0 1rem 0;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #4B5563;
+    transition: color 0.2s ease;
+}
+
+
+
+.filter-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: #002F70;
+    cursor: pointer;
+}
+
+/* ===== FILTER FOOTER ===== */
+.filters-footer {
+    padding: 1rem;
+    border-top: 1px solid #E5E7EB;
+    background: #F9FAFB;
+}
+
+.btn-clear-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: none;
+    border: 1px solid #DC2626;
+    border-radius: 6px;
+    color: #DC2626;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    width: 100%;
+    justify-content: center;
+}
+
+
+/* ===== TEAM GRID ===== */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* ===== TEAM CARD ===== */
+.team-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #E5E7EB;
+}
+
+
+
+/* ===== TEAM CARD HEADER ===== */
+.team-card-header {
+    background: #002F70;
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+    padding-top: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    min-height: 90px;
+}
+
+.team-photo-container {
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    z-index: 2;
+    transform: translateY(20px);
+}
+
+.team-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 1px solid #FFFFFF;
+    object-fit: cover;
+    display: block;
+}
+
+.team-name-section {
+    margin-left: 110px;
+    padding-top: 24px;
+    color: white;
+}
+
+.team-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    color: white;
+}
+
+.team-job-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+}
+
+/* ===== TEAM DESCRIPTION ===== */
+.team-description {
+    padding: 1.5rem;
+    padding-top: 2rem;
+    background: white;
+}
+
+.team-description p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #1A4775;
+}
+
+/* ===== TEAM CONTACT FOOTER ===== */
+.team-contact-footer {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.contact-item svg {
+    flex-shrink: 0;
+    fill: #3B4F63;
+}
+
+.contact-email,
+.contact-phone {
+    font-size: 12px;
+    font-weight: 400;
+    color: #3B4F63;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-filter-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .team-search-panel {
+        min-width: auto;
+    }
+    
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .team-card-header {
+        padding: 1rem;
+    }
+    
+    .team-photo {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .team-name {
+        font-size: 1.1rem;
+    }
+    
+    .team-contact-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .contact-item {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-main-title {
+        font-size: 1.5rem;
+    }
+    
+    .team-subtitle {
+        font-size: 1rem;
+    }
+    
+    .filters-dropdown {
+        min-width: 250px;
+        right: -50px;
+    }
+}
+
+/* ===== RTL SUPPORT ===== */
+
+
+[dir="rtl"] .filters-dropdown {
+    right: auto;
+    left: 0;
+}
+
+
+
+/* RTL Photo Positioning - flip to right side */
+[dir="rtl"] .team-photo-container {
+    left: auto;
+    right: 1.5rem;
+}
+
+/* RTL Name Section - adjust margin and text alignment */
+[dir="rtl"] .team-name-section {
+    margin-left: 0;
+    margin-right: 110px;
+    text-align: right;
+}
+
+/* RTL Description Text Alignment */
+[dir="rtl"] .team-description {
+    text-align: right;
+}
+
+[dir="rtl"] .team-description p {
+    text-align: right;
+}
+
+[dir="rtl"] .team-contact-footer {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .contact-item {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+
+}
+
+[dir="rtl"] .chevron-icon {
+    margin-left: 0;
+    margin-right: auto;
+}

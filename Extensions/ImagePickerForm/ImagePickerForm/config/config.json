@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "image-picker-form-form-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/imagePickerForm/ImagePickerFormFormCustomizer.js",
+          "manifest": "./src/extensions/imagePickerForm/ImagePickerFormFormCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "ImagePickerFormFormCustomizerStrings": "lib/extensions/imagePickerForm/loc/{locale}.js"
+  }
+}

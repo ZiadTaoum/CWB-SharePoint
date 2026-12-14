@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "make-a-difference-client-side-solution",
+    "id": "b63cd301-fd33-49f6-b448-67e71b790b7a",
+    "version": "1.0.0.1",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "make-a-difference description"
+      },
+      "longDescription": {
+        "default": "make-a-difference description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "make-a-difference Feature",
+        "description": "The feature that activates elements of the make-a-difference solution.",
+        "id": "e6a08fdb-78e6-4a83-8e3d-80dcea9d5c41",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/make-a-difference.sppkg"
+  }
+}

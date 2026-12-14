@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-latest-news": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/latestNews/LatestNewsWebPart.js",
+          "manifest": "./src/webparts/latestNews/LatestNewsWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DAHCLatestNewsWebPartStrings": "lib/webparts/latestNews/loc/{locale}.js"
+  }
+}

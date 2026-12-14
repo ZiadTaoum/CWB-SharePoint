@@ -1,0 +1,88 @@
+<div class="section-header">
+  <div class="header-titles">
+    <div class="section-title">
+      <h1 class="section-title-1 hide-ar">On Boarding</h1>
+      <h1 class="section-title-1 hide-en">على متن الطائرة</h1>
+      <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+      </svg>
+    </div>
+    <div class="d-flex justify-content-between align-items-center">
+      <p class="section-title-2 hide-ar">What’s Next?</p>
+      <p class="section-title-2 hide-en">ماذا بعد؟</p>
+    </div>
+  </div>
+</div>
+<div class="whatNext">
+  <!-- Header Section -->
+
+
+  <!-- Body Section -->
+  <div class="whatNext-Body">
+    <!-- Left Side -->
+    <div class="WN-left">
+      <!-- START LOOP: listItems -->
+      {{items}}
+      <!-- END LOOP -->
+    </div>
+
+    <!-- Right Side -->
+    <div class="WN-right">
+      {{secondItems}}
+
+      <!-- Button -->
+      {{viewAll}}
+    </div>
+  </div>
+</div>
+<!----------------------English -->
+<div class="WN-left-item">
+
+  <div class="WN-Left-icons">
+    <img src="{{Image}}" alt="{{Title}}" />
+  </div>
+  <div class="WN-left-txt">
+    <span>{{Title}}</span>
+    <p>{{Description}}</p>
+  </div>
+</div>
+
+<!-- Right Side -->
+<div class="WN-right-texts">
+  <!-- Main Item -->
+  <div class="right-container">
+    <span class="WN-right-title">{{Title}}</span>
+    <p class="WN-right-desc">{{Description}}</p>
+  </div>
+  <div class="policies">policies</div>
+</div>
+
+<!----------------------Arabic -->
+<div class="WN-left-item">
+
+  <div class="WN-Left-icons">
+    <img src="{{Image}}" alt="{{Title}}" />
+  </div>
+  <div class="WN-left-txt">
+    <span>{{ArabicTitle}}</span>
+    <p>{{ArabicDescription}}</p>
+  </div>
+</div>
+
+<!-- Right Side -->
+<div class="WN-right-texts">
+  <!-- Main Item -->
+  <div class="right-container">
+    <span class="WN-right-title">{{ArabicTitle}}</span>
+    <p class="WN-right-desc">{{ArabicDescription}}</p>
+  </div>
+  <div class="policies">السياسات</div>
+</div>
+ <!-- Button -->
+  <a href="/site/../../../english/1.aspx" target="_blank" rel="noopener noreferrer" class="WN-browse">
+    <div class="hide-en">
+      استعرض المكتبة
+    </div>
+
+    <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="arrow icon" />
+  </a>

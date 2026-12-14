@@ -1,0 +1,145 @@
+<!-- Filter + Search Row -->
+<div class="trials-filter-search-row">
+    <!-- Search Section -->
+    <div class="trials-search-panel" id="trials-search-container"></div>
+
+    <!-- Advanced Filters Section -->
+    <div class="trials-filters-panel">
+        <button class="filters-toggle-btn" id="trialsFiltersToggle">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.5 5.83333H17.5M5.83333 10H14.1667M8.33333 14.1667H11.6667" stroke="#002F70"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Filter Trials</span>
+            <svg class="chevron-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <div class="filters-dropdown" id="trialsFiltersContent">
+            <div class="filters-accordion">
+                <!-- Disease Area Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="diseaseArea">
+                        <span>Disease Area</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="diseaseAreaContent">
+                        <div class="checkbox-list" id="diseaseAreaList"></div>
+                    </div>
+                </div>
+
+                <!-- Principal Investigator Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="piList">
+                        <span>Principal Investigator (PI)</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="piListContent">
+                        <div class="checkbox-list" id="piCheckboxList"></div>
+                    </div>
+                </div>
+
+                <!-- Study Phases Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="studyPhases">
+                        <span>Study Phases</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="studyPhasesContent">
+                        <div class="checkbox-list" id="phasesCheckboxList">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="All" class="filter-checkbox phase-checkbox"
+                                    data-filter="phase" checked>
+                                <span>All</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trial Sponsor Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="trialSponsor">
+                        <span>Trial Sponsor</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="trialSponsorContent">
+                        <div class="checkbox-list" id="sponsorCheckboxList">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="All" class="filter-checkbox sponsor-checkbox"
+                                    data-filter="sponsor" checked>
+                                <span>All Sponsors</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trial Status Section -->
+                <div class="accordion-section">
+                    <button class="accordion-header" data-section="trialStatus">
+                        <span>Trial Status</span>
+                        <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 10L12 6" stroke="#002F70" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content" id="trialStatusContent">
+                        <div class="checkbox-list" id="statusCheckboxList">
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="All" class="filter-checkbox status-checkbox"
+                                    data-filter="status" checked>
+                                <span>All Status</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="Recruiting" class="filter-checkbox status-checkbox"
+                                    data-filter="status">
+                                <span>Recruiting</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="Active" class="filter-checkbox status-checkbox"
+                                    data-filter="status">
+                                <span>Active, not recruiting</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" value="Completed" class="filter-checkbox status-checkbox"
+                                    data-filter="status">
+                                <span>Completed</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filters-footer">
+                <button class="btn-clear-filters" id="clearFiltersBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    Clear All Filters
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section Title -->

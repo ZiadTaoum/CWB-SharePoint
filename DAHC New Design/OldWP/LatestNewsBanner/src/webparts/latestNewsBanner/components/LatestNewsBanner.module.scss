@@ -1,0 +1,142 @@
+.latestNewsBanner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  // background-color: #f7f9fc;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  height: 630px;
+  display: flex;
+}
+
+.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 20px;
+}
+
+.imageContainer {
+  margin-top: 50px;
+  position: relative;
+  width: 73%;
+  height: 80%;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.title {
+  color: grey;
+  margin: 0;
+  margin-bottom: 15px;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.navButton:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.prevBtn {
+  left: 30px;
+}
+
+.nextBtn {
+  right: 30px;
+}
+
+.slideCounter {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  color: grey;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  z-index: 5;
+  // text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.pageIndicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.pageIndicatorDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.pageIndicatorDotActive {
+  background-color: white;
+  transform: scale(1.2);
+}
+
+.mainImageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.verticalImageContainer {
+  position: relative;
+  width: 25%; // Reduced width for preview image
+  height: 100%;
+  overflow: hidden;
+}
+
+.verticalImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}

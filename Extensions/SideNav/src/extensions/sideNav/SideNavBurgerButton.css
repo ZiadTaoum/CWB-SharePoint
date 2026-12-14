@@ -1,0 +1,699 @@
+/* =========================================================
+   DHC Side Nav Burger Button Styles
+   ========================================================= */
+
+/* Burger Button */
+.dh-sidenav-burger-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 200000 !important;
+  position: relative;
+  margin-right: 12px;
+  margin-left: 0;
+  transition: all 0.3s ease;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Hide the burger on root-site desktop pages; mobile override is below. */
+body.dh-sidenav-root-home .dh-sidenav-burger-button {
+  display: none !important;
+}
+
+
+
+ @media (max-width: 768px) {
+   body.dh-sidenav-root-home .dh-sidenav-burger-button {
+     display: flex !important;
+   }
+ }
+
+/* RTL (Arabic) support for burger button */
+[dir="rtl"] .dh-sidenav-burger-button,
+body[dir="rtl"] .dh-sidenav-burger-button,
+.ar .dh-sidenav-burger-button {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+.dh-sidenav-burger-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.dh-sidenav-burger-button:focus {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Burger Button SVG */
+.dh-sidenav-burger-button svg {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+/* Active State - Rotate and change opacity */
+.dh-sidenav-burger-button.active svg {
+  opacity: 0.7;
+  transform: rotate(180deg);
+}
+
+/* Hide original SharePoint side nav - we use our custom container instead */
+/* Only hide when SideNav extension is active, not ExtensionCustomizer */
+body.dh-sidenav-extension-enabled #spLeftNav,
+body.dh-sidenav-extension-enabled .Files-leftNav {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* SharePoint-left-nav DOM mode (Site Contents / system pages): force SharePoint nav visible */
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav {
+  display: block !important;
+  visibility: visible !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 365px !important;
+  height: 100vh !important;
+  z-index: 10000 !important;
+  background-color: #ffffff !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15) !important;
+  transform: translateX(0) !important;
+  overflow-y: auto !important;
+}
+
+@media (max-width: 1024px) {
+  body.dh-sidenav-sp-leftnav-mode .Files-leftNav {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
+
+/* Override SharePoint responsive hiding classes when DOM-mode nav is open */
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav .is-leftPaneDisplayNone,
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav .LeftPaneDisplayNone,
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav.is-leftPaneDisplayNone,
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav.LeftPaneDisplayNone {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Hide SharePoint native close button when using our custom close */
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav .LeftPane-CommandSection,
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav .sp-ReactLeftNav-CommandSection,
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav button[data-automationid="LeftNavPaneCloseButton"],
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav button.LeftPane-CloseButton,
+body.dh-sidenav-sp-leftnav-mode .Files-leftNav button.sp-ReactLeftNav-CloseButton {
+  display: none !important;
+}
+
+/* Custom Side Navigation Container */
+.dh-custom-sidenav-container {
+  transition: transform 0.3s ease, visibility 0.3s ease;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 100vh !important;
+  width: 365px !important;
+  z-index: 10000 !important;
+  background-color: #ffffff !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15) !important;
+  transform: translateX(-100%);
+  visibility: hidden;
+  overflow-y: auto;
+  display: none !important;
+}
+
+/* When side nav is open */
+body.sidenav-open .dh-custom-sidenav-container {
+  display: block !important;
+  transform: translateX(0) !important;
+  visibility: visible !important;
+}
+
+/* Ensure hidden state when closed */
+body:not(.sidenav-open) .dh-custom-sidenav-container {
+  display: none !important;
+  transform: translateX(-100%) !important;
+  visibility: hidden !important;
+}
+
+/* Side Navigation Title (Current Site) - Target any title/heading elements */
+.dh-sidenav-panel .LeftPane-sections .ms-Nav-group::before,
+.dh-sidenav-panel [data-automationid="main-left-nav"] > div:first-child::before,
+.dh-sidenav-panel .ms-Nav-group > div:first-child::before {
+  content: attr(data-site-title);
+  display: block;
+  color: #002F70;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 30px 12px 30px;
+  border-bottom: 1px solid #e1e5e9;
+  margin-bottom: 8px;
+}
+
+/* Style any existing title text in the nav */
+.dh-sidenav-panel .ms-Nav-groupContent::before,
+.dh-sidenav-panel .ms-Nav-groupContent > div:first-child {
+  color: #002F70;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Side Navigation Links */
+.dh-sidenav-panel .ms-Nav-link,
+.dh-sidenav-panel .ms-Nav-link.link_a87ce8ff {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+.dh-sidenav-panel .ms-Nav-linkText,
+.dh-sidenav-panel .ms-Nav-linkText.linkText_a87ce8ff {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+/* Ensure all inner containers have white background */
+.dh-sidenav-panel .LeftPane,
+.dh-sidenav-panel .LeftPane-background,
+.dh-sidenav-panel .LeftPane-sections,
+.dh-sidenav-panel .ms-Fabric,
+.dh-sidenav-panel .ms-Nav,
+.dh-sidenav-panel .ms-Nav-group,
+.dh-sidenav-panel .ms-Nav-groupContent {
+  background-color: #ffffff !important;
+}
+
+/* Notification area at bottom - white background */
+.dh-sidenav-panel .LeftPane-notifications,
+.dh-sidenav-panel .LeftPane-notificationArea,
+.dh-sidenav-panel .LeftNav-subLinksClip,
+.dh-sidenav-panel .LeftNav-subLinks {
+  background-color: #ffffff !important;
+}
+
+/* Notification link styling to match nav links */
+.dh-sidenav-panel .LeftNav-notificationLink {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  background-color: #ffffff !important;
+  border-top: 1px solid #e1e5e9 !important;
+  padding: 12px 30px !important;
+}
+
+.dh-sidenav-panel .LeftNav-notificationLink:hover {
+  background-color: #f3f4f6 !important;
+  color: #002F70 !important;
+}
+
+.dh-sidenav-panel .LeftNav-linkText {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+/* Additional styles to ensure proper display of navigation content */
+.dh-sidenav-panel * {
+  box-sizing: border-box;
+}
+
+/* Ensure proper spacing and layout */
+.dh-sidenav-panel .ms-Nav-navItems {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dh-sidenav-panel .ms-Nav-navItem {
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure links are properly styled and clickable */
+.dh-sidenav-panel a.ms-Nav-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 8px 30px;
+}
+
+.dh-sidenav-panel a.ms-Nav-link:hover {
+  background-color: #f3f4f6;
+  color: #002F70 !important;
+}
+
+.dh-sidenav-panel a.ms-Nav-link.compositeLinkIsSelected_a87ce8ff {
+  background-color: #f3f4f6;
+  font-weight: 600 !important;
+}
+
+/* Backdrop overlay when side nav is open */
+body.sidenav-open::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+body.sidenav-open .sp-SiteHub-innerContent {
+  background-color: #ffffff !important;
+}
+
+/* Remove backdrop when closed */
+body:not(.sidenav-open)::before {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Ensure burger button is visible */
+.dh-sidenav-burger-button {
+  display: flex !important;
+}
+
+/* Close Button (X) in Side Navigation */
+.dh-sidenav-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10001;
+  transition: all 0.3s ease;
+  color: #002F70;
+}
+
+.dh-sidenav-close-button:hover {
+  background-color: rgba(0, 47, 112, 0.1);
+  border-radius: 4px;
+}
+
+.dh-sidenav-close-button:focus {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.dh-sidenav-close-button svg {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
+}
+
+.dh-sidenav-close-button:hover svg {
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   Side Menu Styles
+   ========================================================= */
+
+ /* Top sections (workspace title + header menu section title) */
+ .dh-sidenav-top-sections {
+   padding-top: 52px;
+ }
+
+ .dh-sidenav-mobile-only {
+   display: none;
+ }
+
+ @media (max-width: 768px) {
+   .dh-sidenav-mobile-only {
+     display: block;
+   }
+ }
+ 
+ .dh-sidenav-workspace-title {
+   padding: 16px 30px 12px 30px;
+   border-bottom: 1px solid #e1e5e9;
+   color: #002F70;
+   font-weight: 700;
+   font-size: 16px;
+ }
+ 
+ .dh-sidenav-workspace-title a {
+   color: #002F70;
+   text-decoration: none;
+ }
+ 
+ .dh-sidenav-section-title {
+   padding: 14px 30px 10px 30px;
+   color: #002F70;
+   font-weight: 700;
+   font-size: 14px;
+ }
+ 
+ .dh-sidenav-section-separator {
+   border-bottom: 1px solid #e1e5e9;
+ }
+
+/* Empty State */
+.dh-sidenav-menu-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dh-sidenav-menu-empty-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #002F70;
+}
+
+.dh-sidenav-menu-empty-message {
+  font-size: 13px;
+  color: #999;
+}
+
+/* Main Menu Container */
+.dh-sidenav-menu {
+  padding: 16px 0;
+  background-color: #ffffff;
+}
+
+.dh-sidenav-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Menu Item */
+.dh-sidenav-menu-item {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+/* Parent Link (Expandable) - Container div */
+.dh-sidenav-menu-parent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+  color: #002F70;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dh-sidenav-menu-parent:hover {
+  background-color: #f3f4f6;
+}
+
+/* Parent Link (the actual <a> tag inside parent) */
+.dh-sidenav-menu-parent-link {
+  flex: 1;
+  color: #002F70;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dh-sidenav-menu-parent-link:hover {
+  text-decoration: none;
+  color: #002F70;
+}
+
+/* Arrow Icon */
+.dh-sidenav-menu-arrow {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 8px;
+  margin-right: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* RTL Arrow */
+[dir="rtl"] .dh-sidenav-menu-arrow,
+.dh-sidenav-menu[dir="rtl"] .dh-sidenav-menu-arrow {
+  margin-left: 0;
+  margin-right: 8px;
+  transform: rotate(90deg);
+}
+
+/* Expanded Arrow (LTR) */
+.dh-sidenav-menu-arrow-expanded {
+  transform: rotate(90deg);
+}
+
+/* Expanded Arrow (RTL) */
+[dir="rtl"] .dh-sidenav-menu-arrow-expanded,
+.dh-sidenav-menu[dir="rtl"] .dh-sidenav-menu-arrow-expanded {
+  transform: rotate(-90deg);
+}
+
+/* Children List */
+.dh-sidenav-menu-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+}
+
+/* Regular Menu Link */
+.dh-sidenav-menu-link {
+  display: block;
+  padding: 12px 30px;
+  color: #002F70;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.dh-sidenav-menu-link:hover {
+  background-color: #f3f4f6;
+}
+
+/* Child Link (Indented) */
+.dh-sidenav-menu-link-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 48px;
+  padding-right: 30px;
+  font-weight: 400;
+}
+
+ /* SubChild Link (Indented more) */
+ .dh-sidenav-menu-link-subchild {
+   padding-left: 66px;
+   padding-right: 30px;
+   font-weight: 400;
+ }
+
+/* RTL Child Link */
+[dir="rtl"] .dh-sidenav-menu-link-child,
+.dh-sidenav-menu[dir="rtl"] .dh-sidenav-menu-link-child {
+  padding-left: 30px;
+  padding-right: 48px;
+}
+
+ /* RTL SubChild Link */
+ [dir="rtl"] .dh-sidenav-menu-link-subchild,
+ .dh-sidenav-menu[dir="rtl"] .dh-sidenav-menu-link-subchild {
+   padding-left: 30px;
+   padding-right: 66px;
+ }
+
+ /* =========================================================
+    Header Menu (Mega-style) Mobile Overlay
+    ========================================================= */
+
+ .dh-sidenav-mega-child {
+   width: 100%;
+   border: none;
+   background: transparent;
+   padding: 0;
+   text-align: left;
+   cursor: pointer;
+ }
+
+ [dir="rtl"] .dh-sidenav-mega-child {
+   text-align: right;
+ }
+
+ .dh-sidenav-mega-child-content {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 12px 30px;
+   color: #002F70;
+ }
+
+ .dh-sidenav-mega-child:hover .dh-sidenav-mega-child-content {
+   background-color: #f3f4f6;
+ }
+
+ .dh-sidenav-mega-child-icon {
+   width: 28px;
+   height: 28px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+ }
+
+ .dh-sidenav-mega-child-icon-img {
+   width: 24px;
+   height: 24px;
+   object-fit: contain;
+ }
+
+ .dh-sidenav-mega-child-text {
+   flex: 1;
+   min-width: 0;
+ }
+
+ .dh-sidenav-mega-child-title {
+   font-size: 14px;
+   font-weight: 500;
+   color: #002F70;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+ }
+
+ .dh-sidenav-mega-child-desc {
+   font-size: 12px;
+   font-weight: 400;
+   color: #6b7280;
+   margin-top: 2px;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+ }
+
+ .dh-sidenav-mega-child-arrow {
+   flex-shrink: 0;
+   font-size: 18px;
+   line-height: 1;
+   color: #002F70;
+ }
+
+ .dh-sidenav-submenu-overlay {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 365px;
+   height: 100vh;
+   background: #ffffff;
+   z-index: 10002;
+   display: flex;
+   flex-direction: column;
+ }
+
+ @media (max-width: 768px) {
+   .dh-sidenav-submenu-overlay {
+     width: 100vw;
+   }
+ }
+
+ .dh-sidenav-submenu-header {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 16px 16px;
+   border-bottom: 1px solid #e1e5e9;
+ }
+
+ .dh-sidenav-submenu-back {
+   border: none;
+   background: transparent;
+   cursor: pointer;
+   width: 36px;
+   height: 36px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ }
+
+ .dh-sidenav-submenu-back-icon {
+   font-size: 20px;
+   color: #002F70;
+ }
+
+ .dh-sidenav-submenu-title {
+   font-size: 16px;
+   font-weight: 700;
+   color: #002F70;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+ }
+
+ .dh-sidenav-submenu-content {
+   flex: 1;
+   overflow-y: auto;
+ }
+
+ .dh-sidenav-submenu-list {
+   padding: 8px 0;
+ }
+
+ .dh-sidenav-submenu-item {
+   border-bottom: 1px solid #e1e5e9;
+ }
+
+ .dh-sidenav-submenu-link {
+   display: block;
+   padding: 12px 30px;
+   color: #002F70;
+   text-decoration: none;
+   font-size: 14px;
+   font-weight: 500;
+ }
+
+ .dh-sidenav-submenu-link:hover {
+   background-color: #f3f4f6;
+ }
+
+ .dh-sidenav-submenu-viewall {
+   margin: 12px 16px;
+   width: calc(100% - 32px);
+   padding: 12px;
+   border: none;
+   border-radius: 8px;
+   background: #002F70;
+   color: #ffffff;
+   font-weight: 600;
+   cursor: pointer;
+ }
+

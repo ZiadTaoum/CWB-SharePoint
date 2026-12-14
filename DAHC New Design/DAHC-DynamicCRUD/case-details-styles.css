@@ -1,0 +1,607 @@
+/* Case Details Custom CSS */
+/* Copy this CSS into the "Custom CSS" field of the GenericItemsDetails web part */
+
+/* Case Details Container */
+.case-details-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Header Section */
+.case-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #E5EBF0;
+}
+
+.case-header-left {
+  flex: 1;
+}
+
+.case-details-header .case-section {
+  margin-bottom: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.case-title {
+  color: #002F70;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.case-id {
+  color: #1A4775;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.case-status-top {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.case-status-btn {
+  padding: 8px 24px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: default;
+}
+
+.case-status-Open,
+.case-status-open {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+.case-status-In Progress,
+.case-status-inprogress,
+.case-status-InProgress {
+  background-color: #FFF3E0;
+  color: #F57C00;
+}
+
+.case-status-Closed,
+.case-status-closed {
+  background-color: #FFE9E8;
+  color: #3B4F63;
+  font-weight: 400;
+  font-size: 16px;
+  border: 0.5px solid var #FFA5A1;
+}
+
+.case-status-Pending,
+.case-status-pending {
+  background-color: #E3F2FD;
+  color: #1976D2;
+}
+
+/* Main Content Layout */
+.case-details-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Three Column Layout for Main Template */
+.case-details-main-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.case-details-main-left,
+.case-details-main-middle,
+.case-details-main-right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section Styling */
+.case-section {
+  background: white;
+  border: 1px solid #E5EBF0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Case Overview Section - Special Styling */
+.case-section.case-overview {
+  border-radius: 16px;
+}
+
+.case-section-title {
+  color: #002F70;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.75rem;
+}
+
+/* Case Overview Description */
+.case-description {
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  padding: 1rem 0;
+  border-radius: 4px;
+}
+
+/* Case Type Section (Non-collapsible) */
+.case-type-section {
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+
+.case-type-label {
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.case-type-value {
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Collapsible Sections using <details> and <summary> */
+.case-collapsible-section {
+  margin-bottom: 1rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.case-collapsible-header {
+  width: 100%;
+  padding: 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.2s;
+  list-style: none;
+}
+
+.case-collapsible-header::-webkit-details-marker {
+  display: none;
+}
+
+.case-collapsible-header::marker {
+  display: none;
+}
+
+
+.case-collapsible-section[open] .case-collapsible-header {
+  border-bottom: 1px solid #E5EBF0;
+}
+
+.case-collapsible-title {
+  color: #1A4775;
+  font-weight: 500;
+  font-size: 16px;
+  flex: 1;
+}
+
+.case-collapsible-header::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 5.39464L18.7733 4.16797L10 12.9413L1.22667 4.16797L-4.84288e-07 5.39464L9.38667 14.7813L10 15.368L10.6133 14.7813L20 5.39464Z' fill='%23003366'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.case-collapsible-section[open] .case-collapsible-header::after {
+  transform: rotate(180deg);
+}
+
+.case-collapsible-content {
+  padding: 1rem;
+  background-color: white;
+}
+
+.case-collapsible-summary {
+  color: #335C85;
+  font-size: 14px;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.case-collapsible-details {
+  color: #4E7095;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Attachments Section */
+.case-attachments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.case-attachment-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #E5EBF0;
+}
+
+.case-attachment-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.case-attachment-name {
+  flex: 1;
+  color: #335C85;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.case-attachment-size {
+  color: #4E7095;
+  font-size: 12px;
+}
+
+.case-attachment-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.case-attachment-download,
+.case-attachment-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #335C85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.case-attachment-download:hover {
+  color: #002F70;
+}
+
+.case-attachment-delete:hover {
+  color: #C62828;
+}
+
+.case-no-attachments {
+  color: #4E7095;
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Status & Dates Section */
+.case-status-dates .case-section-title {
+  color: #002F70;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.case-status-dates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.case-status-date-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.case-status-date-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.case-status-date-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.case-status-date-label {
+  color: #8099B2;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.case-status-date-value {
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 500;
+  padding-left: 2.75rem;
+}
+
+/* Patient Information Section */
+.case-patient-info .case-section-title {
+  color: #002F70;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.case-patient-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.case-patient-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.case-patient-info-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.case-patient-info-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.case-patient-info-label {
+  color: #8099B2;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.case-patient-info-value {
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 500;
+  padding-left: 2.75rem;
+}
+
+/* References Section */
+.case-references .case-section-title {
+  color: #002F70;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.case-references-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.case-reference-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.case-reference-label {
+  color: #8099B2;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.case-reference-value {
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+
+/* Comments Container */
+.case-comments-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.case-comments {
+  margin-top: 2rem;
+}
+
+/* Patient Container */
+.case-patient-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Comments Section */
+.case-section.case-comments {
+  border-radius: 16px;
+}
+
+.case-comments .case-section-title {
+  color: #002F70;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.case-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.case-comment-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  position: relative;
+}
+
+.case-comment-item:not(:last-child) {
+  border-bottom: 1px solid #E5EBF0;
+}
+
+.case-comment-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.case-comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #32AFFC;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.case-comment-timeline {
+  width: 2px;
+  height: 78px;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.case-comment-item:last-child .case-comment-timeline {
+  display: none;
+}
+
+.case-comment-content {
+  flex: 1;
+  background-color: #F8F9FB;
+  border-radius: 8px;
+  padding: 1rem;
+  position: relative;
+}
+
+.case-comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.case-comment-author-date {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.case-comment-author {
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.case-comment-date {
+  color: #8099B2;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.case-comment-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.case-comment-delete:hover {
+  opacity: 1;
+}
+
+.case-comment-delete img {
+  width: 20px;
+  height: 20px;
+}
+
+.case-comment-body {
+  color: #002F70;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .case-details-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .case-details-main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .case-details-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .case-header-right {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .case-details-container {
+    padding: 1rem;
+  }
+  
+  .case-title {
+    font-size: 24px;
+  }
+  
+  .case-section {
+    padding: 1rem;
+  }
+}
+

@@ -1,0 +1,540 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.surveyCreation {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.surveyCreation {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+.surveyCreation.teams {
+  padding: 16px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 300px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}
+
+
+
+/// success popup
+.Popup-Successfully {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-scroll-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: white;
+  transform: translate(-50%, -50%);
+  border-radius: 30px;
+}
+
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dialog-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  padding: 0 20px 20px 20px;
+}
+
+.success-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #002F70;
+}
+
+.success-subtitle {
+  font-size: 16px;
+  color: #1A4775;
+  font-weight: 400;
+  margin: 0;
+}
+
+.btn-done {
+  width: 100px;
+  height: 36px;
+  margin-top: 20px;
+  /* color: #002F70; */
+  font-size: 14px;
+  /* border: 1px solid #002F70; */
+  /* background-color: white; */
+  border-radius: 25px;
+  cursor: pointer;
+
+  background: #002F70 !important;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#CloseBTNSuccessPopup {
+  background: rgba(229, 235, 240, 1) !important;
+  border-radius: 100% !important;
+  height: 26px !important;
+  width: 26px !important;
+  color: rgba(0, 47, 112, 1) !important;
+  font-size: 33px !important;
+  font-weight: 300 !important;
+  display: flex;
+  opacity: unset !important;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+
+/// Error popup
+
+.scDeleteModalOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  pointer-events: auto;
+}
+
+.scDeleteModal {
+  background-color: white;
+  border-radius: 16px;
+  padding: 16px;
+  max-width: 390px;
+  height: 370px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 14px;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.scDeleteModal .btn-close {
+  width: 37px !important;
+  height: 37px !important;
+  font-size: 38px !important;
+  border-radius: 50%;
+  font-weight: 100 !important;
+  color: #002F70 !important;
+  opacity: 1 !important;
+  background: rgba(229, 235, 240, 1) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scDeleteModalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 89px;
+  height: 85px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+.scDeleteModalMessage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #002F70;
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.scDeleteConfirmTitle {
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 32px;
+}
+
+.scDeleteConfirmDescription {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+
+.scDeleteModalButtons {
+  display: flex;
+  gap: 12px;
+  width: 65%;
+  margin-top: 8px;
+}
+
+.scDeleteModalCancelBtn {
+  flex: 1;
+  height: 37px;
+  width: 125px;
+  min-width: max-content;
+  white-space: nowrap;
+  padding: 6px 15px;
+  border: 1px solid #002F70;
+  background-color: white;
+  color: #002F70;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.questionsPage {
+  margin: 0 auto;
+  height: 100%;
+}
+
+.stepIndicator {
+  color: #66788a;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.questionBuilder {
+  color: #243b53;
+}
+
+.questionBuilderHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  h3 {
+    color: #002f70;
+    font-size: 21px;
+    margin: 0 0 4px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.questionPrimaryButton {
+  background: #002f70;
+  border: 1px solid #002f70;
+  border-radius: 20px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  padding: 9px 20px;
+
+  &:hover {
+    background: #014087;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+  }
+}
+
+.emptyQuestions {
+  background: #f7f9fb;
+  border: 1px dashed #9aabb9;
+  border-radius: 8px;
+  color: #52677b;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.questionTableWrap {
+  overflow-x: auto;
+}
+
+.questionTable {
+  border-collapse: collapse;
+  width: 100%;
+
+  th,
+  td {
+    border-bottom: 1px solid #d9e2ec;
+    padding: 12px 10px;
+    text-align: left;
+  }
+
+  th {
+    background: #f2f6fa;
+    color: #002f70;
+    font-weight: 600;
+  }
+}
+
+.questionActions {
+  white-space: nowrap;
+
+  button {
+    background: transparent;
+    border: 0;
+    color: #005a9e;
+    cursor: pointer;
+    margin-right: 8px;
+    padding: 3px;
+
+    &:disabled {
+      color: #9aabb9;
+      cursor: default;
+    }
+  }
+}
+
+.questionModalOverlay {
+  align-items: center;
+  background: rgba(0, 0, 0, .48);
+  box-sizing: border-box;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 16px;
+  position: fixed;
+  z-index: 1000000;
+}
+
+.questionModal {
+  background: #fff;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  margin: auto 0;
+  max-height: calc(100vh - 32px);
+  max-width: 780px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.questionModalHeader,
+.questionModalFooter {
+  align-items: center;
+  border-bottom: 1px solid #e1e8ef;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  padding: 16px 22px;
+}
+
+.questionModalHeader {
+  h2 {
+    color: #002f70;
+    font-size: 21px;
+    margin: 0;
+  }
+
+  button {
+    background: transparent;
+    border: 0;
+    color: #002f70;
+    cursor: pointer;
+    font-size: 28px;
+    line-height: 1;
+  }
+}
+
+.questionModalBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px;
+}
+
+.questionModalFooter {
+  border-bottom: 0;
+  border-top: 1px solid #e1e8ef;
+  gap: 12px;
+  justify-content: flex-end;
+
+  button:not(.questionPrimaryButton) {
+    background: #fff;
+    border: 1px solid #8099b2;
+    border-radius: 20px;
+    color: #002f70;
+    cursor: pointer;
+    font: inherit;
+    padding: 9px 20px;
+  }
+}
+
+.questionField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 0;
+
+  span {
+    color: #1b4778;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input,
+  textarea,
+  select {
+    border: 1px solid #aab8c5;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font: inherit;
+    padding: 9px 10px;
+    width: 100%;
+  }
+
+  small {
+    color: #52677b;
+  }
+}
+
+.questionTypes,
+.questionOptions {
+  border: 0;
+  margin: 18px 0;
+  padding: 0;
+
+  legend {
+    color: #1b4778;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+}
+
+.questionTypes {
+  display: grid;
+  gap: 8px;
+
+  label {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    width: fit-content;
+  }
+}
+
+.questionCheckbox {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.questionInfo {
+  background: #f2f6fa;
+  border-left: 3px solid #2f80bd;
+  color: #52677b;
+  margin: 14px 0;
+  padding: 10px 12px;
+}
+
+.questionError {
+  background: #fff4f2;
+  border: 1px solid #d83b01;
+  border-radius: 4px;
+  color: #a4262c;
+  margin-top: 14px;
+  padding: 10px 12px;
+}
+
+.survey-question-type {
+  height: auto !important;
+}
+.questionPageActions {
+  // position: absolute;
+  // bottom: 0;
+  // margin-bottom: 1rem;
+  // right: 0;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  margin-bottom: 24px;
+
+  button:first-child {
+    background: #fff;
+    border: 1px solid #8099b2;
+    border-radius: 20px;
+    color: #002f70;
+    cursor: pointer;
+    font: inherit;
+    padding: 9px 20px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+  }
+}
+
+// .dahc-calendar-day-disabled.dahc-calendar-day-number{
+//   color: #8099B2 !important;
+//   font-weight: 400  !important;
+//   font-size: 14px !important;
+// }

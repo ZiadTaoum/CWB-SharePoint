@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "stay-connected-client-side-solution",
+    "id": "55d1dec5-5ea8-42a8-ba15-0ddb5ca27611",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.18.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "stay-connected description"
+      },
+      "longDescription": {
+        "default": "stay-connected description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "stay-connected Feature",
+        "description": "The feature that activates elements of the stay-connected solution.",
+        "id": "37b8d65d-fe8a-4103-bd80-98772c892166",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/stay-connected.sppkg"
+  }
+}

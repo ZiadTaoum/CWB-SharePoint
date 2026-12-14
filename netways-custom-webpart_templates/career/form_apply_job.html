@@ -1,0 +1,983 @@
+<div class="job-application-form container-fluid p-0">
+    <h3 class="job-application-title">Apply Here</h3>
+
+    <div class="job-application-form-content">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label class="job-form-label">
+
+                    Full Name <span class="required">*</span>
+                </label>
+                <input type="text" class="job-form-input" name="EmployeeName-readonly" readonly
+                    placeholder="Enter your full name" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="job-form-label">
+ 
+                    Email <span class="required">*</span>
+                </label>
+                <input type="email" class="job-form-input" name="Email-readonly" readonly placeholder="email@gmail.com" />
+            </div>
+
+            <div class="col-12">
+                <label class="job-form-label">
+
+                    Employee ID <span class="required">*</span>
+                </label>
+                <input type="text" class="job-form-input" name="EmployeeID-readonly" readonly
+                    placeholder="Enter your employee id" />
+            </div>
+            <div class="col-md-12 mt-3">
+                <div class="checkbox-item">
+                    <input type="checkbox" name="template" value="0" id="template" onchange="displayInitialCv()">
+                    <label for="template">Use Initial Uploaded CV?</label>
+                    <small class="field-error"></small>
+
+                </div>
+            </div>
+            <div id="initial-cv-preview" class="col-12 mt-3" style="display: none;">
+                <div class="d-flex align-items-center p-3 border rounded shadow-sm bg-white">
+                    <div class="me-3">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="24" height="24" rx="4" fill="#F40F02" fill-opacity="0.1" />
+                            <path d="M7 18H17V16H7V18Z" fill="#F40F02" />
+                            <path d="M17 14H7V12H17V14Z" fill="#F40F02" />
+                            <path d="M7 10H11V8H7V10Z" fill="#F40F02" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M6 2C4.34315 2 3 3.34315 3 5V19C3 20.6569 4.34315 22 6 22H18C19.6569 22 21 20.6569 21 19V9L14 2H6ZM13 4L19 10H13V4ZM5 19V5C5 4.44772 5.44772 4 6 4H11V11H18V19C18 19.5523 17.5523 20 17 20H7C6.44772 20 6 19.5523 5 19Z"
+                                fill="#F40F02" />
+                        </svg>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="fw-bold text-dark mb-0" id="display-file-name">Fetching CV...</div>
+                        <!-- <small class="text-muted" id="display-user-id">ID: --</small> -->
+                    </div>
+
+                    <a href="#" id="dynamic-download-link"
+                        class="btn btn-sm btn-light border d-flex align-items-center gap-2" download>
+                        <span class="fw-bold" style="color: #003366;">Download</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003366" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <!-- CV Upload -->
+            <div class="col-12" id="job-file-upload-cv">
+                <label class="job-form-label">
+                    Upload Your CV <span class="required">*</span>
+                </label>
+
+                <label class="job-file-upload">
+                    <input type="file" accept=".pdf,.doc,.docx" hidden />
+
+                    <div class="job-upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                                fill="#003366" fill-opacity="0.1" />
+                            <path d="M24 15V27" stroke="#003366" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M29 20L24 15L19 20" stroke="#003366" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path
+                                d="M33 27V31C33 31.5304 32.7893 32.0391 32.4142 32.4142C32.0391 32.7893 31.5304 33 31 33H17C16.4696 33 15.9609 32.7893 15.5858 32.4142C15.2107 32.0391 15 31.5304 15 31V27"
+                                stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <div class="job-file-title">
+
+                        Drag and drop files here, or <span>click to browse</span>
+                    </div>
+
+                    <div class="job-file-hint">
+
+                        Allowed Files: Word &amp; PDF, Maximum file size: 5MB
+                    </div>
+                </label>
+
+            </div>
+
+            <!-- Additional Files -->
+            <div class="col-12" id="job-file-upload-additional">
+                <label class="job-form-label">
+                    Additional Files (Max 3 files) <span class="required">*</span>
+                </label>
+                <label class="job-file-upload">
+                    <input type="file" id="additional-files-input" accept=".pdf,.doc,.docx" multiple hidden />
+                    <div class="job-upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 15V27" stroke="#003366" stroke-width="2" stroke-linecap="round" />
+                            <path d="M29 20L24 15L19 20" stroke="#003366" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="job-file-title" id="additional-files-label">
+                        Drag and drop files here, or <span>click to browse</span>
+                    </div>
+                    <div class="job-file-hint">
+                        Allowed: Word & PDF (Max 3 files, 5MB each)
+                    </div>
+                </label>
+            </div>
+
+            <!-- Actions -->
+            <div class="col-12 job-form-actions">
+
+                <button type="button" class="job-btn job-btn-draft" data-dynamic-crud-submit
+                    data-dynamic-crud-action="draft" onclick="handleFormSubmit(event,true)">
+
+                    Save As Draft
+                </button>
+
+                <button type="submit" class="job-btn job-btn-submit" data-dynamic-crud-submit
+                    data-dynamic-crud-action="submit" onclick="handleFormSubmit(event)">
+
+                    Submit
+                    <span class="job-btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M9.99992 4.16797L15.8333 10.0013M15.8333 10.0013L9.99992 15.8346M15.8333 10.0013H4.16658"
+                                stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </button>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<div id="Popup-job-apply" class="" style="display: none;">
+    <div class="p-5 popup-scroll-inner">
+        <div class="dialog-container">
+            <div class="d-flex w-100 justify-content-end px-3 pt-3">
+                <button type="button" class="btn-close" onclick="closeSuccessDialog()">×</button>
+            </div>
+
+            <div class="dialog-content">
+                <svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g opacity="0.3">
+                        <rect x="10.2857" y="10.2859" width="64.8571" height="64.8571" rx="32.4286" stroke="#32AFFC"
+                            stroke-width="2" />
+                    </g>
+                    <g opacity="0.1">
+                        <rect x="1" y="1" width="83.4286" height="83.4286" rx="41.7143" stroke="#32AFFC"
+                            stroke-width="2" />
+                    </g>
+                    <path
+                        d="M32.9643 42.7143L39.4643 49.2143L52.4643 36.2143M64.3809 42.7143C64.3809 54.6804 54.6804 64.3809 42.7143 64.3809C30.7481 64.3809 21.0476 54.6804 21.0476 42.7143C21.0476 30.7481 30.7481 21.0476 42.7143 21.0476C54.6804 21.0476 64.3809 30.7481 64.3809 42.7143Z"
+                        stroke="#32AFFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+                <div id="dialogTitle" class="my-2 success-title">successfully Sent</div>
+                <p id="dialogMessage" class="success-subtitle"></p>
+
+                <button type="button" class="btn-done" onclick="closeSuccessDialog()">Done</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+    (function () {
+        // === CONFIG ===
+        const OTHER_ATTACH_LIB_URL = "/sites/Dev-DubaiHealth/English/admin/ManageCareer/JobsOtherAttachments";
+        const LIST_NAME = "Employee Details";
+        const LOOKUP_INTERNAL_NAME = "Resume";
+        const TARGET_WEB_URL = "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/admin/ManageCareer";
+        const LIB_SERVER_RELATIVE_URL = "/sites/Dev-DubaiHealth/English/admin/ManageCareer/MyResume";
+        const MAX_MB = 5;
+        const JOB_LIST_NAME = 'Employee Job';
+        // === HELPERS ===
+        function webUrl() { return TARGET_WEB_URL; }
+
+        function toAbsoluteUrl(serverRelativeUrl) {
+            const origin = window.location.origin;
+            const rel = String(serverRelativeUrl || '').trim();
+            if (!rel) return '';
+            if (/^https?:\/\//i.test(rel)) return rel;
+            return origin.replace(/\/$/, '') + (rel.startsWith('/') ? rel : '/' + rel);
+        }
+
+        window.handleFormSubmit = async function (e, isDraft = false) {
+            e.preventDefault();
+
+            // 1. Identify buttons and store original states
+            const submitBtn = document.querySelector('.job-btn-submit');
+            const draftBtn = document.querySelector('.job-btn-draft');
+            const activeBtn = isDraft ? draftBtn : submitBtn;
+            const originalContent = activeBtn.innerHTML;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const jobId = urlParams.get('JobId') || "0";
+
+            const empName = document.querySelector('input[name="EmployeeName-readonly"]').value;
+            const empID = document.querySelector('input[name="EmployeeID-readonly"]').value;
+            const empEmail = document.querySelector('input[name="Email-readonly"]').value;
+
+            if (!empName || !empID) {
+                alert("Employee details are missing.");
+                return;
+            }
+
+            // 2. Set Loading State
+            submitBtn.disabled = true;
+            draftBtn.disabled = true;
+            activeBtn.innerHTML = `
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> 
+        ${isDraft ? 'Saving...' : 'Submitting...'}
+    `;
+
+            try {
+                const digest = await getRequestDigest();
+                const user = await getCurrentUser();
+
+                // --- 1. CHECK FOR EXISTING ITEMS ---
+                let detailsItemId = null;
+                let jobItemId = null;
+
+                try {
+                    const detailsRes = await spJson(webUrl() + `/_api/web/lists/getbytitle('${LIST_NAME}')/items?$filter=EmployeeID eq '${empID}'&$select=Id`);
+                    if (detailsRes.value && detailsRes.value.length > 0) detailsItemId = detailsRes.value[0].Id;
+                } catch (err) { console.warn("Details check failed"); }
+
+                try {
+                    const jobRes = await spJson(webUrl() + `/_api/web/lists/getbytitle('${JOB_LIST_NAME}')/items?$filter=(EmployeeID eq '${empID}') and (JobIDId eq ${jobId})&$select=Id`);
+                    if (jobRes.value && jobRes.value.length > 0) jobItemId = jobRes.value[0].Id;
+                } catch (err) { console.warn("Job check failed"); }
+
+
+                // --- 2. CV HANDLING ---
+                let resumeId = null;
+                const checkbox = document.getElementById('template');
+                if (checkbox.checked) {
+                    const fileName = sanitizeFilePart(user.Title) + "_" + user.Id + ".pdf";
+                    const serverRelUrl = LIB_SERVER_RELATIVE_URL.replace(/\/$/, "") + "/" + fileName;
+                    const info = await getFileInfoByUrl(serverRelUrl);
+                    resumeId = info.ListItemAllFields.Id;
+                } else {
+                    const fileInput = document.querySelector('#job-file-upload-cv input[type="file"]');
+                    if (fileInput.files[0]) {
+                        let newName = fileInput.getAttribute('data-new-name');
+                        if (!newName) newName = `${user.Id}_CV_${Date.now()}.${fileInput.files[0].name.split('.').pop()}`;
+                        resumeId = await uploadFile(fileInput.files[0], newName, digest, LIB_SERVER_RELATIVE_URL);
+                    }
+                }
+
+                // --- 3. ADDITIONAL FILES HANDLING ---
+                const addFileInput = document.getElementById('additional-files-input');
+                let additionalIds = [];
+
+                if (addFileInput.files.length > 0) {
+                    for (let file of addFileInput.files) {
+                        const ext = file.name.split('.').pop();
+                        const uniqueName = `Attach_${user.Id}_${Math.floor(Math.random() * 100000)}.${ext}`;
+                        const attachId = await uploadFile(file, uniqueName, digest, OTHER_ATTACH_LIB_URL);
+                        additionalIds.push(attachId);
+                    }
+                }
+
+                // --- 4. PREPARE PAYLOADS ---
+                const detailsPayload = {
+                    Title: empName,
+                    EmployeeName: empName,
+                    EmployeeID: empID,
+                    Email: empEmail,
+                    ResumeId: resumeId
+                };
+
+                const jobPayload = {
+                    "Title": `${empName}`,
+                    "EmployeeID": String(empID),
+                    "JobIDId": parseInt(jobId),
+                    "EmployeeEmailId": user.Id,
+                    "IsActive": !isDraft,
+                    "Status": isDraft ? "Draft" : "Recieved",
+                    "AppliedDate": new Date(),
+                    "ResumeId": resumeId,
+                    "OtherAttachmentsId": { "results": additionalIds }
+                };
+
+                // --- 5. EXECUTE UPSERTS ---
+                const upsertItem = async (listName, itemId, payload) => {
+                    const listInfo = await spJson(webUrl() + `/_api/web/lists/getbytitle('${listName}')?$select=ListItemEntityTypeFullName`);
+                    const entityTypeName = listInfo.ListItemEntityTypeFullName;
+
+                    let url = webUrl() + `/_api/web/lists/getbytitle('${listName}')/items`;
+                    let headers = {
+                        "Accept": "application/json;odata=verbose",
+                        "Content-Type": "application/json;odata=verbose",
+                        "X-RequestDigest": digest
+                    };
+
+                    if (itemId) {
+                        url += `(${itemId})`;
+                        headers["X-HTTP-Method"] = "MERGE";
+                        headers["IF-MATCH"] = "*";
+                    }
+
+                    payload["__metadata"] = { "type": entityTypeName };
+
+                    return fetch(url, {
+                        method: "POST",
+                        body: JSON.stringify(payload),
+                        headers: headers
+                    });
+                };
+
+                await upsertItem(LIST_NAME, detailsItemId, detailsPayload);
+                const finalRes = await upsertItem(JOB_LIST_NAME, jobItemId, jobPayload);
+
+                if (!finalRes.ok) throw new Error("List update failed");
+
+                const isArabic = window.location.href.indexOf('/ar/') > -1;
+
+                showSuccessDialog(
+                    isDraft ? (isArabic ? "تم حفظ المسودة" : "Draft Saved") : (isArabic ? "تم إرسال بنجاح" : "successfully Sent"),
+                    isDraft ? (isArabic ? "يمكنك العودة لاحقاً لإكمال الطلب" : "You can return later to complete your application.") : (isArabic ? "شكراً لك! تم استلام طلبك" : "Thank you! Your application has been received."),
+                    isArabic
+                );
+
+            } catch (error) {
+                console.error("Detailed Error:", error);
+                alert("Submission failed. Ensure all required files are selected.");
+            } finally {
+                // 3. Reset Button State (Always runs regardless of success or failure)
+                submitBtn.disabled = false;
+                draftBtn.disabled = false;
+                activeBtn.innerHTML = originalContent;
+            }
+        };
+        function sanitizeFilePart(s) {
+            return String(s || "").replace(/[~"#%&*:<>?\/\\{|}]+/g, " ").replace(/\s+/g, " ").trim().replace(/\s/g, "_");
+        }
+        async function getRequestDigest() {
+            const res = await fetch(
+                "/sites/Dev-DubaiHealth/English/admin/AnnouncementSystem/_api/contextinfo",
+                {
+                    method: "POST",
+                    headers: {
+                        Accept: "application/json;odata=verbose",
+                    },
+                }
+            );
+
+            const data = await res.json();
+            return data.d.GetContextWebInformation.FormDigestValue;
+        }
+        window.showSuccessDialog = function (title, message, isArabic) {
+            const source = document.getElementById("Popup-job-apply");
+            const target = document.getElementById("our-teampopupContent");
+            const popup = document.getElementById("directorPopup");
+            // 1️⃣ Empty target first
+            target.innerHTML = "";
+
+            // 2️⃣ Move content
+            target.innerHTML = source.innerHTML;
+            target.style.display = "block";
+            popup.style.display = "block";
+            // 3️⃣ Empty source (optional)
+            source.innerHTML = "";
+
+        };
+
+        window.closeSuccessDialog = function () {
+            const popup = document.getElementById("directorPopup");
+            popup.style.display = "none";
+            const target = document.getElementById("Popup-job-apply");
+            const source = document.getElementById("our-teampopupContent");
+
+            // 1️⃣ Empty target first
+            target.innerHTML = "";
+
+            // 2️⃣ Move content
+            target.innerHTML = source.innerHTML;
+            target.style.display = "none";
+        };
+
+
+        async function spJson(url, options) {
+            const res = await fetch(url, {
+                credentials: "same-origin",
+                ...options,
+                headers: { "Accept": "application/json;odata=nometadata", ...(options?.headers || {}) }
+            });
+            if (!res.ok) throw new Error(res.status);
+            const text = await res.text();
+            return text ? JSON.parse(text) : {};
+        }
+
+        async function getCurrentUser() {
+            return await spJson(webUrl() + "/_api/web/currentuser", { method: "GET" });
+        }
+
+        async function getFileInfoByUrl(serverRelUrl) {
+            return await spJson(webUrl() + `/_api/web/GetFileByServerRelativeUrl('${encodeURIComponent(serverRelUrl).replace(/%2F/g, "/")}')?$select=ServerRelativeUrl,Name,ListItemAllFields/Id&$expand=ListItemAllFields`, { method: "GET" });
+        }
+
+        // === CORE LOGIC ===
+
+        async function autoFillForm() {
+            try {
+                const user = await getCurrentUser();
+                console.log("Current User Data:", user); // Debugging
+
+                // Polling logic: Try to find elements every 500ms for up to 5 seconds
+                let attempts = 0;
+                const interval = setInterval(() => {
+                    // Selectors for Email, Name, and ID
+                    const emailField = document.querySelector('input[name="Email-readonly"]');
+                    const nameField = document.querySelector('input[name="EmployeeName-readonly"]');
+                    const idField = document.querySelector('input[name="EmployeeID-readonly"]');
+
+                    if (emailField && nameField && idField) {
+                        // Populate values
+                        // Note: SharePoint REST API returns 'Email' with a capital E
+                        emailField.value = user.Email || user.email || "";
+                        nameField.value = user.Title || "";
+                        idField.value = user.Id || "";
+
+                        // Trigger 'change' event so any listeners know the value updated
+                        [emailField, nameField, idField].forEach(el => {
+                            el.dispatchEvent(new Event('change', { bubbles: true }));
+                        });
+
+                        clearInterval(interval);
+                        console.log("Form successfully auto-filled.");
+                    }
+
+                    attempts++;
+                    if (attempts > 10) { // Stop after 5 seconds
+                        clearInterval(interval);
+                        console.warn("Auto-fill timed out: Elements not found.");
+                    }
+                }, 500);
+
+            } catch (e) {
+                console.error("Auto-fill failed", e);
+            }
+        }
+
+        // 2. Handle Manual Upload Selection
+        // 2. Handle Manual Upload Selection
+        function initManualUpload() {
+            // CV Upload (Single)
+            const cvWrapper = document.getElementById('job-file-upload-cv');
+            const cvInput = cvWrapper.querySelector('input[type="file"]');
+            const cvLabel = cvWrapper.querySelector('.job-file-title');
+            const cvOriginalHTML = cvLabel.innerHTML; // Store original "Click to browse" text
+
+            // Additional Files (Multiple)
+            const addWrapper = document.getElementById('job-file-upload-additional');
+            const addInput = addWrapper.querySelector('input[type="file"]');
+            const addLabel = addWrapper.querySelector('.job-file-title');
+            const addOriginalHTML = addLabel.innerHTML;
+
+            // --- CV Delete Logic ---
+            cvWrapper.addEventListener('click', (e) => {
+                if (e.target.classList.contains('delete-file-btn')) {
+                    e.preventDefault();
+                    cvInput.value = ""; // Clear the file input
+                    cvInput.removeAttribute('data-new-name');
+                    cvLabel.innerHTML = cvOriginalHTML; // Show the upload prompt again
+                }
+            });
+
+            cvInput.addEventListener('change', async function () {
+                const file = this.files[0];
+                if (!file) return;
+                if (!validateFile(file)) { this.value = ""; return; }
+
+                const user = await getCurrentUser();
+                const newName = `${sanitizeFilePart(user.Title)}_${user.Id}_CV_${Math.floor(Math.random() * 1000)}.${file.name.split('.').pop()}`;
+                this.setAttribute('data-new-name', newName);
+
+                // Show file name with a delete 'X'
+                cvLabel.innerHTML = `
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <span>Ready: <b style="color: #28a745;">${file.name}</b></span>
+                        <button type="button" class="btn btn-sm btn-danger delete-file-btn" 
+                                style="padding: 0px 5px; line-height: 1; border-radius: 50%;">×</button>
+                    </div>`;
+            });
+
+            // --- Additional Files Delete Logic ---
+            addWrapper.addEventListener('click', (e) => {
+                if (e.target.classList.contains('delete-file-btn')) {
+                    e.preventDefault();
+                    addInput.value = ""; // Clear all files
+                    addLabel.innerHTML = addOriginalHTML; // Show the upload prompt again
+                }
+            });
+
+            addInput.addEventListener('change', async function () {
+                const files = Array.from(this.files);
+
+                if (files.length > 3) {
+                    alert("You can only upload a maximum of 3 additional files.");
+                    this.value = "";
+                    addLabel.innerHTML = addOriginalHTML;
+                    return;
+                }
+
+                if (files.length > 0) {
+                    let fileNamesHTML = "";
+                    let isValid = true;
+
+                    files.forEach(file => {
+                        if (!validateFile(file)) isValid = false;
+                        fileNamesHTML += `<div style="color: #003366; font-size: 0.9em;">📄 ${file.name}</div>`;
+                    });
+
+                    if (!isValid) { this.value = ""; return; }
+
+                    // Show list with a "Clear All" button
+                    addLabel.innerHTML = `
+                        <div class="mb-2"><b>Selected Files (${files.length}/3):</b></div>
+                        ${fileNamesHTML}
+                        <button type="button" class="btn btn-sm btn-outline-danger mt-2 delete-file-btn">Remove All</button>
+                    `;
+                }
+            });
+
+            // Helper validation
+            function validateFile(file) {
+                const isPdfOrDoc = /\.(pdf|doc|docx)$/i.test(file.name);
+                if (!isPdfOrDoc) {
+                    alert(`File "${file.name}" is not a PDF or Word document.`);
+                    return false;
+                }
+                if (file.size > MAX_MB * 1024 * 1024) {
+                    alert(`File "${file.name}" exceeds the ${MAX_MB}MB limit.`);
+                    return false;
+                }
+                return true;
+            }
+        }
+        async function uploadFile(file, newName, digest, targetLibUrl) {
+            if (!newName) throw new Error("Filename missing.");
+
+            // Dynamic URL based on targetLibUrl parameter
+            const uploadUrl = webUrl() + `/_api/web/GetFolderByServerRelativeUrl('${targetLibUrl}')/Files/add(url='${newName}',overwrite=true)?$expand=ListItemAllFields`;
+
+            const arrayBuffer = await file.arrayBuffer();
+            const res = await spJson(uploadUrl, {
+                method: "POST",
+                body: arrayBuffer,
+                headers: { "X-RequestDigest": digest }
+            });
+
+            return res.ListItemAllFields.Id;
+        }
+        window.displayInitialCv = async function () {
+            const section = document.getElementById('job-file-upload-cv');
+            const checkbox = document.getElementById('template');
+            const previewSection = document.getElementById('initial-cv-preview');
+            const nameLabel = document.getElementById('display-file-name');
+            const downloadBtn = document.getElementById('dynamic-download-link');
+
+            if (checkbox.checked) {
+                nameLabel.innerText = "Fetching your CV...";
+
+                try {
+                    const user = await getCurrentUser();
+
+                    // 1. Get ResumeId from Employee Details
+                    const detailsUrl = webUrl() + `/_api/web/lists/getbytitle('${LIST_NAME}')/items?$filter=EmployeeID eq '${user.Id}'&$select=ResumeId`;
+                    const detailsRes = await spJson(detailsUrl);
+
+                    if (!detailsRes.value || detailsRes.value.length === 0 || !detailsRes.value[0].ResumeId) {
+                        throw new Error("No Resume record found.");
+                    }
+
+                    const resumeId = detailsRes.value[0].ResumeId;
+
+                    // 2. Fetch File details
+                    const fileUrl = webUrl() + `/_api/web/lists/getbytitle('My Resume')/items(${resumeId})/File?$select=Name,ServerRelativeUrl`;
+                    const fileInfo = await spJson(fileUrl);
+
+                    if (fileInfo && fileInfo.ServerRelativeUrl) {
+                        // 3. Update UI
+                        nameLabel.innerText = fileInfo.Name;
+                        downloadBtn.href = toAbsoluteUrl(fileInfo.ServerRelativeUrl);
+                        downloadBtn.setAttribute('download', fileInfo.Name);
+
+                        // 4. Add/Update Delete Button in the preview area
+                        // We check if it exists, if not, we append it next to the download button
+                        let deleteBtn = document.getElementById('remove-initial-cv');
+                        if (!deleteBtn) {
+                            deleteBtn = document.createElement('button');
+                            deleteBtn.id = 'remove-initial-cv';
+                            deleteBtn.type = 'button';
+                            deleteBtn.className = 'btn btn-sm btn-outline-danger ms-2';
+                            deleteBtn.innerHTML = 'Remove Selection';
+                            deleteBtn.onclick = function () {
+                                checkbox.checked = false; // Uncheck the box
+                                window.displayInitialCv(); // Re-run toggle logic
+                            };
+                            downloadBtn.parentNode.appendChild(deleteBtn);
+                        }
+
+                        previewSection.style.display = 'block';
+                        section.style.display = 'none';
+                    } else {
+                        throw new Error("File not found.");
+                    }
+
+                } catch (e) {
+                    console.error("Initial CV lookup failed:", e);
+                    alert("Could not find your initial CV. Please upload one manually.");
+                    checkbox.checked = false;
+                    previewSection.style.display = 'none';
+                    section.style.display = 'block';
+                }
+            } else {
+                // Reset view to manual upload
+                previewSection.style.display = 'none';
+                section.style.display = 'block';
+
+                // Remove delete button if it exists to keep DOM clean
+                const deleteBtn = document.getElementById('remove-initial-cv');
+                if (deleteBtn) deleteBtn.remove();
+            }
+        };
+        setTimeout(initManualUpload, 1500);
+        // Initialize everything
+
+        setTimeout(autoFillForm, 1000); // Delay to ensure form elements are rendered
+    })();
+</script>
+<style>
+    #remove-initial-cv {
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    #remove-initial-cv:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .spinner-border-sm {
+        width: 1rem;
+        height: 1rem;
+        border-width: 0.2em;
+        display: inline-block;
+        vertical-align: text-bottom;
+        border: .15em solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spinner-border .75s linear infinite;
+    }
+
+    .delete-file-btn {
+        cursor: pointer;
+        font-weight: bold;
+        transition: transform 0.2s;
+    }
+
+    .delete-file-btn:hover {
+        transform: scale(1.1);
+    }
+
+    @keyframes spinner-border {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .director-popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .director-popup-content {
+        background: #fff;
+        max-width: 600px;
+        width: 90%;
+        border-radius: 12px;
+        padding: 24px;
+        position: relative;
+    }
+
+    .director-popup-close {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .popup-scroll-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        background: white;
+        transform: translate(-50%, -50%);
+        border-radius: 30px;
+
+    }
+
+    .btn-close {
+        background: rgba(229, 235, 240, 1) !important;
+        border-radius: 100% !important;
+        height: 26px !important;
+        width: 26px !important;
+        color: rgba(0, 47, 112, 1) !important;
+        font-size: 33px !important;
+        font-weight: 300 !important;
+        display: flex;
+        opacity: unset !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .Popup-celebration {
+        border: none;
+        padding: 0;
+        width: 648px;
+        height: 316px;
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .Popup-celebration::backdrop {
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    .dialog-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .btn-close-custom {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        opacity: 0.5;
+        margin-top: 10px;
+    }
+
+    .dialog-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        padding: 0 20px 20px 20px;
+    }
+
+    .success-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: #002F70;
+    }
+
+    .success-subtitle {
+        font-size: 16px;
+        color: #1A4775;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .btn-done {
+        width: 100px;
+        height: 36px;
+        margin-top: 20px;
+        color: #002F70;
+        font-size: 14px;
+        border: 1px solid #002F70;
+        background-color: white;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+
+    .job-details {
+        text-align: left;
+    }
+
+    button#dynamic-crud-inline-submit {
+        display: none;
+    }
+
+    .job-title {
+        color: #002F70;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .job-description {
+        color: #1A4775;
+        font-size: 16px;
+        font-weight: 400;
+        margin-bottom: 12px;
+    }
+
+    /* Outer container – NO border */
+    .job-application-form {
+        padding: 0;
+        text-align: left;
+    }
+
+    /* Inner bordered card */
+    .job-application-form-content {
+        border: 1px solid #E5EBF0;
+        border-radius: 16px;
+        padding: 24px;
+        background: #ffffff;
+    }
+
+    /* Title */
+    .job-application-title {
+        color: #003366;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    /* Labels */
+    .job-form-label {
+        display: block;
+        color: #002F70;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    .required {
+        color: #d32f2f;
+    }
+
+    /* Inputs */
+    .job-form-input {
+        width: 100%;
+        border: 1px solid #C6D4E2;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    /* Upload boxes */
+    .job-file-upload {
+        display: block;
+        border: 2px dashed #C6D4E2;
+        border-radius: 14px;
+        padding: 28px 16px;
+        background: #FBFDFF;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+    }
+
+    .job-file-upload:hover {
+        border-color: #1E88E5;
+    }
+
+    /* Upload icon */
+    .job-upload-icon {
+        width: 44px;
+        height: 44px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        background: #EEF5FF;
+        color: #1E88E5;
+        font-size: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Upload text */
+    .job-file-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #002F70;
+    }
+
+    .job-file-title span {
+        color: #1E88E5;
+    }
+
+    /* Upload hint */
+    .job-file-hint {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 4px;
+    }
+
+
+    /* Actions wrapper */
+    .job-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    /* Base button */
+    .job-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 32px;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    /* Save as Draft */
+    .job-btn-draft {
+        background: transparent;
+        border: 1px solid #002F70;
+        color: #002F70;
+    }
+
+    /* Submit */
+    .job-btn-submit {
+        background: #32AFFC;
+        color: #ffffff;
+    }
+
+    /* Arrow icon alignment */
+    .job-btn-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Hover states – subtle, professional */
+    .job-btn-draft:hover {
+        background: rgba(0, 47, 112, 0.06);
+    }
+
+    .job-btn-submit:hover {
+        background: #249EE8;
+    }
+</style>

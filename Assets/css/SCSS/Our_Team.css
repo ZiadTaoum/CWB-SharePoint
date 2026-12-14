@@ -1,0 +1,419 @@
+div[data-automation-id=CanvasSection]:has(.custom-row-items-Our).CanvasSection-sm12 {
+    width: 100% !important;
+}
+
+.custom-row-items-Our.Team .r_DTWsp_y298L:not(.f_Ho0u7_y298L):not(.f_TW2uh_y298L) {
+    margin: 16px 0 !important;
+    padding: 0px !important;
+    margin-bottom: 0 !important;
+}
+
+.border-popup {
+    border: 1px solid var(--Outline-Gray, #E5EBF0);
+    border-radius: 25px;
+    overflow: hidden;
+    min-height: 458px;
+    width: 100%;
+    cursor: pointer;
+
+}
+
+.custom-row-items-Our.Team .custom-footer-container {
+    margin-top: 0 !important;
+}
+
+.director-popup .popup-close {
+    position: absolute;
+    right: 0;
+    padding-inline-end: 16px;
+    top: 0;
+    padding-top: 16px;
+}
+
+.ar .director-popup .popup-close {
+    left: 0;
+    right: auto !important;
+}
+
+.director-popup .popup-close svg {
+    cursor: pointer;
+}
+
+.custom-row-items-Our.Team .img-fluid {
+    max-width: 100%;
+    width: 100%;
+    height: 326px;
+}
+
+.custom-row-items-Our.Team .img-fluid.rounded {
+    border-radius: 0 !important;
+}
+
+.custom-row-items-Our.Team {
+    display: flex;
+    justify-content: center;
+}
+
+.custom-row-items-Our.Team .ourTeamConnect {
+    width: 100%;
+}
+
+.custom-row-items-Our.Team .figure.director-card {
+    border: 1px solid var(--Outline-Gray, #E5EBF0);
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 458px;
+    width: 100%;
+    cursor: pointer;
+}
+
+@media (min-width: 1200px) {
+    .custom-row-items-Our.Team .ourTeamConnect .col-md-6:nth-child(8n+7) {
+        padding-inline-end: 0px !important;
+    }
+}
+
+@media (max-width: 1199.998px) {
+    .custom-row-items-Our.Team .img-fluid {
+        object-fit: contain;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+    .custom-row-items-Our.Team .ourTeamConnect .col-md-6:nth-child(4n+3) {
+        padding-inline-end: 0px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .director-popup .popupImgTeam {
+        width: 130px !important;
+        height: 130px !important;
+    }
+
+    .generic-items-details-container:has(.nameinpopup) .faq-answer {
+        padding: 0 !important;
+    }
+
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text,
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text div,
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text li,
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text p,
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text span {
+        font-weight: 400 !important;
+    }
+
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text strong,
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text b {
+        font-weight: 700 !important;
+    }
+
+    .generic-items-details-container:has(.nameinpopup) .faq-question {
+        padding: 0 8px !important;
+        height: 39px !important;
+    }
+
+    .generic-items-details-container:has(.nameinpopup) .faq-expand-icon i {
+        font-size: 20px !important;
+    }
+
+    .generic-items-details-container:has(.nameinpopup) .faq-answer-text ul li::after {
+        height: 3px !important;
+        width: 3px !important;
+    }
+
+    .nameinpopup {
+        font-size: 22px !important;
+        margin-top: 8px !important;
+    }
+
+    .role-inpopup {
+        text-align: center !important;
+    }
+
+    .generic-items-details-container:has(.nameinpopup) .faq-container.mt-5 {
+        margin-top: 16px !important;
+    }
+
+    .ourTeamConnect .col-md-6 {
+        padding-inline-end: 0px !important;
+    }
+
+    .custom-row-items-Our.Team .figure.director-card {
+        height: 399px !important;
+        min-height: 399px !important;
+    }
+}
+
+.tab-content-ourteam {
+    padding-bottom: 0 !important;
+    color: #002F70 !important;
+    font-size: 16px !important;
+}
+
+div[data-automation-id=CanvasSection]:has(.custom-row-items-Our.Team).CanvasSection-sm12 {
+    width: 100% !important;
+}
+
+div#our-teampopupContent {
+    background: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    min-width: 804px;
+    border-radius: 12px;
+    height: 570px !important;
+}
+
+li.leadership-info-text,
+div#our-teampopupContent .tab-content-ourteam ul li,
+div#our-teampopupContent .tab-content-ourteam ul li p {
+    font-family: Dubai;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 20px !important;
+    leading-trim: NONE;
+    line-height: 24px;
+    position: relative;
+    color: #1A4775 !important;
+    letter-spacing: 0%;
+    text-align: start;
+    margin: 0 !important;
+}
+
+div#our-teampopupContent .tab-content-ourteam ul li b,
+div#our-teampopupContent .tab-content-ourteam ul li strong {
+    font-weight: 700 !important;
+}
+
+.tab-content.tab-content-ourteam ul {
+    list-style: unset !important;
+    padding-inline-start: 20px;
+    padding-inline-end: 0 !important;
+}
+
+ul.leadership-info-list {
+    padding: 2rem;
+}
+
+
+.custom-row-items-Our.Team .teamCard {
+    position: relative;
+}
+
+.teamCard.overlay-block .overlay-layer,
+.teamCard.overlay-show .overlay-layer,
+.teamCard:hover .overlay-layer {
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+.teamCard.overlay-block {
+    cursor: wait;
+}
+
+
+.director-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.director-popup .nav-link:focus-visible {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none;
+}
+
+.director-popup .nav-tabs .nav-link {
+    border: none !important;
+}
+
+.director-popup .director-popup-content {
+    background: #fff;
+    max-width: 600px;
+    width: 90%;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+}
+
+.director-popup .director-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.director-popup .popup-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.director-popup .teamCard {
+    position: relative;
+}
+
+.director-popup .teamCard .overlay-layer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.director-popup .popupImgTeam {
+    width: 158px;
+    height: 158px;
+    angle: 0 deg;
+    opacity: 1;
+    top: 124px;
+    left: 207px;
+    border-width: 1px;
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+}
+
+.director-popup .nameinpopup {
+    color: #002F70;
+    font-family: Dubai;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 24px;
+    leading-trim: NONE;
+    line-height: 24px;
+    letter-spacing: 0%;
+    margin-bottom: 0 !important;
+    text-align: start;
+}
+
+.director-popup .role-inpopup {
+    font-family: Dubai;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 20px;
+    leading-trim: NONE;
+    line-height: 24px;
+    letter-spacing: 0%;
+    color: #002F70;
+}
+
+.director-popup .popup-scroll-inner::-webkit-scrollbar {
+    width: 3px;
+    margin: 10px;
+}
+
+.director-popup .popup-scroll-inner::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.director-popup .popup-scroll-inner::-webkit-scrollbar-thumb {
+    background: rgb(0, 47, 112);
+    border-radius: 10px;
+}
+
+.director-popup .popup-scroll-inner::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.director-popup .popup-scroll-inner {
+    min-width: 1100px;
+    max-width: 1100px;
+    /* border-radius: 12px; */
+    height: 100%;
+    margin: 0rem;
+    overflow: auto;
+}
+
+.director-popup ul.nav.nav-tabs.nav-ourTeam {
+    height: 70px;
+    background: rgb(51, 92, 133);
+    color: white;
+    border-radius: 13px 13px 0 0;
+}
+
+.director-popup .nav-item.item-ourTeam-tab:has(.active) {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(229, 235, 240);
+    border-radius: 12px 12px 0 0;
+    border-bottom: none !important;
+    width: 25%;
+    color: rgb(0, 47, 112);
+    height: 72px;
+}
+
+.director-popup .nav-link.active {
+    color: rgb(0, 47, 112) !important;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.director-popup .nav-item.item-ourTeam-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25%;
+    font-size: 18px;
+    font-weight: 400;
+    padding: 0px;
+}
+
+.director-popup .nav-item.item-ourTeam-tab .nav-link {
+    width: 100%;
+    height: 100%;
+    white-space: pre-wrap;
+    text-align: center;
+    text-transform: uppercase;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.director-popup .nav-tabs .nav-link:focus,
+.director-popup .nav-tabs .nav-link:hover {
+    border-color: unset !important;
+    border: none !important;
+}
+
+@media (min-width: 991.998px) and (max-width: 1199px) {
+    .director-popup .popup-scroll-inner {
+        min-width: 900px !important;
+    }
+}
+
+@media (min-width: 768.998px) and (max-width: 1024px) {
+    .director-popup div#our-teampopupContent {
+        min-width: 650px !important;
+    }
+
+    .director-popup .popup-scroll-inner {
+        min-width: 720px !important;
+    }
+}
+@media (min-width: 768px){
+    .container-row-custom .custom-row-items-Our.Team .col-12{
+        padding-inline-end: 14px !important;
+    }
+}
+/*# sourceMappingURL=test.css.map */
+
+/*# sourceMappingURL=test.css.map */
+
+
+/*# sourceMappingURL=Our_Team.css.map */

@@ -1,0 +1,147 @@
+<div class="col-md-3">
+    <div class="upcoming-event-card">
+        <div class="upcoming-event-card-header p-5">
+            <div class="upcoming-title text-center hide-ar">
+                {{EnglishTitle}}
+            </div>
+            <div class="upcoming-title text-center hide-en">
+                {{ArabicTitle}}
+            </div>
+
+        </div>
+        <div class="upcoming-event-body px-5 py-4">
+            <h3 class="upcoming-event-desc hide-ar">{{EnglishDescription}}</h3>
+            <p class="upcoming-event-desc hide-en" style="text-align: right;">{{ArabicDescription}}</p>
+            <div class="mt-4">
+                <div class="d-flex justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_636_6271)">
+                                <path
+                                    d="M7.9987 3.99998V7.99998L10.6654 9.33331M14.6654 7.99998C14.6654 11.6819 11.6806 14.6666 7.9987 14.6666C4.3168 14.6666 1.33203 11.6819 1.33203 7.99998C1.33203 4.31808 4.3168 1.33331 7.9987 1.33331C11.6806 1.33331 14.6654 4.31808 14.6654 7.99998Z"
+                                    stroke="#002F70" stroke-linecap="round" stroke-linejoin="round" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_636_6271">
+                                    <rect width="16" height="16" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+
+                        <div class="event-time mx-2">
+                            {{StartDate_x002f_Time_time}} - {{EndDate_x002f_Time_time}}
+                        </div>
+                    </div>
+                    <a href="../../english/sitepages/EventDetails.aspx?CustomID={{ID}}&English_Title={{EnglishTitle}}&Parent_Page=AllEvents&Parent_Label=All Events"
+                        class="readMoreEvent hide-ar">
+                        Learn More
+                        <svg width="9" height="14" viewBox="0 0 9 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M1.80398 0L0.945312 0.858667L7.08665 7L0.945312 13.1413L1.80398 14L8.37464 7.42933L8.78531 7L8.37464 6.57067L1.80398 0Z"
+                                fill="#002F70" />
+                        </svg>
+
+                    </a>
+                    <a href="../../arabic/sitepages/EventDetails.aspx?CustomID={{ID}}&English_Title={{ArabicTitle}}&Parent_Page=AllEvents&Parent_Label=جميع الفعاليات"
+                        class="readMoreEvent hide-en">
+                        اقرا المزيد
+                        <svg style="transform: rotateY(-180deg);" width="9" height="14" viewBox="0 0 9 14" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M1.80398 0L0.945312 0.858667L7.08665 7L0.945312 13.1413L1.80398 14L8.37464 7.42933L8.78531 7L8.37464 6.57067L1.80398 0Z"
+                                fill="#002F70" />
+                        </svg>
+
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<style>
+    .upcoming-event-card {
+        border-radius: 1.6rem;
+        box-shadow: 0px 4px 15px 0px #99ADC233;
+        background-color: #F1FBFE;
+    }
+
+    .readMoreEvent {
+        color: #32AFFC !important;
+        font-weight: 700;
+        font-size: 15px;
+        text-transform: capitalize;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .upcoming-event-card-header {
+        background-color: #002F70;
+    }
+
+    .upcoming-event-desc {
+        font-weight: 400;
+        font-size: 17px;
+        color: #3B4F63;
+    }
+
+    .event-time {
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: #99ADC2;
+    }
+
+    .upcoming-title {
+        font-family: Dubai;
+        text-align: center;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 20px;
+        text-align: center;
+        color: #fff;
+    }
+</style>
+<style>
+    .upcoming-event-card {
+        border-radius: 1.6rem;
+        box-shadow: 0px 4px 15px 0px #99ADC233;
+        background-color: #F1FBFE;
+    }
+
+    .readMoreEvent {
+        color: #32AFFC !important;
+        font-weight: 700;
+        font-size: 15px;
+        text-transform: capitalize;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .upcoming-event-card-header {
+        background-color: #002F70;
+    }
+
+    .upcoming-event-desc {
+        font-weight: 400;
+        font-size: 17px;
+        color: #3B4F63;
+    }
+
+    .event-time {
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: #99ADC2;
+    }
+
+    .upcoming-title {
+        font-family: Dubai;
+        text-align: center;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 20px;
+        text-align: center;
+        color: #fff;
+    }
+</style>

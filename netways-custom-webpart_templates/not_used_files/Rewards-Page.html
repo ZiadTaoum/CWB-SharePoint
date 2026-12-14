@@ -1,0 +1,91 @@
+<div class="rw-widget">
+  <div class="rw-header">
+    <div class="rw-icon">
+      <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/trophy.svg" alt="" />
+    </div>
+    <div>
+      <h2 class="rw-title">Your Rewards</h2>
+      <p class="rw-desc">
+        Earn points by participating in surveys, sharing feedback, and engaging with Dubai Health services.
+        Redeem your points for exclusive benefits and track your progress toward higher membership tiers.
+      </p>
+    </div>
+  </div>
+
+  <div class="rw-card">
+    <div class="rw-card-head">Activity Log</div>
+
+    <!-- table header -->
+    <div class="rw-row rw-row-head">
+      <div class="rw-col-activity">Activity Name</div>
+      <div class="rw-col-date">Activity Date</div>
+      <div class="rw-col-points">Rewards Earned</div>
+    </div>
+
+    <!-- repeat this ONE row per item -->
+    {{Item}}
+    <div class="rw-row">
+      <div class="rw-col-activity">
+        <div class="rw-activity-name">
+          <!-- whichever lookup is filled will render; the empty one will be blank -->
+          {{SurveyLookup}}{{ThoughtsLookup}}
+        </div>
+        <span class="rw-source-badge">{{Source}}</span>
+      </div>
+
+      <div class="rw-col-date">
+        {{Activity_Date}}
+      </div>
+
+      <div class="rw-col-points">
+        <span class="rw-points">+{{Points}}</span>
+        <img class="rw-star" src="/sites/DubaiHealth/Assets/DubaiHealth/images/star-yellow.svg" alt="Points" />
+      </div>
+    </div>
+    {{/Item}}
+  </div>
+</div>
+
+
+<style>
+
+/* container */
+.rw-widget{max-width:920px;margin:0 auto;padding:20px}
+.rw-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.rw-icon img{width:28px;height:28px}
+.rw-title{margin:0;font-size:20px;font-weight:700;color:#101828}
+.rw-desc{margin:4px 0 0;color:#475467;font-size:13px;line-height:1.5}
+
+/* card */
+.rw-card{background:#fff;border:1px solid #EAECF0;border-radius:12px;padding:12px 16px}
+.rw-card-head{font-weight:600;color:#101828;margin-bottom:10px}
+
+/* header row */
+.rw-row-head{color:#667085;font-size:12px;font-weight:600;border-bottom:1px solid #F2F4F7}
+
+/* rows */
+.rw-row{display:grid;grid-template-columns:1fr 180px 160px;gap:12px;align-items:center;padding:12px 0}
+.rw-row + .rw-row{border-top:1px solid #F2F4F7}
+
+.rw-col-activity{display:flex;flex-direction:column;gap:6px}
+.rw-activity-name{font-size:14px;color:#101828;font-weight:600}
+.rw-source-badge{display:inline-block;font-size:12px;color:#344054;background:#F2F4F7;border:1px solid #EAECF0;border-radius:999px;padding:4px 8px;width:max-content}
+
+/* date */
+.rw-col-date{font-size:13px;color:#475467}
+
+/* points */
+.rw-col-points{display:flex;align-items:center;gap:8px;justify-content:flex-start}
+.rw-points{font-size:14px;font-weight:600;color:#039855} /* green like +15 */
+.rw-star{width:18px;height:18px}
+
+/* responsive */
+@media (max-width:720px){
+  .rw-row{grid-template-columns:1fr;align-items:flex-start}
+  .rw-col-points{justify-content:flex-start}
+  .rw-row-head{display:none}
+  .rw-card{padding:10px 12px}
+}
+
+    
+</style>

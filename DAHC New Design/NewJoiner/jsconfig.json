@@ -1,0 +1,25 @@
+﻿{
+  "compilerOptions": {
+    "target": "es5",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "jsx": "react",
+    "baseUrl": ".",
+    "typeRoots": [
+      "../Dahc-AnnoucementsEmails/node_modules/@types",
+      "../DAHC-ServicesCount/node_modules/@types",
+      "./node_modules/@types"
+    ],
+    "paths": {
+      "react": ["../Dahc-AnnoucementsEmails/node_modules/@types/react"],
+      "react-dom": ["../Dahc-AnnoucementsEmails/node_modules/@types/react-dom"]
+    }
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "lib"
+  ]
+}

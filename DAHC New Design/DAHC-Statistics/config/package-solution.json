@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-Dashboard3-client-side-solution",
+    "id": "365f8959-99f4-42c3-bcba-e632066ec48e",
+    "version": "1.0.0.4",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "DahcStatictics3 description"
+      },
+      "longDescription": {
+        "default": "DahcStatictics3 description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-statictics3 Feature",
+        "description": "The feature that activates elements of the dahc-statictics solution.",
+        "id": "fa40b9b6-bf33-4610-a2f6-bf598e9411a1",
+        "version": "1.0.0.1"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-statictics.sppkg"
+  }
+}

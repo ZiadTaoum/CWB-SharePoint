@@ -1,0 +1,141 @@
+<!-- Template 1: Case Overview, Attachments, and Status -->
+<!-- Use this template in the first GenericItemsDetails web part -->
+
+<div class="case-details-container">
+  <!-- Header Section: Title, ID, Status -->
+  <div class="case-details-header">
+    <div class="case-header-left">
+      <h1 class="case-title">{{Title}}</h1>
+      <div class="case-id">Case ID: {{CaseNumber||Id}}</div>
+    </div>
+    <div class="case-section case-status-top">
+      <button class="case-status-btn case-status-{{Status|text}}">{{Status}}</button>
+    </div>
+  </div>
+
+  <!-- Main Content: Three Column Layout -->
+  <div class="case-details-main-content">
+    <!-- Left Column: Case Overview -->
+    <div class="case-details-main-left">
+      <div class="case-section case-overview">
+        <h2 class="case-section-title">Case Overview</h2>
+        <div class="case-description">
+          {{Description|raw}}
+        </div>
+        
+        <!-- Case Type (Non-collapsible) -->
+        <div class="case-type-section">
+          <div class="case-type-label">Case Type</div>
+          <div class="case-type-value">{{Types}}</div>
+        </div>
+
+        <!-- Business Feedback -->
+        <details class="case-collapsible-section">
+          <summary class="case-collapsible-header">
+            <span class="case-collapsible-title">Business Feedback</span>
+          </summary>
+          <div class="case-collapsible-content">
+            <div class="case-collapsible-summary">{{BusinessFeedback}}</div>
+          </div>
+        </details>
+
+        <!-- Technical Feedback -->
+        <details class="case-collapsible-section">
+          <summary class="case-collapsible-header">
+            <span class="case-collapsible-title">Technical Feedback</span>
+          </summary>
+          <div class="case-collapsible-content">
+            <div class="case-collapsible-summary">{{TechnicalFeedback}}</div>
+          </div>
+        </details>
+
+        <!-- Final Decision -->
+        <details class="case-collapsible-section">
+          <summary class="case-collapsible-header">
+            <span class="case-collapsible-title">Final Decision Notes</span>
+          </summary>
+          <div class="case-collapsible-content">
+            <div class="case-collapsible-summary">{{FinalDecision}}</div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Middle Column: Case Attachments -->
+    <div class="case-details-main-middle">
+      <div class="case-section case-attachments">
+        <h2 class="case-section-title">Case Attachments</h2>
+        <div class="case-attachments-list">
+          {{#if AttachmentsCount}}
+            {{#each Attachments}}
+              <div class="case-attachment-item">
+                <img src="../../../../Assets/DubaiHealth/images/document-icon.svg" alt="File" class="case-attachment-icon" />
+                <span class="case-attachment-name">{{name}}</span>
+                <span class="case-attachment-size">{{sizeFormatted}}</span>
+                <div class="case-attachment-actions">
+                  <a href="{{url}}" target="_blank" class="case-attachment-download" title="Download" download>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8 11L3 6H6V1H10V6H13L8 11Z" fill="currentColor"/>
+                    </svg>
+                  </a>
+                  <button class="case-attachment-delete" title="Delete" data-attachment-id="{{id}}">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            {{/each}}
+          {{else}}
+            <div class="case-no-attachments">No attachments available</div>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Case Status & Dates -->
+    <div class="case-details-main-right">
+      <div class="case-section case-status-dates">
+        <h2 class="case-section-title">Case Status & Dates</h2>
+        <div class="case-status-dates-list">
+          <div class="case-status-date-item">
+            <div class="case-status-date-header">
+              <img src="../../../../Assets/DubaiHealth/images/Case-Status.svg" alt="Status" class="case-status-date-icon" />
+              <span class="case-status-date-label">Status</span>
+            </div>
+            <span class="case-status-date-value">{{Status}}</span>
+          </div>
+          <div class="case-status-date-item">
+            <div class="case-status-date-header">
+              <img src="../../../../Assets/DubaiHealth/images/date-blue.svg" alt="Date" class="case-status-date-icon" />
+              <span class="case-status-date-label">Received On</span>
+            </div>
+            <span class="case-status-date-value">{{ReceivedOn|date}}</span>
+          </div>
+          <div class="case-status-date-item">
+            <div class="case-status-date-header">
+              <img src="../../../../Assets/DubaiHealth/images/date-blue.svg" alt="Date" class="case-status-date-icon" />
+              <span class="case-status-date-label">Closed On</span>
+            </div>
+            <span class="case-status-date-value">{{ClosedOn|date}}</span>
+          </div>
+          <div class="case-status-date-item">
+            <div class="case-status-date-header">
+              <img src="../../../../Assets/DubaiHealth/images/date-blue.svg" alt="Date" class="case-status-date-icon" />
+              <span class="case-status-date-label">Be Ready By</span>
+            </div>
+            <span class="case-status-date-value">{{BeReadyBy|date}}</span>
+          </div>
+          <div class="case-status-date-item">
+            <div class="case-status-date-header">
+              <img src="../../../../Assets/DubaiHealth/images/date-blue.svg" alt="Date" class="case-status-date-icon" />
+              <span class="case-status-date-label">Portal Due Date</span>
+            </div>
+            <span class="case-status-date-value">{{PortalDueDate|date}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

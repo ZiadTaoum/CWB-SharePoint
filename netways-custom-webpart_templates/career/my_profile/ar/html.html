@@ -1,0 +1,342 @@
+<div class="dashboard-container p-5" dir="rtl">
+    <div class="d-flex flex-column gap-4">
+        <nav class="side-nav my-prof-details">
+            <div class="myprof-tabs-header">
+                <div class="nav-group static">
+                    <div class="nav-header nav-item active" data-target="profile-section">
+                        ملفي الشخصي
+                    </div>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-header nav-toggle">
+                        وظائفي
+                        <span class="arrow"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="myprof-tabs-subtabs nav-list">
+                <div class="nav-item" data-target="job-section" data-filter="Saved">محفوظ</div>
+                <div class="nav-item" data-target="job-section" data-filter="In Progress">قيد المعالجة</div>
+                <div class="nav-item" data-target="job-section" data-filter="Applied">مقدم عليه</div>
+            </div>
+        </nav>
+
+        <div id="status-job-section" class="bg-white p-4">
+            <div class="status-title">الحالة</div>
+            <div class="status-pill-list">
+                <div class="status-pill status-closed">
+                    <span>مغلق</span>
+                    <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt=""
+                        srcset="">
+                    <span class="info">مغلق</span>
+                </div>
+                <div class="status-pill status-opened">
+                    <span>مفتوح</span>
+                    <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt=""
+                        srcset="">
+                    <span class="info">مفتوح</span>
+                </div>
+                <div class="status-pill status-canceled">
+                    <span>ملغاة</span>
+                    <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt=""
+                        srcset="">
+                    <span class="info">ملغاة</span>
+                </div>
+                <div class="status-pill status-deactivated">
+                    <span>معطلة</span>
+                    <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/information.png" class="img-info" alt=""
+                        srcset="">
+                    <span class="info">معطلة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content">
+
+        <section id="profile-section" class="content-pane active">
+            <details class="employee-card mb-4" open>
+                <summary class="employee-summary">
+                    <span>تفاصيل الموظف</span>
+
+                </summary>
+
+                <div class="employee-content">
+                    <div class="employee-avatar">
+                        <img id="empPhoto" src="" alt="صورة الموظف" style="display:none;">
+                        <div class="emp-photo-loader" id="empPhotoLoader">
+                            <div class="emp-photo-spinner"></div>
+                        </div>
+                        <div class="emp-photo-placeholder" id="empPhotoPlaceholder" style="display:none;">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12Z" fill="#002F70"/>
+                                <path d="M12 14C8.67 14 2 15.67 2 19V21H22V19C22 15.67 15.33 14 12 14Z" fill="#002F70"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="employee-info">
+                        <div class="info-row">
+                            <div class="label">الاسم</div>
+                            <div class="value" id="empName"></div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="label">البريد الإلكتروني</div>
+                            <div class="value" id="empEmail"></div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="label">رقم الموظف</div>
+                            <div class="value" id="empId"></div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            <details class="cv-card" open>
+                <summary class="cv-summary">
+                    <span>تحميل السيرة الذاتية</span>
+
+                </summary>
+
+                <div class="cv-content">
+                    <div class="col-12" id="job-file-upload-cv">
+                        <label class="job-form-label">
+                            حدّث سيرتك الذاتية <span class="required">*</span>
+                        </label>
+
+                        <label class="job-file-upload">
+                            <input id="cvFileInput" class="cv-input" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+                            <div class="job-upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                                        fill="#003366" fill-opacity="0.1" />
+                                    <path d="M24 15V27" stroke="#003366" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M29 20L24 15L19 20" stroke="#003366" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path
+                                        d="M33 27V31C33 31.5304 32.7893 32.0391 32.4142 32.4142C32.0391 32.7893 31.5304 33 31 33H17C16.4696 33 15.9609 32.7893 15.5858 32.4142C15.2107 32.0391 15 31.5304 15 31V27"
+                                        stroke="#003366" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+
+                            <div class="job-file-title">
+                                اسحب الملفات وأفلتها هنا، أو <span>انقر للاستعراض</span>
+                            </div>
+
+                            <div class="job-file-hint">
+                                الملفات المسموحة: Word و PDF، الحد الأقصى لحجم الملف: 5 ميجابايت
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="cvSelectedWrap" class="cv-current cv-selected" style="display:none;">
+                        <div class="cv-selected-left">
+                            <div class="cv-icon" style="border:none  !important;">
+                                <svg width="23" height="29" viewBox="0 0 23 29" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M15.4165 1.41797V3.41797C15.4165 5.3033 15.4165 6.24597 16.0032 6.8313C16.5872 7.41797 17.5298 7.41797 19.4165 7.41797H21.4165"
+                                        stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path
+                                        d="M6.08333 12.75H16.75M6.08333 16.75H16.75M6.08333 20.75H11.6433M0.75 19.4167V8.75C0.75 4.97933 0.75 3.09267 1.922 1.922C3.09267 0.75 4.97933 0.75 8.75 0.75H14.3127C14.8567 0.75 15.13 0.75 15.3753 0.851333C15.6193 0.952667 15.8127 1.14467 16.198 1.53133L21.302 6.63533C21.6887 7.022 21.8807 7.214 21.982 7.45933C22.0833 7.70333 22.0833 7.97667 22.0833 8.52067V19.4167C22.0833 23.1873 22.0833 25.074 20.9113 26.2447C19.7407 27.4167 17.854 27.4167 14.0833 27.4167H8.75C4.97933 27.4167 3.09267 27.4167 1.922 26.2447C0.75 25.074 0.75 23.1873 0.75 19.4167Z"
+                                        stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+
+                            </div>
+                            <div class="d-flex flex-column gap-2 ">
+                                <div id="cvSelectedName" class="cv-filename"></div>
+                                <div id="cvSelectedSize" class="cv-filesize"></div>
+                            </div>
+
+                        </div>
+                        <div class="justify-content-start align-items-center d-flex gap-2 ">
+                            <a id="cvSelectedLink" class="cv-tile" href="#" rel="noopener"><svg width="19" height="19"
+                                    viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M9.5 13.25L4.8125 8.5625L6.125 7.20312L8.5625 9.64062V2H10.4375V9.64062L12.875 7.20312L14.1875 8.5625L9.5 13.25ZM3.875 17C3.35938 17 2.91812 16.8166 2.55125 16.4497C2.18437 16.0828 2.00062 15.6412 2 15.125V12.3125H3.875V15.125H15.125V12.3125H17V15.125C17 15.6406 16.8166 16.0822 16.4497 16.4497C16.0828 16.8172 15.6412 17.0006 15.125 17H3.875Z"
+                                        fill="#002F70" />
+                                </svg>
+
+                            </a>
+                            <button id="cvSelectedClearBtn" style="border:none  !important;" type="button"
+                                class="cv-selected-clear" aria-label="مسح الملف المحدد"><svg width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 2.75C17.0968 2.75 21.25 6.90321 21.25 12C21.25 17.0968 17.0968 21.25 12 21.25C6.90321 21.25 2.75 17.0968 2.75 12C2.75 6.90321 6.90321 2.75 12 2.75Z"
+                                        stroke="#002F70" stroke-width="1.5" />
+                                    <path d="M16 8L8 16M8 8L16 16" stroke="#002F70" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div id="cvCurrentWrap" class="cv-current cv-selected" style="display:none;">
+                        <div class="d-flex">
+                            <div class="cv-selected-left d-flex gap-3  align-items-center">
+                                <div class="cv-icon" style="border:none  !important;">
+                                    <svg width="23" height="29" viewBox="0 0 23 29" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M15.4165 1.41797V3.41797C15.4165 5.3033 15.4165 6.24597 16.0032 6.8313C16.5872 7.41797 17.5298 7.41797 19.4165 7.41797H21.4165"
+                                            stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                        <path
+                                            d="M6.08333 12.75H16.75M6.08333 16.75H16.75M6.08333 20.75H11.6433M0.75 19.4167V8.75C0.75 4.97933 0.75 3.09267 1.922 1.922C3.09267 0.75 4.97933 0.75 8.75 0.75H14.3127C14.8567 0.75 15.13 0.75 15.3753 0.851333C15.6193 0.952667 15.8127 1.14467 16.198 1.53133L21.302 6.63533C21.6887 7.022 21.8807 7.214 21.982 7.45933C22.0833 7.70333 22.0833 7.97667 22.0833 8.52067V19.4167C22.0833 23.1873 22.0833 25.074 20.9113 26.2447C19.7407 27.4167 17.854 27.4167 14.0833 27.4167H8.75C4.97933 27.4167 3.09267 27.4167 1.922 26.2447C0.75 25.074 0.75 23.1873 0.75 19.4167Z"
+                                            stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+
+                                </div>
+
+                                <div class="d-flex flex-column gap-2">
+                                    <div id="cvSelectedName" class="cv-filename"></div>
+                                    <div id="cvSelectedSize" class="cv-filesize"></div>
+                                </div>
+
+
+                            </div>
+                            <div class="justify-content-start align-items-center d-flex gap-2 ">
+                                <a id="cvCurrentLink" class="cv-tile" href="#" rel="noopener">
+
+                                    <svg width="19" height="19" viewBox="0 0 19 19" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M9.5 13.25L4.8125 8.5625L6.125 7.20312L8.5625 9.64062V2H10.4375V9.64062L12.875 7.20312L14.1875 8.5625L9.5 13.25ZM3.875 17C3.35938 17 2.91812 16.8166 2.55125 16.4497C2.18437 16.0828 2.00062 15.6412 2 15.125V12.3125H3.875V15.125H15.125V12.3125H17V15.125C17 15.6406 16.8166 16.0822 16.4497 16.4497C16.0828 16.8172 15.6412 17.0006 15.125 17H3.875Z"
+                                            fill="#002F70" />
+                                    </svg>
+
+                                </a>
+                                <button id="cvCurrentClearBtn" style="border:none  !important;" type="button"
+                                    class="cv-selected-clear" aria-label="مسح الملف المحدد"><svg width="24"
+                                        height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M12 2.75C17.0968 2.75 21.25 6.90321 21.25 12C21.25 17.0968 17.0968 21.25 12 21.25C6.90321 21.25 2.75 17.0968 2.75 12C2.75 6.90321 6.90321 2.75 12 2.75Z"
+                                            stroke="#002F70" stroke-width="1.5" />
+                                        <path d="M16 8L8 16M8 8L16 16" stroke="#002F70" stroke-width="1.5"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="cv-actions">
+                        <button id="cvSaveBtn" type="button" class="cv-save">حفظ</button>
+                    </div>
+
+                    <div id="cvStatus" class="cv-status mb-4" style="display:none;">
+                        <svg id="cvStatusSpinner" class="cv-status-spinner" style="display:none;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="12 20" />
+                        </svg>
+                        <span id="cvStatusIcon" class="cv-status-icon"></span>
+                        <span id="cvStatusText" class="cv-status-text"></span>
+                    </div>
+
+                    <style>
+                        .cv-status {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            padding: 12px 16px;
+                            margin-top: 12px;
+                            border-radius: 6px;
+                            font-size: 14px;
+                            font-weight: 500;
+                            animation: fadeIn 0.3s ease-in;
+                        }
+                        @keyframes fadeIn {
+                            from { opacity: 0; transform: translateY(-5px); }
+                            to { opacity: 1; transform: translateY(0); }
+                        }
+                        .cv-status.loading {
+                            background-color: #dbeafe;
+                            color: #1e40af;
+                            border: 1px solid #93c5fd;
+                        }
+                        .cv-status.success {
+                            background-color: #dcfce7;
+                            color: #166534;
+                            border: 1px solid #86efac;
+                        }
+                        .cv-status.error {
+                            background-color: #fee2e2;
+                            color: #991b1b;
+                            border: 1px solid #fca5a5;
+                        }
+                        .cv-status-spinner {
+                            flex-shrink: 0;
+                            animation: spin 1s linear infinite;
+                            color: currentColor;
+                        }
+                        @keyframes spin {
+                            from { transform: rotate(0deg); }
+                            to { transform: rotate(360deg); }
+                        }
+                        @media (prefers-reduced-motion: reduce) {
+                            .cv-status-spinner {
+                                animation: none;
+                                opacity: 0.6;
+                            }
+                        }
+                        .cv-status-icon {
+                            flex-shrink: 0;
+                            font-size: 18px;
+                            line-height: 1;
+                        }
+                        .cv-status-text {
+                            flex: 1;
+                        }
+                    </style>
+            </details>
+        </section>
+
+        <section id="job-section" class="content-pane">
+            <h2 id="job-title-display">الوظائف المحفوظة</h2>
+            <div id="jobListContainer" class="job-grid">
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="Popup-job-apply" class="" style="display: none;" dir="rtl">
+  <div class="p-5 popup-scroll-inner">
+    <div class="dialog-container">
+      <div class="d-flex w-100 justify-content-end px-3 pt-3">
+        <button type="button" class="btn-close">×</button>
+      </div>
+
+      <div class="dialog-content">
+        <svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.3">
+            <rect x="10.2857" y="10.2859" width="64.8571" height="64.8571" rx="32.4286" stroke="#32AFFC"
+              stroke-width="2" />
+          </g>
+          <g opacity="0.1">
+            <rect x="1" y="1" width="83.4286" height="83.4286" rx="41.7143" stroke="#32AFFC" stroke-width="2" />
+          </g>
+          <path
+            d="M32.9643 42.7143L39.4643 49.2143L52.4643 36.2143M64.3809 42.7143C64.3809 54.6804 54.6804 64.3809 42.7143 64.3809C30.7481 64.3809 21.0476 54.6804 21.0476 42.7143C21.0476 30.7481 30.7481 21.0476 42.7143 21.0476C54.6804 21.0476 64.3809 30.7481 64.3809 42.7143Z"
+            stroke="#32AFFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <div id="dialogTitle" class="my-2 success-title">تم</div>
+        <p id="dialogMessage" class="success-subtitle"></p>
+
+        <button type="button" class="btn-done">تم</button>
+      </div>
+    </div>
+  </div>
+</div>

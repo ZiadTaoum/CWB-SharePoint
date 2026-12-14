@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "new-joiner-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/newJoiner/NewJoinerWebPart.js",
+          "manifest": "./src/webparts/newJoiner/NewJoinerWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "NewJoinerWebPartStrings": "lib/webparts/newJoiner/loc/{locale}.js"
+  }
+}

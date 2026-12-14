@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-site-map-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dahcSiteMap/DahcSiteMapWebPart.js",
+          "manifest": "./src/webparts/dahcSiteMap/DahcSiteMapWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DahcSiteMapWebPartStrings": "lib/webparts/dahcSiteMap/loc/{locale}.js"
+  }
+}

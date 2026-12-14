@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-get-updated-client-side-solution",
+    "id": "0099c2ac-8901-4c69-9204-0e3ce74c3ad0",
+    "version": "1.0.0.2",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-get-updated description"
+      },
+      "longDescription": {
+        "default": "dahc-get-updated description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-get-updated Feature",
+        "description": "The feature that activates elements of the dahc-get-updated solution.",
+        "id": "f7055ae7-f2c1-4c49-a79b-e747daf4f13b",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-get-updated.sppkg"
+  }
+}

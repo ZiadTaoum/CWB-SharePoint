@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "event-gallery-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/eventGallery/EventGalleryWebPart.js",
+          "manifest": "./src/webparts/eventGallery/EventGalleryWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "EventGalleryWebPartStrings": "lib/webparts/eventGallery/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,98 @@
+.fileFavorites {
+
+  font-family: "DubaiFont Regular", Arial, sans-serif;
+  color: #002F70;
+
+  .header {
+    font-size: 22px;
+    font-weight: 600;
+    color: #002F70;
+    margin-bottom: 15px;
+    border-left: 5px solid #0094D2;
+    padding-left: 12px;
+  }
+
+  .loading {
+    font-size: 16px;
+    color: #002F70;
+    padding: 10px 0;
+  }
+
+  .ms-Pivot {
+    margin-bottom: 15px;
+
+    .ms-Pivot-link {
+      font-family: "DubaiFont Medium";
+      color: #002F70 !important;
+      padding: 8px 16px;
+      font-size: 15px;
+
+      &:hover {
+        color: #0094D2 !important;
+      }
+    }
+
+    .ms-Pivot-link.is-selected {
+      color: #0094D2 !important;
+      border-bottom: 3px solid #0094D2 !important;
+      font-weight: 600;
+    }
+  }
+
+  .ms-DetailsHeader {
+    background: #F5FAFF !important;
+    border-bottom: 1px solid #D9E7F5 !important;
+  }
+
+  .ms-DetailsHeader-cellTitle {
+    color: #002F70 !important;
+    font-weight: 600 !important;
+    font-family: "DubaiFont Medium";
+  }
+
+  .ms-DetailsRow {
+    border-bottom: 1px solid #E5EBF0 !important;
+    transition: background 0.2s ease;
+  }
+
+  .ms-DetailsRow:hover {
+    background: #E8F4FF !important;
+  }
+
+  .fileName {
+    font-size: 15px;
+    font-family: "DubaiFont Medium";
+    color: #002F70;
+  }
+
+  .modifiedDate {
+    font-size: 14px;
+    color: #4A4A4A;
+  }
+
+  .favoriteIcon {
+    font-size: 20px;
+    cursor: pointer;
+
+    &.active {
+      color: #E60023 !important;
+    }
+  }
+
+  .downloadIcon {
+    color: #0094D2 !important;
+    font-size: 18px !important;
+
+    &:hover {
+      color: #007BB0 !important;
+      transform: scale(1.15);
+    }
+  }
+
+  .saving {
+    margin-top: 10px;
+    color: #002F70;
+    font-size: 14px;
+    font-family: "DubaiFont Medium";
+  }
+}

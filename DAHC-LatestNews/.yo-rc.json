@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "16.20.2",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "latest-news-web-part",
+    "libraryId": "d22e5384-3b2f-4885-80ab-c9580dea86e5",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "LatestNewsWebPart",
+    "solutionShortDescription": "LatestNewsWebPart description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

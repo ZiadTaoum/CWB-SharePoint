@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="NotificationCenter"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ClientSideComponentId="c2ac8037-7b38-48cd-8efe-8d4b542546e1"
+        ClientSideComponentProperties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </CustomAction>
+</Elements>

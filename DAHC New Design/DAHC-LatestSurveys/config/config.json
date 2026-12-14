@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "latest-surveys-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/latestSurveys/LatestSurveysWebPart.js",
+          "manifest": "./src/webparts/latestSurveys/LatestSurveysWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "LatestSurveysWebPartStrings": "lib/webparts/latestSurveys/loc/{locale}.js"
+  }
+}

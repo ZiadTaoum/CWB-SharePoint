@@ -1,0 +1,6 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "initialPage": "https://neweratechnology.sharepoint.com/sites/DubaiHealth/_layouts/workbench.aspx"
+}

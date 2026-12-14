@@ -1,0 +1,257 @@
+.upcomingLeaves {
+  padding: 20px;
+  box-shadow: 0px 4px 12px 0px #99ADC226;
+  border: 1px solid #E5EBF0 !important;
+  border-radius: 16px;
+  margin: 0 5px;
+  height: auto; // responsive
+  background: #ffffff;
+
+  @media (max-width: 768px) {
+    padding: 15px;
+    margin: 0;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px;
+  }
+}
+
+.calendar {
+  background: #fff;
+  padding: 20px;
+  height: auto; // responsive
+
+  @media (max-width: 768px) {
+    padding: 15px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px;
+  }
+}
+
+.navButton {
+  border-radius: 30px;
+  background: none;
+  padding: 10px 15px;
+  border: 1px solid #E5EBF0;
+  cursor: pointer;
+
+  &:hover {
+    background: #f5f7fa;
+  }
+
+  @media (max-width: 480px) {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: 480px) {
+    flex-direction: row;
+    gap: 10px;
+  }
+}
+
+.calendarDays,
+.calendarDates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  color: #6685A3;
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(7, minmax(20px, 1fr));
+    font-size: 12px;
+  }
+}
+
+.calendarDays div {
+  font-weight: bold;
+  padding: 10px 0;
+
+  @media (max-width: 480px) {
+    padding: 5px 0;
+  }
+}
+
+.calendarDates div {
+  padding: 6px;
+  margin: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 16px;
+  color: #002f70;
+
+  &:hover {
+    background: #eef3ff;
+  }
+
+  @media (max-width: 480px) {
+    padding: 4px;
+    margin: 2px;
+    font-size: 12px;
+  }
+}
+
+.today {
+  border: 2px solid #0B3A75;
+}
+
+.newsHeader {
+  .mainTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    h1 {
+      color: #002f70;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0;
+
+      @media (max-width: 480px) {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+.viewAllSection {
+  display: flex;
+  gap: 10px;
+
+  .view-all-btn {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #002f70;
+
+    @media (max-width: 480px) {
+      font-size: 12px;
+    }
+  }
+}
+
+.applyLeaves {
+  text-align: center;
+  margin: 5px 0px;
+}
+
+.applyBtn {
+  background: #002f70;
+  border-radius: 30px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  height: 35px;
+  justify-content: center;
+  padding: 7px 10px;
+  text-align: center;
+  width: 35%;
+
+  @media (max-width: 768px) {
+    width: 50%;
+  }
+
+  @media (max-width: 480px) {
+    width: 80%;
+    font-size: 12px;
+    height: 32px;
+  }
+}
+
+.leavesList {
+  margin-top: 5px;
+  margin-bottom: 7px;
+  overflow-y: auto;
+  max-height: 200px;
+
+  @media (max-width: 480px) {
+    max-height: 150px;
+  }
+}
+
+.leavesItem {
+  background: #fff;
+  border: 1px solid #002f7033;
+  border-radius: 16px;
+  display: flex;
+  height: 55px;
+  margin-bottom: 10px;
+  overflow: hidden;
+
+  @media (max-width: 480px) {
+    height: 45px;
+  }
+}
+
+.leavesStart {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #002f70;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+
+  padding: 10px 10px;
+  width: 60px;
+  line-height: 16px;
+
+  @media (max-width: 480px) {
+    width: 50px;
+    font-size: 12px;
+    padding: 8px;
+    line-height: 14px;
+  }
+
+  span {
+    font-weight: 800;   /* ⭐ Month becomes bold */
+  }
+}
+
+
+.leavesContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 10px;
+  width: 85%;
+
+  @media (max-width: 480px) {
+    padding: 3px 8px;
+  }
+}
+
+.leavesTitle {
+  color: #002f70;
+  font-weight: 600;
+  font-size: 16px;
+
+  @media (max-width: 480px) {
+    font-size: 13px;
+  }
+}
+
+.calendarTitle {
+  color: #002f70;
+  font-weight: bold;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+  }
+}

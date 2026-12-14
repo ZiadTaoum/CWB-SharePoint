@@ -1,0 +1,200 @@
+<div class="row custom-container-listing">
+    {{items}}
+</div>
+<!---------------English-->
+<div class="d-flex col-lg-3  col-md-6 col-12 mt-4" style="height: fit-content;">
+    <div style="height: fit-content !important;" class="new-joiners-card w-100">
+        <div class="new-joiners-card-header w-100">
+            <img src="{{Image}}" class="" alt="{{Title}}" style="max-height:180px" />
+
+        </div>
+        <div class="upcoming-event-body px-5 py-4">
+            <div class="new-joiners-card-title  hide-ar">
+                {{Name}}
+            </div>
+            <div class="new-joiners-card-title  hide-en">
+                {{Arabic_Name}}
+            </div>
+
+
+            <div class="mt-4">
+                <div class="d-flex justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="new-joiners-card-time">
+                            {{Date_date}}
+                        </div>
+                    </div>
+                    <div class="new-join hide-ar">
+                        New Joiner
+                    </div>
+                    <div class="new-join hide-en">
+                        المنضم الجديد
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<!--------------------Arabic---->
+<div class="d-flex col-lg-3  col-md-6 col-12 mt-4" style="height: fit-content;">
+    <div style="height: fit-content !important;" class="new-joiners-card w-100">
+        <div class="new-joiners-card-header w-100">
+            <img src="{{Image}}" class="" alt="{{Title}}" style="max-height:180px" />
+
+        </div>
+        <div class="upcoming-event-body px-5 py-4">
+            <div class="new-joiners-card-title  hide-ar">
+                {{Name}}
+            </div>
+            <div class="new-joiners-card-title  hide-en">
+                {{Arabic_Name}}
+            </div>
+
+
+            <div class="mt-4">
+                <div class="d-flex justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="new-joiners-card-time">
+                            {{Date_date}}
+                        </div>
+                    </div>
+                    <div class="new-join hide-ar">
+                        New Joiner
+                    </div>
+                    <div class="new-join hide-en">
+                        المنضم الجديد
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="row">
+    {{items}}
+</div>
+<div class="col-12">
+    <div class="section-title w-100 p-4" style="margin-top:0px !important;margin-top:0px !important;border: 1px solid #E5EBF0;
+border-radius: 16px; ">
+        <div class="main-title">
+            <h1 class="hide-ar">{{Title}}</h1>
+            <h1 class="hide-en">{{ArabicTitle}}</h1>
+            <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="svg-hide">
+                <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+            </svg>
+        </div>
+        <div class="events-header joiner-header d-flex w-100 align-items-start flex-column">
+            <p class="hide-ar mb-0">{{SubTitle}}</p>
+            <p class="hide-en mb-0">{{ArabicSubTitle}}</p>
+            <div class="hide-en descriptionlearning">
+                {{ArabicDescription}}
+            </div>
+            <div class="hide-ar descriptionlearning">
+                {{Description}}
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    /* =============== CARD STYLING =============== */
+
+
+    @media (max-width:768px) {
+        .svg-hide {
+            display: none !important;
+        }
+    }
+
+    /* =============== TEXT & BULLET POINTS =============== */
+    .text,
+    .section-point,
+    .descriptionlearning ul li,
+    .descriptionlearning ul li * {
+        font-family: Dubai, sans-serif;
+        font-weight: 400 !important;
+        font-size: 16px !important;
+        line-height: 22px;
+        color: #002F70;
+    }
+
+    .section-point,
+    .descriptionlearning ul li {
+        position: relative;
+        padding-inline-start: 2rem;
+        /* space before bullet */
+    }
+
+    .descriptionlearning ul li span:nth-child(1),
+    .descriptionlearning ul li b {
+        font-weight: 700 !important;
+    }
+
+    .news-header h1,
+    .main-title {
+        color: rgba(78, 112, 149, 1);
+        font-size: 18px;
+        font-weight: 400;
+    }
+
+    .section-point::before,
+    .descriptionlearning ul li::before {
+        content: "";
+        position: absolute;
+        top: 10px !important;
+        inset-inline-start: 1rem;
+        /* RTL/LTR friendly */
+        width: 4px !important;
+        height: 4px !important;
+        background-color: #002F70;
+        border-radius: 50%;
+        transform: translateY(-50%);
+    }
+
+    b {
+        font-weight: 700
+    }
+
+    @media screen and (min-width: 570px) and (max-width: 1070px) {
+
+        .section-point::before,
+        .descriptionlearning ul li::before {
+            top: 10px !important;
+        }
+    }
+
+    @media screen and (min-width: 370px) and (max-width: 450px) {
+
+        .section-point::before,
+        .descriptionlearning ul li::before {
+            top: 10px !important;
+        }
+    }
+
+    @media screen and (max-width: 370px) {
+
+        .section-point::before,
+        .descriptionlearning ul li::before {
+            top: 10px !important;
+        }
+    }
+
+    .section-title p {
+        color: rgba(0, 47, 112, 1);
+        font-size: 20px;
+        margin-bottom: 5px;
+        font-weight: 700;
+        text-align: start !important;
+    }
+
+    .descriptionlearning p,
+    .descriptionlearning span {
+        font-size: 20px !important;
+        line-height: 24px;
+        font-weight: 400 !important;
+    }
+</style>

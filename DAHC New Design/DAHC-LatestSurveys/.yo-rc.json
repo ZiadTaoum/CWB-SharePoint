@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "dahc-latest-surveys",
+    "libraryId": "b0ffcc81-ec5e-4d39-8e6a-c2229d6f92b9",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-latest-surveys",
+    "solutionShortDescription": "dahc-latest-surveys description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

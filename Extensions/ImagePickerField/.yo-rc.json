@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "ImagePickerField",
+    "componentType": "extension",
+    "extensionType": "FieldCustomizer",
+    "componentName": "ImagePickerField",
+    "componentDescription": "Field to select images from a photo library",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "image-picker-field",
+    "libraryId": "82a49700-1b38-47e5-9728-8246ee5b2f2b",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionShortDescription": "ImagePickerField description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false
+  }
+}

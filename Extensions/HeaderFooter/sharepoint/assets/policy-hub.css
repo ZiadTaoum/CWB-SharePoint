@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+.cwb-policy-header {--black:#000;--red:#A30000;--navy:#002E72;--grey:#787878;--bright:#FF0000;--teal:#009BB9;--orange:#FF8F00;--sky:#29A3FF;font:14px/1.65 Montserrat,"Segoe UI",Arial,sans-serif;color:#000;background:#fff}
+.cwb-policy-header, .cwb-policy-header * {box-sizing:border-box}
+.cwb-policy-header__bar{background:#fff;padding:16px 36px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #e6e6e6}
+.cwb-policy-header__logo{font-weight:700;font-size:28px;letter-spacing:1px;color:var(--red);line-height:1;padding-right:18px;border-right:2px solid var(--red)}
+.cwb-policy-header__bar h1{font-size:17px;margin:0;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px}
+.cwb-policy-header__nav{display:flex;gap:24px;margin-left:auto;font-size:13px;font-weight:600}.cwb-policy-header__nav :is(a,span){color:#000;text-decoration:none;padding-bottom:5px;border-bottom:3px solid transparent}.cwb-policy-header__nav :is(a,span)[aria-current="page"]{border-bottom-color:var(--red);color:var(--red)}
+.cwb-policy-header__strip{height:6px;background:linear-gradient(90deg,var(--red) 0 34%,var(--bright) 34% 46%,var(--orange) 46% 60%,var(--teal) 60% 74%,var(--sky) 74% 87%,var(--navy) 87%)}
+@media(max-width:900px){.cwb-policy-header__nav{display:none}}

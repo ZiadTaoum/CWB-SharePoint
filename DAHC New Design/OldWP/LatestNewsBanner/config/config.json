@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "latest-news-banner-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/latestNewsBanner/LatestNewsBannerWebPart.js",
+          "manifest": "./src/webparts/latestNewsBanner/LatestNewsBannerWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "LatestNewsBannerWebPartStrings": "lib/webparts/latestNewsBanner/loc/{locale}.js"
+  }
+}

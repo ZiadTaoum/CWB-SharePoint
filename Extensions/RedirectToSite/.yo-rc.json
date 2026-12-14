@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "redirect-to-site",
+    "libraryId": "88170bda-3624-4f62-b453-2065f39f3195",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "redirect-to-site",
+    "solutionShortDescription": "redirect-to-site description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer"
+  }
+}

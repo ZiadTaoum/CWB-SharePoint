@@ -1,0 +1,1380 @@
+<div class="section-title w-100" style="margin-top:0px !important">
+    <div class="main-title">
+        <h1 class="hide-ar">Employee Engagement Survey</h1>
+        <h1 class="hide-en"> استبيان رضا الموظفين
+        </h1>
+        <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+    </div>
+    <div class="events-header d-flex flex-column  align-items-start">
+        <p class="hide-ar mb-2" style="text-align:start;">Check all Employee Surveys!</p>
+        <p class="hide-en mb-2" style="text-align:start;"> اطلع على جميع استبيانات الموظفين!</p>
+    </div>
+</div>
+
+<div class="row  mt-4 justify-content-center">
+    {{items}}
+</div>
+
+
+<style>
+    div[data-automation-id="CanvasSection"]:has(.custom-row-items-Our.Team).CanvasSection-sm12 {
+        width: 100% !important;
+    }
+
+    div#our-teampopupContent {
+        background: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        overflow: hidden;
+        min-width: 804px;
+        border-radius: 12px;
+    }
+
+    ul.nav.nav-tabs.nav-ourTeam {
+
+        /* padding: 2rem; */
+
+        border-top-left-radius: 12px;
+
+        border-top-right-radius: 12px;
+
+        background: #335C85;
+
+    }
+
+    .nav-item.item-ourTeam-tab>a.nav-link.active {
+
+        background: #fff !important;
+
+        color: #002F70 !important;
+
+        border-bottom-left-radius: 0;
+
+        border-bottom-right-radius: 0;
+
+        padding: 2rem !important;
+
+        /* width: 127px; */
+
+        text-align: center;
+
+        border-top-right-radius: 12px;
+
+        border-top-left-radius: 12px;
+
+        font-family: Dubai;
+
+        font-weight: 700;
+
+        font-size: 18px;
+
+        line-height: 12px;
+
+        letter-spacing: 0;
+
+        text-align: center;
+
+        vertical-align: middle;
+
+        text-transform: uppercase;
+
+    }
+
+    .nav-item.item-ourTeam-tab>a.nav-link {
+
+        border-bottom-left-radius: 0;
+
+        border-bottom-right-radius: 0;
+
+        padding: 2rem !important;
+
+        /* width: 127px; */
+
+        text-align: center;
+
+        border-top-right-radius: 12px;
+
+        border-top-left-radius: 12px;
+
+        font-family: Dubai;
+
+        font-weight: 700;
+
+        font-size: 18px;
+
+        line-height: 12px;
+
+        letter-spacing: 0;
+
+        text-align: center;
+
+        vertical-align: middle;
+
+        text-transform: capitalize;
+
+    }
+
+    li.leadership-info-text,
+    div#our-teampopupContent .tab-content-ourteam ul li {
+
+        font-family: Dubai;
+
+        font-weight: 400;
+        margin-top: 1rem;
+        font-style: Regular;
+
+        font-size: 20px;
+
+        leading-trim: NONE;
+
+        line-height: 24px;
+
+        position: relative;
+
+        color: #1A4775;
+
+        letter-spacing: 0%;
+
+    }
+
+    li.leadership-info-text:after,
+    div#our-teampopupContent .tab-content-ourteam ul li:after {
+
+        content: '';
+
+        position: absolute;
+
+        background: #1A4775;
+
+        width: 5px;
+
+        height: 5px;
+
+        animation-range-start: 0;
+
+        top: 6px;
+
+        left: -9px;
+
+        border-radius: 50%;
+
+    }
+
+    ul.leadership-info-list {
+
+        padding: 2rem;
+
+    }
+
+    [dir="rtl"] li.leadership-info-text:after,
+    [dir="rtl"] div#our-teampopupContent .tab-content-ourteam ul li:after {
+        content: '';
+        position: absolute;
+        background: #1A4775;
+        width: 5px;
+        height: 5px;
+        animation-range-start: 0;
+        top: 6px;
+        right: -9px;
+        left: auto !important;
+        border-radius: 50%;
+    }
+
+
+    .figure.director-card {
+        border: 1px solid var(--Outline-Gray, #E5EBF0);
+        border-radius: 12px;
+        overflow: hidden;
+        min-height: 453px;
+    }
+
+    p.directorTitle {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 28px;
+        text-align: start !important;
+        leading-trim: NONE;
+        color: #002F70;
+        line-height: 32px;
+        letter-spacing: 0%;
+        text-transform: capitalize;
+    }
+
+    span.directorPosition {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 22px;
+        leading-trim: NONE;
+        line-height: 17px;
+        color: #8099B2;
+        letter-spacing: 0px;
+    }
+
+    figcaption.figure-caption.p-3 {}
+
+    .teamCard {
+        position: relative
+    }
+
+    .teamCard .overlay-layer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, .05);
+        transition: all .3s ease;
+        opacity: 0
+    }
+
+    .teamCard.overlay-block .overlay-layer,
+    .teamCard.overlay-show .overlay-layer,
+    .teamCard:hover .overlay-layer {
+        transition: all .3s ease;
+        opacity: 1
+    }
+
+    .teamCard.overlay-block {
+        cursor: wait
+    }
+
+    .director-popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .director-popup-content {
+        background: #fff;
+        max-width: 600px;
+        width: 90%;
+        border-radius: 12px;
+        padding: 24px;
+        position: relative;
+    }
+
+    .director-popup-close {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .popup-image {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    .teamCard {
+        position: relative
+    }
+
+    .teamCard .overlay-layer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, .05);
+        transition: all .3s ease;
+        opacity: 0
+    }
+
+    .teamCard.overlay-block .overlay-layer,
+    .teamCard.overlay-show .overlay-layer,
+    .teamCard:hover .overlay-layer {
+        transition: all .3s ease;
+        opacity: 1
+    }
+
+    .teamCard.overlay-block {
+        cursor: wait
+    }
+
+    .director-popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .director-popup-content {
+        background: #fff;
+        max-width: 600px;
+        width: 90%;
+        border-radius: 12px;
+        padding: 24px;
+        position: relative;
+    }
+
+    .director-popup-close {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .popup-image {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    .popupImgTeam {
+        width: 158px;
+        height: 158px;
+        angle: 0 deg;
+        opacity: 1;
+        top: 124px;
+        left: 207px;
+        border-width: 1px;
+        border: 1px solid #FFFFFF;
+        border-radius: 50%;
+    }
+
+    .nameinpopup {
+        color: #002F70;
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 24px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0%;
+
+    }
+
+    .role-inpopup {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 20px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0%;
+        color: #002F70;
+    }
+
+    .popup-scroll-inner::-webkit-scrollbar {
+        width: 3px;
+        margin: 10px;
+    }
+
+    .popup-scroll-inner::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    .popup-scroll-inner::-webkit-scrollbar-thumb {
+        background: rgba(0, 47, 112, 1);
+        border-radius: 10px;
+    }
+
+    .popup-scroll-inner::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+    .popup-scroll-inner {
+        min-width: 904px;
+        /* border-radius: 12px; */
+        height: 550px;
+        margin: 1rem;
+        overflow: auto;
+    }
+</style>
+<script>
+    function appendToPopup(id) {
+        const isMobile = window.innerWidth <= 768;
+        const isTablet = window.innerWidth > 768 && window.innerWidth <= 1024;
+        const isDesktop = window.innerWidth > 1024;
+        if (isTablet || isMobile) {
+            window.location.href="/sites/Dev-DubaiHealth/Arabic/Connect/SitePages/OurTeamDetails.aspx?CustomID="+id;
+        } else {
+            const source = document.getElementById("popup-our-team-content-" + id);
+            const target = document.getElementById("our-teampopupContent");
+            const popup = document.getElementById("directorPopup");
+            // 1️⃣ Empty target first
+            target.innerHTML = "";
+
+            // 2️⃣ Move content
+            target.innerHTML = source.innerHTML;
+            target.style.display = "block";
+            popup.style.display = "block";
+            // 3️⃣ Empty source (optional)
+            source.innerHTML = "";
+        }
+
+    }
+
+    function closePopup(id) {
+        const popup = document.getElementById("directorPopup");
+        popup.style.display = "none";
+        const target = document.getElementById("popup-our-team-content-" + id);
+        const source = document.getElementById("our-teampopupContent");
+
+        // 1️⃣ Empty target first
+        target.innerHTML = "";
+
+        // 2️⃣ Move content
+        target.innerHTML = source.innerHTML;
+        target.style.display = "none";
+        // 3️⃣ Empty source (optional)
+
+    }
+</script>
+
+
+
+<div class="no-team-found">
+    <div class="no-item-container">
+        <img src="../../../../Assets/DubaiHealth/images/Information.svg" alt="" class="not-item-icon">
+
+        <div class="agenda-title hide-ar" style="font-size: 2rem; font-weight: 700;">No Announcements Found</div>
+        <div class="agenda-title hide-en" style="font-size: 2rem; font-weight: 700;">لم يتم العثور على استبيانات
+        </div>
+        <div class="no-item-txt hide-ar">
+            <span>Try exploring other categories above,or</span>
+            <span>Check back soon, we’re always adding new experiences.</span>
+        </div>
+        <div class="no-item-txt hide-en">
+            <span>حاول استكشاف الفئات الأخرى أعلاه، أو</span>
+            <span>قم بزيارتنا مرة أخرى قريبًا، فنحن نضيف دائمًا تجارب جديدة.</span>
+        </div>
+    </div>
+</div>
+
+<!--------------- our team English Template---->
+
+<div class="col-md-6 col-xl-3  col-12">
+    <div class="figure director-card teamCard " id="{{Id}}" onclick="appendToPopup({{Id}})">
+        <img src="{{Photos}}" alt="" class="responsive rounded figure-img image-director img-fluid">
+        <figcaption class="figure-caption p-3">
+            <p class="directorTitle hide-ar">
+                {{Title}}
+                <br>
+                <span class="directorPosition">{{Position}}</span>
+            </p>
+
+            <p class="directorTitle hide-en">
+                {{ArabicTitle}}
+                <br>
+                <span class="directorPosition">{{ArabicPosition}}</span>
+            </p>
+        </figcaption>
+
+        <div class="overlay-layer team-hover-card bg-dark bg-opacity-25">
+            <svg fill="#d7dbe0" height="113px" width="113px" version="1.1" id="Capa_1"
+                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="-48.76 -48.76 585.07 585.07" xml:space="preserve" transform="matrix(1, 0, 0, 1, 0, 0)rotate(0)"
+                stroke="#d7dbe0">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC"
+                    stroke-width="0.9751000000000001"></g>
+                <g id="SVGRepo_iconCarrier">
+                    <g>
+                        <g id="XMLID_33_">
+                            <path id="XMLID_50_"
+                                d="M481.325,227.515c-224.8-258.6-428-53.9-476.4,2.8c-6.5,7.6-6.6,18.8-0.1,26.4 c221.9,259,423.4,64.6,476.5,3.7C489.625,251.015,489.625,237.015,481.325,227.515z M329.825,250.715c-3.3,41.4-36.8,75-78.3,78.3 c-52.7,4.2-96.3-39.5-92.1-92.1c3.3-41.4,36.8-75,78.3-78.3C290.325,154.415,333.925,198.115,329.825,250.715z">
+                            </path>
+                            <path id="XMLID_34_"
+                                d="M244.625,188.615c-30.4,0-55.2,24.8-55.2,55.2c0,7.3,5.9,13.2,13.2,13.2s13.2-5.9,13.2-13.2 c0-15.9,12.9-28.8,28.8-28.8c7.3,0,13.2-5.9,13.2-13.2S251.825,188.615,244.625,188.615z">
+                            </path>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<div id="popup-our-team-content-{{Id}}" class="" style="display: none;">
+    <div class="p-5 popup-scroll-inner">
+        <div class="d-flex justify-content-end">
+            <svg width="36" height="36" viewBox="0 0 36 36" onclick="closePopup({{Id}})" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="18" fill="#E5EBF0" />
+                <path d="M24 12L12 24M12 12L24 24" stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+
+        </div>
+
+
+        <div class="d-flex align-items-center gap-4 mb-5">
+            <img src="{{Photos}}" class="popupImgTeam" alt="">
+            <div class="d-flex flex-column h-100 justify-content-center gap-3 my-4">
+                <h1 class="nameinpopup">
+                    {{Title}}
+                </h1>
+                <p class="role-inpopup">
+                    {{Position}}
+                </p>
+            </div>
+        </div>
+        <ul class="nav nav-tabs nav-ourTeam" role="tablist">
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link active" id="simple-tab-0" data-bs-toggle="tab" href="#simple-tabpanel-0" role="tab"
+                    aria-controls="simple-tabpanel-0" aria-selected="true">ROLE AT DAHC</a>
+            </li>
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link" id="simple-tab-1" data-bs-toggle="tab" href="#simple-tabpanel-1" role="tab"
+                    aria-controls="simple-tabpanel-1" aria-selected="false"> EXPERIENCE</a>
+            </li>
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link" id="simple-tab-2" data-bs-toggle="tab" href="#simple-tabpanel-2" role="tab"
+                    aria-controls="simple-tabpanel-2" aria-selected="false">KEY ACHIEVEMENTS</a>
+            </li>
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link" id="simple-tab-3" data-bs-toggle="tab" href="#simple-tabpanel-2" role="tab"
+                    aria-controls="simple-tabpanel-2" aria-selected="false">EDUCATION</a>
+            </li>
+
+        </ul>
+        <div class="tab-content tab-content-ourteam p-4" id="tab-content">
+            <div class="tab-pane active" id="simple-tabpanel-0" role="tabpanel" aria-labelledby="simple-tab-0">{{Role}}
+            </div>
+            <div class="tab-pane" id="simple-tabpanel-1" role="tabpanel" aria-labelledby="simple-tab-1">{{Experience}}
+            </div>
+            <div class="tab-pane" id="simple-tabpanel-2" role="tabpanel" aria-labelledby="simple-tab-2">{{Achievements}}
+            </div>
+            <div class="tab-pane" id="simple-tabpanel-3" role="tabpanel" aria-labelledby="simple-tab-3">{{Education}}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<!--------------  our team EArabic Template------->
+
+<div class="col-md-6 col-xl-3  col-12">
+    <div class="figure director-card teamCard " id="{{Id}}" onclick="appendToPopup({{Id}})">
+        <img src="{{Photos}}" alt="" class="responsive rounded figure-img image-director img-fluid">
+        <figcaption class="figure-caption p-3">
+            <p class="directorTitle hide-ar">
+                {{Title}}
+                <br>
+                <span class="directorPosition">{{Position}}</span>
+            </p>
+
+            <p class="directorTitle hide-en d-flex flex-column">
+                {{ArabicTitle}}
+                <br>
+                <span class="directorPosition" style="line-height: 24px;">{{ArabicPosition}}</span>
+            </p>
+        </figcaption>
+
+        <div class="overlay-layer team-hover-card bg-dark bg-opacity-25">
+            <svg fill="#d7dbe0" height="113px" width="113px" version="1.1" id="Capa_1"
+                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="-48.76 -48.76 585.07 585.07" xml:space="preserve" transform="matrix(1, 0, 0, 1, 0, 0)rotate(0)"
+                stroke="#d7dbe0">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC"
+                    stroke-width="0.9751000000000001"></g>
+                <g id="SVGRepo_iconCarrier">
+                    <g>
+                        <g id="XMLID_33_">
+                            <path id="XMLID_50_"
+                                d="M481.325,227.515c-224.8-258.6-428-53.9-476.4,2.8c-6.5,7.6-6.6,18.8-0.1,26.4 c221.9,259,423.4,64.6,476.5,3.7C489.625,251.015,489.625,237.015,481.325,227.515z M329.825,250.715c-3.3,41.4-36.8,75-78.3,78.3 c-52.7,4.2-96.3-39.5-92.1-92.1c3.3-41.4,36.8-75,78.3-78.3C290.325,154.415,333.925,198.115,329.825,250.715z">
+                            </path>
+                            <path id="XMLID_34_"
+                                d="M244.625,188.615c-30.4,0-55.2,24.8-55.2,55.2c0,7.3,5.9,13.2,13.2,13.2s13.2-5.9,13.2-13.2 c0-15.9,12.9-28.8,28.8-28.8c7.3,0,13.2-5.9,13.2-13.2S251.825,188.615,244.625,188.615z">
+                            </path>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<div id="popup-our-team-content-{{Id}}" class="" style="display: none;">
+    <div class="p-5 popup-scroll-inner">
+        <div class="d-flex justify-content-end">
+            <svg width="36" height="36" viewBox="0 0 36 36" onclick="closePopup({{Id}})" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="18" fill="#E5EBF0" />
+                <path d="M24 12L12 24M12 12L24 24" stroke="#002F70" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+
+        </div>
+
+
+        <div class="d-flex align-items-center gap-4 mb-5">
+            <img src="{{Photos}}" class="popupImgTeam" alt="">
+            <div class="d-flex flex-column h-100 justify-content-center gap-3 my-4">
+                <h1 class="nameinpopup">
+                    {{Title}}
+                </h1>
+                <p class="role-inpopup">
+                    {{Position}}
+                </p>
+            </div>
+        </div>
+        <ul class="nav nav-tabs nav-ourTeam" role="tablist">
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link active" id="simple-tab-0" data-bs-toggle="tab" href="#simple-tabpanel-0" role="tab"
+                    aria-controls="simple-tabpanel-0" aria-selected="true">الدور في DAHC
+                </a>
+            </li>
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link" id="simple-tab-1" data-bs-toggle="tab" href="#simple-tabpanel-1" role="tab"
+                    aria-controls="simple-tabpanel-1" aria-selected="false">الخلفية والخبرة
+                </a>
+            </li>
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link" id="simple-tab-2" data-bs-toggle="tab" href="#simple-tabpanel-2" role="tab"
+                    aria-controls="simple-tabpanel-2" aria-selected="false">الإنجازات الرئيسية
+                </a>
+            </li>
+            <li class="nav-item item-ourTeam-tab" role="presentation">
+                <a class="nav-link" id="simple-tab-3" data-bs-toggle="tab" href="#simple-tabpanel-2" role="tab"
+                    aria-controls="simple-tabpanel-2" aria-selected="false">تعليم</a>
+            </li>
+
+        </ul>
+        <div class="tab-content tab-content-ourteam p-4" id="tab-content">
+            <div class="tab-pane active" id="simple-tabpanel-0" role="tabpanel" aria-labelledby="simple-tab-0">
+                {{ArabicRole}}
+            </div>
+            <div class="tab-pane" id="simple-tabpanel-1" role="tabpanel" aria-labelledby="simple-tab-1">
+                {{ArabicExperience}}
+            </div>
+            <div class="tab-pane" id="simple-tabpanel-2" role="tabpanel" aria-labelledby="simple-tab-2">
+                {{ArabicAchievements}}
+            </div>
+            <div class="tab-pane" id="simple-tabpanel-3" role="tabpanel" aria-labelledby="simple-tab-3">
+                {{ArabicEducation}}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="directorPopup" class="director-popup-content">
+    <div class="content-popup-ourteam" id="our-teampopupContent">
+
+    </div>
+</div>
+
+
+
+
+<!-----------------------Culture Guide----------------->
+<div class="row">
+    {{items}}
+</div>
+<div class="col-md-12">
+    <div class=" p-5 bg-white my-4" style="border-radius: 20px; border: 1px solid #efefef;">
+        <img src="{{Photos}}" class="w-100 img-responsive" alt="">
+    </div>
+
+</div>
+
+<div class="row">
+    {{#each items}}
+    <div class="col-md-12">
+        <div data-fslightbox="false" class=" p-5 bg-white my-4" style="border-radius: 20px; border: 1px solid #efefef;">
+            <img src="{{ServerRelativeUrl||CoverImage}}" alt="{{FileLeafRef||Name}}" class="w-100 img-responsive"
+                alt="">
+        </div>
+
+    </div>
+
+    {{/each}}
+</div>
+
+<!-----------------------Brand Guidlines ----------------->
+<div class="row">
+    {{items}}
+</div>
+<div class="col-lg-4 col-md-6 col-12 mb-5">
+    <a href="..//SitePages/BrandGuidlineDetails.aspx?CustomID={{ID}}" class="card-link-wrapper">
+        <div class="d-flex justify-content-between align-items-center bg-white p-4 brand-card">
+            <span class="title-brand hide-ar">
+                {{Name}}
+            </span>
+            <span class="title-brand hide-en">
+                {{ArabicName}}
+            </span>
+
+            <svg class="arrow-icon" width="10" height="18" viewBox="0 0 10 18" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M1.09524 0L0 1.104L7.83333 9L0 16.896L1.09524 18L9.47619 9.552L10 9L9.47619 8.448L1.09524 0Z"
+                    fill="#002F70" />
+            </svg>
+        </div>
+    </a>
+</div>
+<div class="col-lg-4 col-md-6 col-12 mb-5">
+    <a href="..//SitePages/BrandGuidlineDetails.aspx?CustomID={{ID}}" class="card-link-wrapper">
+        <div class="d-flex justify-content-between align-items-center bg-white p-4 brand-card">
+            <span class="title-brand hide-ar">
+                {{Name}}
+            </span>
+            <span class="title-brand hide-en">
+                {{ArabicName}}
+            </span>
+            <div class="" style="transform: rotateY(-180deg);">
+                <svg class="arrow-icon" width="10" height="18" viewBox="0 0 10 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M1.09524 0L0 1.104L7.83333 9L0 16.896L1.09524 18L9.47619 9.552L10 9L9.47619 8.448L1.09524 0Z"
+                        fill="#002F70" />
+                </svg>
+            </div>
+
+        </div>
+    </a>
+</div>
+<style>
+    .card-link-wrapper {
+        text-decoration: none;
+        display: block;
+    }
+
+    /* الكرت */
+    .brand-card {
+        border: 1px solid #E5EBF0;
+        border-radius: 1.6rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    /* Hover effect */
+    .card-link-wrapper:hover .brand-card {
+        box-shadow: 0 10px 25px rgba(0, 47, 112, 0.15);
+        transform: translateY(-4px);
+        border-color: #002F70;
+    }
+
+    /* السهم */
+    .arrow-icon {
+        transition: transform 0.3s ease;
+    }
+
+    /* حركة السهم عند hover */
+    .card-link-wrapper:hover .arrow-icon {
+        transform: translateX(6px);
+    }
+
+    /* اختياري: تغيير لون النص */
+    .card-link-wrapper:hover .title-brand {
+        color: #002F70;
+    }
+
+    .title-brand {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 20px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #002F70;
+    }
+</style>
+
+
+<!-------------Brand Portal------------------------->
+<div class="section-title w-100" style="margin-top:0px !important ">
+    <div class="main-title">
+        <h1 class="hide-ar">Brand Portal</h1>
+        <h1 class="hide-en">بوابة العلامة التجارية</h1>
+        <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+    </div>
+    <div class="events-header joiner-header d-flex w-100 align-items-start flex-column">
+        <p class="hide-ar mb-0">Check all related documents!</p>
+        <p class="hide-en mb-0">تحقق من جميع المستندات ذات الصلة!</p>
+        <p class="section-title-description mb-3 hide-ar">
+            Welcome to the Dubai Health Brand Portal – your hub to access and download approved brand assets, including
+            high-resolution logos, images, videos, and design templates.
+        </p>
+        <p class="section-title-description mb-3 hide-en">
+            مرحبًا بكم في بوابة علامة دبي الصحية – مركزكم للوصول إلى الأصول المعتمدة وتحميلها، بما في ذلك الشعارات
+            والصور ومقاطع الفيديو والقوالب المصممة عالية الدقة.
+        </p>
+
+        <p class="section-title-description mb-3 hide-ar">
+            Our brand is the essence of who we are and everything we do to fulfill our mission in care, learning,
+            discovery, and giving. Inspired by our identity and legacy, the collective use of these assets and resources
+            will drive brand equity and recognition amongst our key audiences.
+        </p>
+        <p class="section-title-description mb-3 hide-en">
+            علامتنا التجارية هي جوهر من نحن وكل ما نقوم به لتحقيق رسالتنا في الرعاية والتعليم والاكتشاف والعطاء. مستوحاة
+            من هويتنا وإرثنا، فإن الاستخدام الجماعي لهذه الأصول والموارد سيعزز قيمة العلامة التجارية والوعي بها بين
+            جمهورنا الرئيسي.
+        </p>
+
+        <p class="section-title-description mb-3 hide-ar">
+            We appreciate your commitment to preserving our unified brand identity. The brand assets and resources
+            presented on this portal resulted from a process that involved extensive stakeholder input, coupled with
+            rigorous quantitative and qualitative research. Please follow all guidelines and refrain from altering
+            downloaded files. Your cooperation is vital in safeguarding the strength and integrity of our brand.
+        </p>
+        <p class="section-title-description mb-3 hide-en">
+            نحن نُقدّر التزامكم بالحفاظ على هوية علامتنا التجارية الموحدة. إن الأصول والموارد المعروضة في هذه البوابة
+            جاءت نتيجة عملية شاملة شملت مدخلات مكثفة من أصحاب المصلحة، إلى جانب أبحاث كمية ونوعية دقيقة. يرجى الالتزام
+            بجميع الإرشادات والامتناع عن تعديل الملفات التي يتم تحميلها. إن تعاونكم أمر بالغ الأهمية للحفاظ على قوة
+            ونزاهة علامتنا التجارية.
+        </p>
+    </div>
+</div>
+
+<div class="col-lg-3 col-md-6 col-12 mb-5">
+    <a href="{{FileRef}}" class="" download>
+        <div class="d-flex justify-content-between align-items-center card-link-brand p-4">
+            <span class="title-brand-portal hide-ar">
+                {{FileName}}
+            </span>
+            <span class="title-brand-portal hide-en">
+                {{ArabicName}}
+            </span>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M7.5 11.25L2.8125 6.5625L4.125 5.20312L6.5625 7.64062V0H8.4375V7.64062L10.875 5.20312L12.1875 6.5625L7.5 11.25ZM1.875 15C1.35938 15 0.918125 14.8166 0.55125 14.4497C0.184375 14.0828 0.000625 13.6412 0 13.125V10.3125H1.875V13.125H13.125V10.3125H15V13.125C15 13.6406 14.8166 14.0822 14.4497 14.4497C14.0828 14.8172 13.6412 15.0006 13.125 15H1.875Z"
+                    fill="#002F70"></path>
+            </svg>
+
+
+        </div>
+    </a>
+</div>
+
+<style>
+    .card-link-brand {
+        border: 1px solid #E5EBF0;
+        border-radius: 16px;
+        height: 68px;
+    }
+
+    .title-brand-portal {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 16px;
+        leading-trim: NONE;
+        line-height: 20px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        color: #002F70;
+    }
+</style>
+<div class="no-documents-found">
+    <div class="no-item-container">
+        <img src="../../../Assets/DubaiHealth/images/Information.svg" alt="" class="not-item-icon">
+
+        <div class="agenda-title hide-ar" style="font-size: 2rem; font-weight: 700;">No Memeber Found</div>
+        <div class="agenda-title hide-en" style="font-size: 2rem; font-weight: 700;">لم يتم العثور على عضو
+        </div>
+        <div class="no-item-txt hide-ar">
+            <span>Try exploring other categories above,or</span>
+            <span>Check back soon, we’re always adding new experiences.</span>
+        </div>
+        <div class="no-item-txt hide-en">
+            <span>حاول استكشاف الفئات الأخرى أعلاه، أو</span>
+            <span>قم بزيارتنا مرة أخرى قريبًا، فنحن نضيف دائمًا تجارب جديدة.</span>
+        </div>
+    </div>
+</div>
+
+
+<!-----------------Our team Responsive-->
+<div class="d-flex flex-column align-items-center justify-content-center gap-4 mb-4">
+    <img src="{{Photos}}" class="popupImgTeam" alt="">
+    <h1 class="nameinpopup hide-ar">
+        {{Title}}
+    </h1>
+    <h1 class="nameinpopup hide-en">
+        {{ArabicTitle}}
+    </h1>
+    <p class="role-inpopup hide-ar">
+        {{Position}}
+    </p>
+    <p class="role-inpopup hide-en">
+        {{ArabicPosition}}
+    </p>
+</div>
+<div class="faq-container mt-5">
+    <div class="faq-items-container">
+        <details class="faq-item" data-faq-id="2" data-category="ROLE">
+            <summary class="faq-question">
+                <div class="faq-question-wrapper">
+                    <div class="faq-question-text">
+                        <div class="hide-ar" style="font-weight: 700 !important;">ROLE IN DAHC</div>
+                        <div class="hide-en" style="font-weight: 700 !important;">الدور في DAHC</div>
+                    </div>
+                </div>
+                <div class="faq-expand-icon">
+                    <i class="fa fa-chevron-down"></i>
+                </div>
+            </summary>
+            <div class="faq-answer">
+                <div class="faq-answer-text hide-ar">{{Role}}</div>
+                <div class="faq-answer-text hide-en">{{ArabicRole}}</div>
+            </div>
+        </details>
+        <details class="faq-item" data-faq-id="2" data-category="EXPERIENCE">
+            <summary class="faq-question">
+                <div class="faq-question-wrapper">
+                    <div class="faq-question-text">
+                        <div class="hide-ar" style="font-weight: 700 !important;">
+                            BACKGROUND AND EXPERIENCE
+                        </div>
+                        <div class="hide-en" style="font-weight: 700 !important;">
+                            الخلفية والخبرة
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-expand-icon">
+                    <i class="fa fa-chevron-down"></i>
+                </div>
+            </summary>
+            <div class="faq-answer">
+                <div class="faq-answer-text hide-ar">{{Experience}}</div>
+                <div class="faq-answer-text hide-en">{{ArabicExperience}}</div>
+            </div>
+        </details>
+        <details class="faq-item" data-faq-id="3" data-category="ACHIEVEMENTS">
+            <summary class="faq-question">
+                <div class="faq-question-wrapper">
+                    <div class="faq-question-text">
+                        <div class="hide-ar" style="font-weight: 700 !important;">
+                            KEY ACHIEVEMENTS
+                        </div>
+                        <div class="hide-en" style="font-weight: 700 !important;">
+                            الإنجازات الرئيسية
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-expand-icon">
+                    <i class="fa fa-chevron-down"></i>
+                </div>
+            </summary>
+            <div class="faq-answer">
+                <div class="faq-answer-text hide-ar">{{Achievements}}</div>
+                <div class="faq-answer-text hide-en">{{ArabicAchievements}}</div>
+            </div>
+        </details>
+        <details class="faq-item" data-faq-id="4" data-category="EDUCATION">
+            <summary class="faq-question">
+                <div class="faq-question-wrapper">
+                    <div class="faq-question-text">
+                        <div class="hide-ar" style="font-weight: 700 !important;">
+                            Education
+                        </div>
+                        <div class="hide-en" style="font-weight: 700 !important;">
+                            تعليم
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-expand-icon">
+                    <i class="fa fa-chevron-down"></i>
+                </div>
+            </summary>
+            <div class="faq-answer">
+                <div class="faq-answer-text hide-ar">{{Education}}</div>
+                <div class="faq-answer-text hide-en">{{ArabicEducation}}</div>
+            </div>
+        </details>
+    </div>
+</div>
+<style>
+    .faq-question-text {
+        font-family: Dubai;
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 14px;
+        leading-trim: NONE;
+        line-height: 20px;
+        letter-spacing: 0%;
+        color: #002F70;
+    }
+
+    div[data-automation-id="CanvasSection"]:has(.custom-row-items-Our.Team).CanvasSection-sm12 {
+        width: 100% !important;
+    }
+
+    div#our-teampopupContent {
+        background: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        overflow: hidden;
+        min-width: 804px;
+        border-radius: 12px;
+    }
+
+    ul.nav.nav-tabs.nav-ourTeam {
+
+        /* padding: 2rem; */
+
+        border-top-left-radius: 12px;
+
+        border-top-right-radius: 12px;
+
+        background: #335C85;
+
+    }
+
+    .nav-item.item-ourTeam-tab>a.nav-link.active {
+
+        background: #fff !important;
+
+        color: #002F70 !important;
+
+        border-bottom-left-radius: 0;
+
+        border-bottom-right-radius: 0;
+
+        padding: 2rem !important;
+
+        /* width: 127px; */
+
+        text-align: center;
+
+        border-top-right-radius: 12px;
+
+        border-top-left-radius: 12px;
+
+        font-family: Dubai;
+
+        font-weight: 700;
+
+        font-size: 18px;
+
+        line-height: 12px;
+
+        letter-spacing: 0;
+
+        text-align: center;
+
+        vertical-align: middle;
+
+        text-transform: uppercase;
+
+    }
+
+    .nav-item.item-ourTeam-tab>a.nav-link {
+
+        border-bottom-left-radius: 0;
+
+        border-bottom-right-radius: 0;
+
+        padding: 2rem !important;
+
+        /* width: 127px; */
+
+        text-align: center;
+
+        border-top-right-radius: 12px;
+
+        border-top-left-radius: 12px;
+
+        font-family: Dubai;
+
+        font-weight: 700;
+
+        font-size: 18px;
+
+        line-height: 12px;
+
+        letter-spacing: 0;
+
+        text-align: center;
+
+        vertical-align: middle;
+
+        text-transform: capitalize;
+
+    }
+
+    li.leadership-info-text,
+    div#our-teampopupContent .tab-content-ourteam ul li,
+    .faq-answer-text ul li {
+
+        font-family: Dubai;
+
+        font-weight: 400;
+        margin-top: 1rem;
+        font-style: Regular;
+
+        font-size: 20px;
+
+        leading-trim: NONE;
+
+        line-height: 24px;
+
+        position: relative;
+
+        color: #1A4775;
+
+        letter-spacing: 0%;
+
+    }
+
+    li.leadership-info-text:after,
+    div#our-teampopupContent .tab-content-ourteam ul li:after,
+    .faq-answer-text ul li::after {
+
+        content: '';
+
+        position: absolute;
+
+        background: #1A4775;
+
+        width: 5px;
+
+        height: 5px;
+
+        animation-range-start: 0;
+
+        top: 6px;
+
+        left: -9px;
+
+        border-radius: 50%;
+
+    }
+
+    ul.leadership-info-list {
+
+        padding: 2rem;
+
+    }
+
+    [dir="rtl"] li.leadership-info-text:after,
+    [dir="rtl"] div#our-teampopupContent .tab-content-ourteam ul li:after {
+        content: '';
+        position: absolute;
+        background: #1A4775;
+        width: 5px;
+        height: 5px;
+        animation-range-start: 0;
+        top: 6px;
+        right: -9px;
+        left: auto !important;
+        border-radius: 50%;
+    }
+
+
+    .figure.director-card {
+        border: 1px solid var(--Outline-Gray, #E5EBF0);
+        border-radius: 12px;
+        overflow: hidden;
+        min-height: 453px;
+    }
+
+    p.directorTitle {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 28px;
+        text-align: start !important;
+        leading-trim: NONE;
+        color: #002F70;
+        line-height: 32px;
+        letter-spacing: 0%;
+        text-transform: capitalize;
+    }
+
+    span.directorPosition {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 22px;
+        leading-trim: NONE;
+        line-height: 17px;
+        color: #8099B2;
+        letter-spacing: 0px;
+    }
+
+    figcaption.figure-caption.p-3 {}
+
+    .teamCard {
+        position: relative
+    }
+
+    .teamCard .overlay-layer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, .05);
+        transition: all .3s ease;
+        opacity: 0
+    }
+
+    .teamCard.overlay-block .overlay-layer,
+    .teamCard.overlay-show .overlay-layer,
+    .teamCard:hover .overlay-layer {
+        transition: all .3s ease;
+        opacity: 1
+    }
+
+    .teamCard.overlay-block {
+        cursor: wait
+    }
+
+    .director-popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .director-popup-content {
+        background: #fff;
+        max-width: 600px;
+        width: 90%;
+        border-radius: 12px;
+        padding: 24px;
+        position: relative;
+    }
+
+    .director-popup-close {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .popup-image {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    .teamCard {
+        position: relative
+    }
+
+    .teamCard .overlay-layer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, .05);
+        transition: all .3s ease;
+        opacity: 0
+    }
+
+    .teamCard.overlay-block .overlay-layer,
+    .teamCard.overlay-show .overlay-layer,
+    .teamCard:hover .overlay-layer {
+        transition: all .3s ease;
+        opacity: 1
+    }
+
+    .teamCard.overlay-block {
+        cursor: wait
+    }
+
+    .director-popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .director-popup-content {
+        background: #fff;
+        max-width: 600px;
+        width: 90%;
+        border-radius: 12px;
+        padding: 24px;
+        position: relative;
+    }
+
+    .director-popup-close {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .popup-image {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    .popupImgTeam {
+        width: 158px;
+        height: 158px;
+        angle: 0 deg;
+        opacity: 1;
+        top: 124px;
+        left: 207px;
+        border-width: 1px;
+        border: 1px solid #FFFFFF;
+        border-radius: 50%;
+    }
+
+    .nameinpopup {
+        color: #002F70;
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 24px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0%;
+
+    }
+
+    .role-inpopup {
+        font-family: Dubai;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 20px;
+        leading-trim: NONE;
+        line-height: 24px;
+        letter-spacing: 0%;
+        color: #002F70;
+    }
+</style>

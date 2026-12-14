@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "side-nav-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/sideNav/SideNavApplicationCustomizer.js",
+          "manifest": "./src/extensions/sideNav/SideNavApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "SideNavApplicationCustomizerStrings": "lib/extensions/sideNav/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,131 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.dynamicCrud {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+// Status Badges
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  
+  &.status-yellow {
+    background-color: #FEF3C7;
+    color: #92400E;
+  }
+  
+  &.status-red {
+    background-color: #FEE2E2;
+    color: #991B1B;
+  }
+  
+  &.status-blue {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+  }
+  
+  &.status-default {
+    background-color: #F3F4F6;
+    color: #374151;
+  }
+}
+
+// News Tabs (from DahcNetwaysDynamicListing)
+.news-tab {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover {
+    background-color: #f0f0f0;
+  }
+  
+  &.active {
+    background-color: #002F70;
+    color: white;
+  }
+}
+
+// Pagination
+.pagination-btn {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  
+  &.default-active {
+    background-color: #002F70;
+    color: white;
+    border-color: #002F70;
+  }
+}
+
+// Table Styles
+.table {
+  th {
+    background-color: #f8f9fa;
+  }
+  
+  td, th {
+    vertical-align: middle;
+  }
+}
+
+// Modal backdrop
+.modal {
+  &.show {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+// Loader Component (from DahcNetwaysDynamicListing)
+.loaderContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #002F70;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+:global(.dynamiccrud-modal__content.dynamiccrud-average-score-details-modal__content .dynamiccrud-modal__actions button) {
+  padding: 6px 12px;
+  border-radius: 36px;
+  color: white !important;
+  border: none !important;
+  width: 65px !important;
+  min-width: 65px !important;
+  font-size: 12px !important;
+  height: 29px !important;
+  outline: none !important;
+  line-height: 18px;
+  font-weight: 400 !important;
+}

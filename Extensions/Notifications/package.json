@@ -1,0 +1,47 @@
+{
+  "name": "notifications",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=18.17.1 <19.0.0"
+  },
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "gulp bundle",
+    "clean": "gulp clean",
+    "test": "gulp test"
+  },
+  "dependencies": {
+    "@firebase/app": "^0.13.0",
+    "@firebase/firestore": "^4.7.16",
+    "@firebase/messaging": "^0.12.21",
+    "@fluentui/react": "^8.122.19",
+    "@microsoft/decorators": "1.20.0",
+    "@microsoft/sp-application-base": "1.20.0",
+    "@microsoft/sp-core-library": "1.20.0",
+    "@microsoft/sp-dialog": "1.20.0",
+    "@microsoft/sp-webpart-base": "^1.21.1",
+    "@pnp/core": "^4.16.0",
+    "@pnp/graph": "^4.16.0",
+    "@pnp/logging": "^4.16.0",
+    "@pnp/queryable": "^4.16.0",
+    "@pnp/sp": "^4.16.0",
+    "firebase": "^11.8.1",
+    "socket.io-client": "^4.8.1",
+    "tslib": "2.3.1"
+  },
+  "devDependencies": {
+    "@microsoft/eslint-config-spfx": "1.20.2",
+    "@microsoft/eslint-plugin-spfx": "1.20.2",
+    "@microsoft/rush-stack-compiler-4.7": "0.1.0",
+    "@microsoft/sp-build-web": "1.20.2",
+    "@microsoft/sp-module-interfaces": "1.20.2",
+    "@rushstack/eslint-config": "4.0.1",
+    "@types/socket.io-client": "^1.4.36",
+    "@types/webpack-env": "~1.15.2",
+    "ajv": "^6.12.5",
+    "eslint": "8.57.0",
+    "gulp": "4.0.2",
+    "typescript": "4.7.4"
+  }
+}

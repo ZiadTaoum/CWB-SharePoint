@@ -1,0 +1,31 @@
+.imagePickerField {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdown {
+  min-width: 180px;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid "[theme:neutralLight, default:#d0d0d0]";
+  border-radius: 4px;
+  background-color: "[theme:white, default:#ffffff]";
+  font-size: 0.85rem;
+}
+
+.preview {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid "[theme:neutralLight, default:#d0d0d0]";
+}
+
+.message {
+  font-size: 0.75rem;
+  color: "[theme:neutralSecondary, default:#666666]";
+}
+
+.error {
+  color: "[theme:errorText, default:#a4262c]";
+}

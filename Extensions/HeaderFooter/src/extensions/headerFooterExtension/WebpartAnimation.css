@@ -1,0 +1,13 @@
+/* =========================================================
+   DHC Webpart Scroll Animation Styles
+   NOTE: not imported. The live styles are injected by
+   _injectWebpartAnimationStyles() in HeaderFooterExtensionApplicationCustomizer.ts.
+   The fade-up is played with the Web Animations API, so there is
+   intentionally NO hidden (opacity:0) resting state here.
+   ========================================================= */
+
+/* First 3 elements - always visible, no animation */
+.ControlZone.ControlZone--clean.webpart-skip-animation {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}

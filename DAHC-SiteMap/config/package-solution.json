@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "dahc-site-map-client-side-solution",
+    "id": "291f565a-6108-4ede-a2a3-a2f81022b96c",
+    "version": "1.0.0.1",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "dahc-site-map description"
+      },
+      "longDescription": {
+        "default": "dahc-site-map description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "dahc-site-map Feature",
+        "description": "The feature that activates elements of the dahc-site-map solution.",
+        "id": "d6cee3e2-18cb-4f8c-8c7d-e31e460bbef6",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/dahc-site-map.sppkg"
+  }
+}

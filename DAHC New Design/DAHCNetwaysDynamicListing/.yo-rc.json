@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.8",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "dynamic-listing",
+    "libraryId": "51407b52-f4ae-475a-abd4-d599f3469133",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dynamic-listing",
+    "solutionShortDescription": "dynamic-listing description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

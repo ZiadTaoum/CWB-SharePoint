@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.20.7",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.12.0"
+    },
+    "version": "1.18.0",
+    "libraryName": "stay-connected",
+    "libraryId": "55d1dec5-5ea8-42a8-ba15-0ddb5ca27611",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "stay-connected",
+    "solutionShortDescription": "stay-connected description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

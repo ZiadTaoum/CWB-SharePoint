@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "internal-offers-client-side-solution",
+    "id": "1bf9cb96-7b67-4d2f-aa20-9aa861eb037e",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "internal-offers description"
+      },
+      "longDescription": {
+        "default": "internal-offers description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "internal-offers Feature",
+        "description": "The feature that activates elements of the internal-offers solution.",
+        "id": "63adcaf3-36a9-46cd-8c31-8d7a72bb6fdb",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/internal-offers.sppkg"
+  }
+}

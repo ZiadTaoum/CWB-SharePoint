@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "16.20.2",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.20.0",
+    "libraryName": "quote-of-the-day",
+    "libraryId": "cb8a62e4-2fc3-4c2e-95c1-8c0b74c2ee24",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "quote-of-the-day",
+    "solutionShortDescription": "quote-of-the-day description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

@@ -1,0 +1,54 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.evaluationScoreForm {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+:global(.evalscoreform .eval-submit:disabled),
+:global(.evalscoreform button[type='submit']:disabled),
+:global(.evalscoreform input[type='submit']:disabled) {
+  background-color: #d7dce2 !important;
+  border-color: #c4cbd3 !important;
+  box-shadow: none !important;
+  color: #707780 !important;
+  cursor: not-allowed !important;
+  opacity: 0.75 !important;
+}
+
+:global(.evalscoreform .score-btn.selected) {
+  outline: 2px solid #1a4775 !important;
+  outline-offset: 2px;
+}
+
+.questionRow {
+  margin-bottom: 12px;
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "latest-news-banner-client-side-solution",
+    "id": "33ad9bd8-f4c8-4c06-a45b-c0109f6b731e",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "latest-news-banner description"
+      },
+      "longDescription": {
+        "default": "latest-news-banner description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "latest-news-banner Feature",
+        "description": "The feature that activates elements of the latest-news-banner solution.",
+        "id": "480d9caf-bfce-4355-9b97-e7b8f2ef80de",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/latest-news-banner.sppkg"
+  }
+}

@@ -1,0 +1,433 @@
+<div class="top-section1">
+    <div class="section1-learningPortal h-100">
+        <div class="d-flex flex-column align-items-center mb-4 justify-content-center mt-auto w-100">
+            <span class="welcome-title" id="username-message">
+            </span>
+
+            <span class="welcom-subtitle hide-ar">
+                Welcome to the Research Concierge Service
+            </span>
+            <div class="description-section1 hide-ar">
+
+                We are excited to announce the launch of the Research Concierge Service, your dedicated online platform
+                for accessing comprehensive support for all your research projects across Dubai Health. This service is
+                designed to facilitate and enhance your research experience by providing valuable resources and
+                assistance tailored to your needs, both online and onsite
+            </div>
+
+            <span class="welcom-subtitle hide-en" dir="rtl">
+                أهلاً بكم في خدمة الاستشارات البحثية
+            </span>
+            <div class="description-section1 hide-en" dir="rtl">
+                يسرّنا الإعلان عن إطلاق خدمة "مساعد البحث"، وهي منصتكم الإلكترونية المخصصة للحصول على دعم شامل لجميع
+                مشاريعكم البحثية في دبي للصحة. صُممت هذه الخدمة لتسهيل وتعزيز تجربتكم البحثية من خلال توفير موارد قيّمة
+                ومساعدة مصممة خصيصًا لتلبية احتياجاتكم، سواءً عبر الإنترنت أو في الموقع.
+            </div>
+        </div>
+    </div>
+    <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/70ed47831612d9557e4ecda2dc285948b1c760ac.png" alt="">
+</div>
+<style>
+    /* If the page is in English (LTR) */
+    [dir="ltr"] .hide-en {
+        display: none !important;
+    }
+
+    /* If the page is in Arabic (RTL) */
+    [dir="rtl"] .hide-ar {
+        display: none !important;
+    }
+
+    .section1-learningPortal {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 9.98%, rgba(0, 0, 0, 0.4) 66.71%, rgba(0, 0, 0, 0) 100%);
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        flex-direction: column;
+        position: absolute;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+    }
+
+    .welcome-title {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 36px;
+        leading-trim: NONE;
+        line-height: 40px;
+        letter-spacing: -1%;
+        text-align: center;
+        text-align: center;
+
+        color: white;
+    }
+
+    .welcom-subtitle {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 44px;
+        leading-trim: NONE;
+        line-height: 40px;
+        letter-spacing: -1%;
+        text-align: center;
+        text-align: center;
+        color: white;
+    }
+
+    .description-section1 {
+        font-family: Dubai;
+        font-weight: 400;
+        max-width: 670px;
+        font-style: Regular;
+        text-align: center !important;
+        font-size: 24px;
+        leading-trim: NONE;
+        line-height: 32px;
+        letter-spacing: 0%;
+        text-align: center;
+        color: white !important;
+    }
+
+    .top-section1 {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        position: relative;
+        min-height: 500px;
+        width: 100%;
+    }
+
+    .top-section1 img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+
+    }
+</style>
+<script>
+    function getUserName() {
+
+        fetch("/_api/web/currentuser", {
+            headers: {
+                "Accept": "application/json;odata=verbose"
+            },
+            credentials: "same-origin"
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Failed to fetch user");
+                return res.json();
+            })
+            .then(data => {
+                console.log("User Name:", data.d.Title);
+                console.log("Email:", data.d.Email);
+                console.log("Login:", data.d.LoginName);
+
+                const el = document.getElementById('username-message');
+                if (el) {
+                    el.innerText = "مرحبا " + data.d.Title;
+                }
+            })
+            .catch(err => console.error(err));
+    }
+
+    getUserName();
+
+</script>
+
+
+<!------------Caroussel------->
+
+<div class="section-title w-100" style="margin-top:0px !important ">
+    <div class="main-title">
+        <h1 class="hide-ar">Our Services</h1>
+        <h1 class="hide-en"> خدماتنا</h1>
+        <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+        </svg>
+    </div>
+    <div class="events-header joiner-header d-flex w-100 align-items-start flex-column">
+        <p class="hide-ar mb-0">Our team is here to assist you with any research-related inquiries you may have
+            including the following services.</p>
+        <p class="hide-en mb-0">فريقنا موجود هنا لمساعدتك في أي استفسارات متعلقة بالبحث قد تكون لديك، بما في ذلك الخدمات
+            التالية.</p>
+
+
+    </div>
+</div>
+<div class="ComingSoon">
+    <div class="d-flex flex-column">
+
+        <div class="carousel-wrapper position-relative">
+            <!-- Prev Button -->
+            <button class="event-gallery-arrow event-gallery-arrow--left-cel" id="prevBtnCel">
+                <svg width="19" height="33" viewBox="0 0 19 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M16.3254 0L18.3334 2.024L3.97226 16.5L18.3334 30.976L16.3254 33L0.960358 17.512L4.02182e-05 16.5L0.960358 15.488L16.3254 0Z"
+                        fill="#002F70" />
+                </svg>
+
+            </button>
+
+            <!-- Carousel -->
+            <div class="owl-carousel owl-ComingSoon owl-theme" id="ComingSoon">
+                <!-- Repeat this block for each card -->
+                {{items}}
+            </div>
+
+            <!-- Next Button -->
+            <button class="event-gallery-arrow event-gallery-arrow--right-cel" id="nextBtnCel">
+                <svg width="19" height="33" viewBox="0 0 19 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M2.00794 0L0 2.024L14.3611 16.5L0 30.976L2.00794 33L17.373 17.512L18.3333 16.5L17.373 15.488L2.00794 0Z"
+                        fill="#002F70" />
+                </svg>
+
+            </button>
+        </div>
+    </div>
+</div>
+<div class="item">
+    <div class="" style="height: 195px;">
+        <div class="service-card w-100 mt-3" style="height: 195px;">
+            <h3 class="service-title hide-ar">{{Title}}</h3>
+            <p class="service-description trim1 hide-ar">{{Description}}</p>
+            <h3 class="service-title hide-en">{{ArabicTitle}}</h3>
+            <p class="service-description trim1 hide-en">{{ArabicDescription}}</p>
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function initCelebrateGallery() {
+        var $carousel = $('#ComingSoon');
+        if (!$carousel.length) return;
+
+        // Detect RTL / LTR
+        var isRTL = $('html').attr('lang') === 'ar' ||
+            $('html').attr('dir') === 'rtl' ||
+            $('body').css('direction') === 'rtl';
+
+        // Initialize Owl Carousel
+        $carousel.owlCarousel({
+            loop: false,
+            margin: 10,
+            nav: false,
+            dots: false,
+            rtl: isRTL,
+            responsive: {
+                0: { items: 1 },
+                600: { items: 2 },
+                1000: { items: 3 }
+            }
+        });
+
+        var $prevBtn = $('#prevBtnCel');
+        var $nextBtn = $('#nextBtnCel');
+
+        // Enable both by default
+        $prevBtn.prop('disabled', false);
+        $nextBtn.prop('disabled', false);
+
+        // Get Owl instance
+        var owl = $carousel.data('owl.carousel');
+
+        // Update disabled state for arrows
+        function updateButtons() {
+            var current = owl.current();
+            var total = owl.items().length - owl.settings.items;
+
+            if (isRTL) {
+                // RTL reversed behavior
+                $prevBtn.prop("disabled", current === total);
+                $nextBtn.prop("disabled", current === 0);
+            } else {
+                $prevBtn.prop("disabled", current === 0);
+                $nextBtn.prop("disabled", current === total);
+            }
+        }
+
+        // Initial update
+        updateButtons();
+
+        // Prev click
+        $prevBtn.off('click').on('click', function (e) {
+            e.preventDefault();
+            if ($(this).prop("disabled")) return;
+
+            $carousel.trigger(isRTL ? 'next.owl.carousel' : 'prev.owl.carousel');
+        });
+
+        // Next click
+        $nextBtn.off('click').on('click', function (e) {
+            e.preventDefault();
+            if ($(this).prop("disabled")) return;
+
+            $carousel.trigger(isRTL ? 'prev.owl.carousel' : 'next.owl.carousel');
+        });
+
+        // Update buttons after carousel slides
+        $carousel.on("changed.owl.carousel", function () {
+            updateButtons();
+        });
+    }
+
+    // Initialize on DOM ready
+    $(document).ready(function () {
+        initCelebrateGallery();
+    });
+
+</script>
+
+<style>
+    /* If the page is in English (LTR) */
+    [dir="ltr"] .hide-en {
+        display: none !important;
+    }
+
+    /* If the page is in Arabic (RTL) */
+    [dir="rtl"] .hide-ar {
+        display: none !important;
+    }
+
+    .section1-learningPortal {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 9.98%, rgba(0, 0, 0, 0.4) 66.71%, rgba(0, 0, 0, 0) 100%);
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        flex-direction: column;
+        position: absolute;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+    }
+
+    .welcome-title {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 36px;
+        leading-trim: NONE;
+        line-height: 40px;
+        letter-spacing: -1%;
+        text-align: center;
+        text-align: center;
+
+        color: white;
+    }
+
+    .welcom-subtitle {
+        font-family: Dubai;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 44px;
+        leading-trim: NONE;
+        line-height: 40px;
+        letter-spacing: -1%;
+        text-align: center;
+        text-align: center;
+        color: white;
+    }
+
+    .description-section1 {
+        font-family: Dubai;
+        font-weight: 400;
+        max-width: 670px;
+        font-style: Regular;
+        text-align: center !important;
+        font-size: 24px;
+        leading-trim: NONE;
+        line-height: 32px;
+        letter-spacing: 0%;
+        text-align: center;
+        color: white !important;
+    }
+
+    .top-section1 {
+        border-radius: 1.6rem;
+        overflow: hidden;
+        position: relative;
+        min-height: 500px;
+        width: 100%;
+    }
+
+    .top-section1 img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+
+    }
+</style>
+
+<!--------------Last Section-->
+<div class="p-4 w-100" style="margin-top:0px !important;border: 1px solid #E5EBF0;
+border-radius: 16px;">
+    <div class="row">
+        <div class="col-12 col-xs-12 col-lg-6 col-md-12 col-sm-12 d-flex flex-column">
+            <p style="color:#002F70;" class="fa-3x fw-bolder">
+                How to Access Our Services
+            </p>
+            <p class="fs-5">
+                Simply <a
+                    href="https://helpdeskmbru.atlassian.net/servicedesk/customer/portal/42/user/login?destination=portal%2F42"
+                    target="_blank">click here</a> or scan the QR to access the Research Concierge Service and submit
+                your requests. Our team is ready to support you in advancing your research initiatives.
+            </p>
+            <p class="fs-5">
+                Our team is ready to support you in advancing your research initiatives.
+            </p>
+        </div>
+        <div class="col-12 col-xs-12 col-lg-6 col-md-12 col-sm-12 d-flex justify-content-center"
+            style="text-align:center;">
+            <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/researchqr.png" class="figure-img img-fluid"
+                style="width: 200px;">
+        </div>
+    </div>
+</div>
+<div class="p-4 w-100" style="margin-top:0px !important;border: 1px solid #E5EBF0;
+border-radius: 16px;">
+    <div class="row w-100">
+        <div class="col-12 col-xs-12 col-lg-6 col-md-12 col-sm-12 d-flex flex-column">
+            <p style="font-family: Dubai;font-weight: 700 !important;font-size: 24px;line-height: 24px;letter-spacing: 0;color:#002F70;" class="fa-3x fw-bolder">
+                كيفية الوصول إلى خدماتنا
+            </p>
+            <p class="fs-5" style="
+    font-family: Dubai;
+    font-weight: 400;
+    font-style: Bold;
+    font-size: 20px !important;
+    line-height: 24px;
+    letter-spacing: 0;
+">
+                ببساطة <a href="https://helpdeskmbru.atlassian.net/servicedesk/customer/portal/42/user/login?destination=portal%2F42" style=" color: #32AFFC;
+    font-weight: 700;" target="_blank">اضغط هنا</a>
+                أو امسح رمز الاستجابة السريعة (QR) للوصول إلى خدمة الكونسيرج البحثي وتقديم طلباتك.
+
+            </p>
+            <p class="fs-5" style="
+    font-family: Dubai;
+    font-weight: 400;
+    font-style: Bold;
+    font-size: 20px !important;
+    line-height: 24px;
+    letter-spacing: 0;
+">
+               فريقنا جاهز لدعمك في تطوير وتعزيز مبادراتك البحثية.
+            </p>
+        </div>
+        <div class="col-12 col-xs-12 col-lg-6 col-md-12 col-sm-12 d-flex align-items-center justify-content-center" style="text-align:center;">
+            <img src="/sites/Dev-DubaiHealth/Assets/DubaiHealth/images/researchqr.png" class="figure-img img-fluid" style="width: 200px;">
+        </div>
+    </div>
+</div>

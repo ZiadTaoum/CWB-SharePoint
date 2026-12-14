@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "staff-ideas-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/staffIdeas/StaffIdeasWebPart.js",
+          "manifest": "./src/webparts/staffIdeas/StaffIdeasWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "StaffIdeasWebPartStrings": "lib/webparts/staffIdeas/loc/{locale}.js"
+  }
+}

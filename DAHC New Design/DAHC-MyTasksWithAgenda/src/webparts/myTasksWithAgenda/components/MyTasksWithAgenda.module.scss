@@ -1,0 +1,40 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.myTasksWithAgenda {
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.loaderContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #002F70;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Hide Completed Tasks Styles */
+.task-row .status.completed {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.hide-completed .task-row .status.completed {
+  display: none;
+}
+

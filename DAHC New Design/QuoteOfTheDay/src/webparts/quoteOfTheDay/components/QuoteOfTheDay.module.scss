@@ -1,0 +1,87 @@
+// .customContainer {
+//   width: 100%;
+// }
+
+.quoteOfTheDay {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(89.12deg, #FFFFFF -31.37%, #E8F9FE 116.42%);
+  box-shadow: 0px 4px 25px 0px #99ADC240;
+  padding: 8px;
+  border-radius: 10px;
+  margin: 40px auto;
+  text-align: center;
+  position: relative;
+
+  &.rtl {
+    direction: rtl;
+  }
+}
+
+@media (max-width: 530px) {
+  .quoteOfTheDay {
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+  }
+}
+
+.quoteHeader {
+  display: flex;
+  align-items: center;
+  margin-right: 40px;
+  gap: 10px;
+}
+
+.lineSvg {
+  margin-bottom: 10px;
+}
+
+.quoteTitle {
+  font-size: 28px;
+  font-weight: 500;
+  color: #3B4F63;
+}
+
+.arQuoteTitle {
+  font-size: 28px;
+  font-weight: 500;
+  color: #3B4F63;
+  margin-left: 40px;
+}
+
+.quoteBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding: 0 30px;
+}
+
+.quoteSvg {
+  position: absolute;
+
+  &.topLeft {
+    top: -10px;
+    left: -10px;
+    margin-top: 11px;
+  }
+
+  &.bottomRight {
+    bottom: -10px;
+    right: -10px;
+    margin-bottom: 15px;
+  }
+}
+
+.quoteText {
+  font-size: 16px;
+  font-weight: 400;
+  color: #3B4F63;
+}
+
+.quoteAuthor {
+  font-size: 12px;
+  font-weight: 300;
+  color: #3B4F63;
+}

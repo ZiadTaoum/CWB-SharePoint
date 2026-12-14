@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "62f425b4-923d-42b5-8327-aa8451797545",
+  "alias": "EvaluationScoreFormWebPart",
+  "componentType": "WebPart",
+
+  "version": "*",
+  "manifestVersion": 2,
+
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced" },
+    "title": { "default": "EvaluationScoreForm" },
+    "description": { "default": "EvaluationScoreForm description" },
+    "officeFabricIconFontName": "Page",
+    "properties": {
+      "description": "EvaluationScoreForm",
+      "headerHtml": "<div class=\"eval-header\">\n  <h2>Evaluation Form</h2>\n</div>",
+      "bodyHtml": "<form data-eval-form>\n  <div class=\"question question-type-221\">\n    <label>Question for FormId=221 (required)</label><br/>\n    <select name=\"q221\" required>\n      <option value=\"\">-- select --</option>\n      <option value=\"0\">0</option>\n      <option value=\"1\">1</option>\n      <option value=\"2\">2</option>\n      <option value=\"3\">3</option>\n      <option value=\"4\">4</option>\n      <option value=\"5\">5</option>\n    </select>\n  </div>\n\n  <div class=\"question question-type-222\">\n    <label>Question for FormId=222</label><br/>\n    <select name=\"q222\">\n      <option value=\"\">-- select --</option>\n      <option value=\"0\">0</option>\n      <option value=\"1\">1</option>\n      <option value=\"2\">2</option>\n    </select>\n  </div>\n\n  <button type=\"submit\">Submit</button>\n</form>",
+      "footerHtml": "<div class=\"eval-footer\">\n  <small>Footer area (buttons, notes, etc.)</small>\n</div>",
+      "customCss": ".eval-header{margin-bottom:12px}.question{margin-bottom:12px}",
+      "customJs": "// custom JS runs after render. You can access: root, params, formId\n// Example: console.log('custom js', { formId });"
+    }
+  }]
+}

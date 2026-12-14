@@ -1,0 +1,265 @@
+/* --- Buttons (unchanged except tiny cleanup) --- */
+
+/* Custom tour button for profile section */
+.profileTourButton {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+  margin: 0 6px;
+  cursor: pointer;
+  font-size: inherit;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  i {
+    font-size: 16px;
+    color: #ffffff;
+  }
+}
+
+/* Style for custom tour buttons placed anywhere */
+.customTourButton {
+  background-color: #fff;
+  color: #0078d4;
+  border: 1px solid #0078d4;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.10);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  margin: 5px;
+
+  &:hover {
+    background-color: #f3f9fd;
+    color: #005a9e;
+    border-color: #005a9e;
+  }
+
+  &:active {
+    background-color: #e6f0fa;
+    color: #004578;
+    border-color: #004578;
+  }
+}
+
+/* Skip button styling */
+.skipButton {
+  background-color: #f4f4f4 !important;
+  color: #333 !important;
+  border: 1px solid #ddd !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+
+  &:hover {
+    background-color: #e8e8e8 !important;
+  }
+}
+
+/* Separator for profile section */
+.separator {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 8px;
+}
+
+/* QuickTourApplicationCustomizer.module.scss tourButton (used in code) */
+.tourButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(0, 120, 212, 0.1);
+  }
+
+  .ms-Icon {
+    font-size: 16px;
+  }
+}
+
+
+:global(html.quicktour-active) {
+
+ 
+  .introjs-tooltip {
+    border-radius: 8px !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18) !important;
+    border: 1px solid #0078d4 !important;
+    z-index: 10003 !important;
+  }
+
+  /* Style for next and previous buttons with chevrons */
+  .introjs-nextbutton,
+  .introjs-prevbutton {
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    padding: 8px 16px !important;
+    border-radius: 4px !important;
+    border: 1px solid #0078d4 !important;
+    background-color: #0078d4 !important;
+    color: #ffffff !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+
+    &:hover {
+      background-color: #106ebe !important;
+      border-color: #106ebe !important;
+    }
+
+    &:active {
+      background-color: #005a9e !important;
+      border-color: #005a9e !important;
+    }
+
+    &:disabled {
+      background-color: #f4f4f4 !important;
+      border-color: #ddd !important;
+      color: #999 !important;
+      cursor: not-allowed !important;
+    }
+  }
+
+  /* Ensure chevron arrows are properly spaced */
+  .introjs-nextbutton {
+    margin-left: 8px !important;
+  }
+
+  .introjs-prevbutton {
+    margin-right: 8px !important;
+  }
+
+ 
+  .introjs-helperLayer {
+    background: transparent !important;
+
+    border: 2px solid #ffffff !important;
+
+    border-radius: 6px !important;
+
+    box-shadow: 0 0 0 2px #ffffff, 0 0 12px rgba(0, 0, 0, 0.2) !important;
+    z-index: 10002 !important;
+    pointer-events: none !important;
+  }
+
+
+  .introjs-overlay {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+
+  .introjs-progress {
+    background-color: #e6e6e6 !important;
+  }
+
+  .introjs-progressbar {
+    background-color: #0078d4 !important;
+  }
+
+
+  // &,
+  // body {
+  //   overflow-y: auto !important;
+  // }
+
+
+  // :root {
+  //   --header-h: 80px;
+  // }
+
+
+
+  // & {
+  //   scroll-padding-top: var(--header-h) !important;
+  // }
+
+  // [id],
+  // :target {
+  //   scroll-margin-top: var(--header-h) !important;
+  // }
+
+  /* 6) Relax SPFx container scrolls */
+  // .SPPageChrome,
+  // .SPPageChrome-app,
+  // .spAppAndPropertyPanelContainer,
+  // .SPCanvas,
+  // .SPCanvas-canvas,
+  // .CanvasComponent,
+  // .CanvasZone,
+  // .CanvasZoneSectionContainer {
+  //   overflow: visible !important;
+  // }
+
+  /* Keep page from collapsing */
+  // body,
+  // .SPPageChrome {
+  //   min-height: 100vh;
+  // }
+
+  /* Unlock focus-hidden body state */
+  // body.ms-Fabric--isFocusHidden {
+  //   overflow: auto !important;
+  // }
+
+  // [data-automation-id="mainScrollRegion"],
+  // [data-automation-id="mainScrollRegionInnerContent"],
+  // [data-automation-id="contentScrollRegion"],
+  // .SPCanvas,
+  // .SPCanvas-canvas {
+  //   // overflow-y: visible !important;
+  //   // /* stop inner scrollbar while tour runs */
+  //   // overscroll-behavior: auto !important;
+  // }
+}
+
+:global(html.quicktour-target-pending) {
+  :global(.introjs-helperLayer) {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+}
+
+:global(html.quicktour-active .introjs-helperLayer),
+:global(html.quicktour-active .introjs-tooltip) {
+  transition: opacity 140ms ease !important;
+}
+
+:global(html.quicktour-tooltip-pending) {
+  :global(.introjs-tooltip) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Intro.js button styling for SVG arrows */
+:global {
+  .introjs-button {
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  }
+}

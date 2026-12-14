@@ -1,0 +1,33 @@
+<!-- Arabic News Details Template for GenericItemsDetails WebPart -->
+
+<article class="news-details">
+  <!-- Title above the media -->
+  <header class="ar-nd-title-container">
+    <h1 class="ar-nd-title">{{Arabic_Title||English_Title||Title}}</h1>
+  </header>
+
+  <!-- Media/Image section -->
+  {{#if Image.Url}}
+  <div class="nd-media">
+    <img src="{{Image.Url}}" alt="{{Arabic_Title||English_Title||Title}}" />
+  </div>
+  {{/if}}
+
+  <!-- Date and Social actions row -->
+  <div class="nd-header-row">
+    <div class="ar-nd-date-container">
+      {{#if date}}
+      <div class="nd-date">{{date|date}}</div>
+      {{/if}}
+    </div>
+    <div class="news-details-social">
+      {{socialComponent}}
+    </div>
+  </div>
+
+  <!-- Body content -->
+  <section class="nd-body">
+    {{Arabic_Description|raw}}
+  </section>
+</article>
+

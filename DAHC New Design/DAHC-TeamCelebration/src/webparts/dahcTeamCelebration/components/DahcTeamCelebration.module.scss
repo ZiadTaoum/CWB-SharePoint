@@ -1,0 +1,364 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.dahcTeamCelebration {
+  overflow: hidden;
+  // padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.arrow {
+  position: absolute !important;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}
+
+.celebrationCard {
+  margin: 0 6px;
+  min-height: 250px;
+}
+
+:global {
+  .slick-list,
+  .slick-slider {
+    overflow: hidden !important;
+  }
+
+  /* Fix carousel white space and boundary issues */
+  .slick-list {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .slick-slide {
+    padding: 0 6px;
+    box-sizing: border-box;
+  }
+}
+/* DahcNetwaysDynamicListing.module.scss */
+.loaderContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #002F70;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+ 0% {
+    transform: rotate(0deg);
+  }
+
+ 100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Target the slick track specifically when there are few items */
+:global {
+  .slick-track {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    display: flex;
+  }
+
+  /* Ensure individual slides don't stretch to fill space */
+  .slick-slide {
+    height: inherit !important;
+    flex-shrink: 0;
+  }
+
+  /* Team Celebration Carousel - Horizontal Scroll Support */
+  .team-celebration-caroussel-with-arrows {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 4px;
+  }
+
+  /* Add grab cursor for drag scrolling */
+  .carousel-wrapper-celebrate {
+    width: 100%;
+    min-width: 0;
+    cursor: grab;
+    overflow: hidden;
+  }
+
+  .carousel-wrapper-celebrate:active {
+    cursor: grabbing;
+  }
+
+  /* Make the slider track more scrollable */
+  .carousel-wrapper-celebrate .slick-slider.slick-initialized {
+    width: 100%;
+    min-width: 0;
+    z-index: 1;
+  }
+
+  /* Mobile-first responsive styles - Force proper slide widths */
+  @media (max-width: 480px) {
+    .team-celebration-caroussel-with-arrows {
+      padding: 0 6px 4px 6px;
+      width: 100% !important;
+    }
+
+    .carousel-wrapper-celebrate {
+      width: 100% !important;
+    }
+
+    // .carousel-wrapper-celebrate .slick-slider {
+    //   width: 100% !important;
+    //   max-width: 100% !important;
+    // }
+
+    .carousel-wrapper-celebrate .slick-list {
+      width: 100% !important;
+    }
+
+    .carousel-wrapper-celebrate .slick-track {
+      width: 100% !important;
+    }
+
+    /* Force single slide width on mobile */
+    .carousel-wrapper-celebrate .slick-slide {
+      // width: 100% !important;
+      // min-width: 100% !important;
+      // max-width: 100% !important;
+      padding: 0 4px;
+      box-sizing: border-box;
+    }
+
+    .carousel-wrapper-celebrate .slick-slide > div {
+      width: 100%;
+    }
+
+    .carousel-wrapper-celebrate .slick-slide .celebrate-card {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .celebrate-item-slide {
+      padding: 0;
+    }
+
+    .celebrate-card {
+      height: auto !important;
+    }
+
+    .celebration-image {
+      height: 120px;
+    }
+
+    .celebrate-img {
+      height: 120px !important;
+    }
+
+    .celebrate-card .celebrate-title {
+      font-size: 1rem;
+      line-height: 1.3;
+      margin: 0.75rem 0.875rem 0 !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .user-celeb-name {
+      font-size: 1.1rem;
+      margin: 0.2rem 0.875rem;
+    }
+
+    .department,
+    .position {
+      font-size: 11px;
+      line-height: 1.35;
+      margin: 0.1rem 0.875rem;
+    }
+
+    .send-wishes {
+      font-size: 1rem;
+      gap: 8px;
+      padding: 0.75rem 0.5rem;
+      margin-top: auto;
+    }
+
+    /* Hide arrows on mobile, rely on swipe/scroll */
+    .event-gallery-arrow--left-cel,
+    .event-gallery-arrow--right-cel {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 481px) and (max-width: 600px) {
+    .team-celebration-caroussel-with-arrows {
+      padding: 0 8px 4px 8px;
+    }
+
+    .carousel-wrapper-celebrate {
+      width: 98% !important;
+    }
+
+    .carousel-wrapper-celebrate .slick-slider {
+      // width: 100% !important;
+    }
+
+    /* Force 2 slides on small mobile */
+    .carousel-wrapper-celebrate .slick-slide {
+      // width: 50% !important;
+      // min-width: 50% !important;
+      // max-width: 50% !important;
+      padding: 0 4px;
+      box-sizing: border-box;
+    }
+
+    .carousel-wrapper-celebrate .slick-slide .celebrate-card {
+      // width: 100% !important;
+    }
+
+    .celebrate-card {
+      height: auto !important;
+    }
+
+    .celebration-image {
+      height: 128px;
+    }
+
+    .celebrate-img {
+      height: 128px !important;
+    }
+
+    .celebrate-card .celebrate-title {
+      font-size: 1.05rem;
+      margin: 0.85rem 0.9rem 0 !important;
+    }
+
+    .user-celeb-name {
+      font-size: 1.15rem;
+      margin: 0.2rem 0.9rem;
+    }
+
+    .department,
+    .position {
+      margin: 0.1rem 0.9rem;
+    }
+
+    .send-wishes {
+      font-size: 1rem;
+      padding: 0.85rem 0.5rem;
+      margin-top: auto;
+    }
+
+    .event-gallery-arrow--left-cel,
+    .event-gallery-arrow--right-cel {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 601px) and (max-width: 768px) {
+    .carousel-wrapper-celebrate {
+      width: 97% !important;
+    }
+
+    .carousel-wrapper-celebrate .slick-slider {
+      // width: 100% !important;
+    }
+
+    /* Force 2-3 slides on tablet */
+    .carousel-wrapper-celebrate .slick-slide {
+      // width: 33.333% !important;
+      // min-width: 33.333% !important;
+      // max-width: 33.333% !important;
+      padding: 0 4px;
+      box-sizing: border-box;
+    }
+
+    .carousel-wrapper-celebrate .slick-slide .celebrate-card {
+      width: 100% !important;
+    }
+
+    .event-gallery-arrow--left-cel,
+    .event-gallery-arrow--right-cel {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .carousel-wrapper-celebrate {
+      width: 96% !important;
+    }
+  }
+
+  @media (min-width: 1025px) and (max-width: 1200px) {
+    .carousel-wrapper-celebrate {
+      width: 94% !important;
+    }
+  }
+
+  /* Ensure slick-slider is responsive on all screen sizes */
+  .slick-slider {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .slick-list {
+    overflow: visible;
+  }
+
+  .btn-close {
+    background: rgba(229, 235, 240, 1) !important;
+    border-radius: 100% !important;
+    height: 36px !important;
+    width: 36px !important;
+    color: rgba(0, 47, 112, 1) !important;
+    font-size: 33px !important;
+    font-weight: 300 !important;
+    opacity: unset !important;
+  }
+}
+
+// Pagination
+// .pagination-btn {
+//   min-width: 40px;
+//   height: 40px;
+//   border-radius: 8px;
+  
+//   &.default-active {
+//     background-color: #002F70;
+//     color: white;
+//     border-color: #002F70;
+//   }
+// }

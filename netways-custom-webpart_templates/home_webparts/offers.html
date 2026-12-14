@@ -1,0 +1,131 @@
+<!-- Arabic -->
+ <div class="d-flex flex-column offers-card">
+    <div class="offers-body">
+        <img src="../../Assets/DubaiHealth/images/annouce.svg" alt="" class="annoucment m-3">
+
+        <div id="offersCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+            <!-- Indicators with custom class -->
+            <div class="carousel-indicators news-dots">
+                <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                {{items}}
+            </div>
+        </div>
+        <div class="offers-viewAll ">
+            <a href="../../English/SitePages/AllOffers.aspx"
+                class="view-all-btn d-flex align-items-center hide-ar">
+                View All
+                <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+            </a>
+            <a href="../../Arabic/SitePages/AllOffers.aspx"
+                class="view-all-btn d-flex align-items-center hide-en">
+                عرض الكل
+                <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+function initOffersCarousel() {
+    // Select the carousel by ID
+    var $carousel = $('#offersCarousel');
+    if (!$carousel.length) return;
+
+    // Ensure only the first item/indicator is active to avoid stacked items
+    var $items = $carousel.find('.carousel-item');
+    if ($items.length) {
+        $items.removeClass('active');
+        $items.first().addClass('active');
+    }
+
+    var $indicators = $carousel.find('.carousel-indicators [data-bs-target="#offersCarousel"], .carousel-indicators button');
+    if ($indicators.length) {
+        $indicators.removeClass('active').removeAttr('aria-current');
+        $indicators.first().addClass('active').attr('aria-current', 'true');
+    }
+
+
+    // Initialize Bootstrap Carousel
+    $carousel.carousel({
+        interval: 3000,
+        pause: 'hover',
+        wrap: true
+    });
+}
+
+// Initialize when DOM is ready
+$(document).ready(function () {
+    initOffersCarousel();
+});
+
+
+
+
+<!--  -->
+<div class="carousel-item active">
+    <div class="offers-item d-flex flex-column align-items-start">
+        <h1 class="offer-title hide-ar" style="text-align: start;">{{Title}}</h1>
+        <h1 class="offer-title hide-en" style="text-align: start;">{{Arabic_Title}}</h1>
+        <h2 class="offers-head hide-ar" style="text-align: start;">{{SubTitle}}</h2>
+        <h2 class="offers-head hide-en" style="text-align: start;">{{Arabic_SubTitle}}</h2>
+        <div class="offer-desc hide-ar" style="text-align: start;">{{Description}}</div>
+        <div class="offer-desc hide-en" style="text-align: start;">{{Arabic_Description}}</div>
+    </div>
+</div>
+
+<!--------  English ------->
+<div class="d-flex flex-column offers-card">
+    <div class="offers-body">
+        <img src="../../Assets/DubaiHealth/images/annouce.svg" alt="" class="annoucment m-3">
+
+        <div id="offersCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+            <!-- Indicators with custom class -->
+            <div class="carousel-indicators news-dots">
+                <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                {{items}}
+            </div>
+        </div>
+        <div class="offers-viewAll ">
+            <a href="../../English/SitePages/AllOffers.aspx"
+                class="view-all-btn d-flex align-items-center hide-ar">
+                View All
+                <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+            </a>
+            <a href="../../Arabic/SitePages/AllOffers.aspx"
+                class="view-all-btn d-flex align-items-center hide-en">
+                عرض الكل
+                <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+            </a>
+        </div>
+    </div>
+</div>
+<!--  -->
+<div class="carousel-item active">
+    <div class="offers-item d-flex flex-column">
+        <h1 class="offer-title hide-ar">{{Title}}</h1>
+        <h1 class="offer-title hide-en">{{Arabic_Title}}</h1>
+        <h2 class="offers-head hide-ar">{{SubTitle}}</h2>
+        <h2 class="offers-head hide-en">{{Arabic_SubTitle}}</h2>
+        <div class="offer-desc hide-ar">{{Description}}</div>
+        <div class="offer-desc hide-en">{{Arabic_Description}}</div>
+    </div>
+</div>

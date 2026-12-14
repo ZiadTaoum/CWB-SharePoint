@@ -1,0 +1,79 @@
+<div class="celebrate mb-5" style="margin-top: 4rem !important;">
+    <div class="d-flex flex-column">
+        <span class="title-uptodate">
+            Team Celebrations
+        </span>
+        <div class="celebrate-head d-flex justify-content-between flex-md-row flex-column align-items-center mb-4">
+            <div class="celebrate-title">
+                Celebrate your community
+            </div>
+            <div class="celebration-toggler">
+                <div class="toggler d-flex">
+                    <label class="switch">
+                        <input type="checkbox" id="toggleSwitch">
+                        <span class="slider round"></span>
+                        <span class="toggle-label" id="toggleLabelOn">ON</span>
+                        <span class="toggle-label" id="toggleLabelOff">OFF</span>
+                    </label>
+                    <div class="show-birth">
+                        Show my work anniversary
+                    </div>
+                </div>
+                <div class="toggler d-flex">
+                    <label class="switch">
+                        <input type="checkbox" id="toggleSwitch">
+                        <span class="slider round"></span>
+                        <span class="toggle-label" id="toggleLabelOn">ON</span>
+                        <span class="toggle-label" id="toggleLabelOff">OFF</span>
+                    </label>
+                    <div class="show-birth">
+                        Show my birthday to everyone
+                    </div>
+                </div>
+            </div>
+            <a href="https://neweratechnology.sharepoint.com/sites/DubaiHealth/English/SitePages/AllTeamCelebrations.aspx" class="view-all-btn d-flex align-items-center">View All
+                <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/white-arrow.svg" alt="">
+            </a>
+        </div>
+
+        <div class="carousel-wrapper position-relative">
+            <!-- Prev Button -->
+            <button class="event-gallery-arrow event-gallery-arrow--left-cel" id="prevBtnCel">
+                <svg width="34" height="35" viewBox="0 0 34 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="1" width="33" height="33" rx="16.5" stroke="#99ADC2" />
+                    <path d="M20 11.5L14 17.5L20 23.5" stroke="#99ADC2" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <!-- Carousel -->
+            <div class="owl-carousel owl-celebrate owl-theme" id="TeamCelebration">
+                <!-- Repeat this block for each card -->
+                {{Item}}
+                <div class="item">
+                    <div class="celebrate-card d-flex flex-column">
+                        <img src="{{Image}}" alt="" class="celebrate-img">
+                        <p class="celebrate-title">{{CelebrationTitle}}</p>
+                        <p class="user-celeb-name">{{Name}}</p>
+                        <div class="department">{{Department}}</div>
+                        <div class="position">{{Position}}</div>
+                        <a href="{{SendWishes}}" class="send-wishes">
+                            <img src="/sites/DubaiHealth/Assets/DubaiHealth/images/gift.svg" alt="" class="gift mx-2"> Send a birthday wishes
+                        </a>
+                    </div>
+                </div>
+                {{/Item}}
+            </div>
+
+            <!-- Next Button -->
+            <button class="event-gallery-arrow event-gallery-arrow--right-cel" id="nextBtnCel">
+                <svg width="34" height="35" viewBox="0 0 34 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="1" width="33" height="33" rx="16.5" stroke="#1B4778" />
+                    <path d="M14 11.5L20 17.5L14 23.5" stroke="#1B4778" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+

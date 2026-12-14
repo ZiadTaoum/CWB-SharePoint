@@ -1,0 +1,220 @@
+/* Burger Button */
+.dh-sidenav-burger-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1000;
+  position: relative;
+  margin-right: 12px;
+  transition: all 0.3s ease;
+}
+
+.dh-sidenav-burger-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.dh-sidenav-burger-button:focus {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Burger Button SVG */
+.dh-sidenav-burger-button svg {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
+}
+
+/* Active State - Rotate and change opacity */
+.dh-sidenav-burger-button.active svg {
+  opacity: 0.7;
+  transform: rotate(180deg);
+}
+
+/* Side Navigation Title (Current Site) - Target any title/heading elements */
+.Files-leftNav .LeftPane-sections .ms-Nav-group::before,
+.Files-leftNav [data-automationid="main-left-nav"] > div:first-child::before,
+.Files-leftNav .ms-Nav-group > div:first-child::before {
+  content: attr(data-site-title);
+  display: block;
+  color: #002F70;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 30px 12px 30px;
+  border-bottom: 1px solid #e1e5e9;
+  margin-bottom: 8px;
+}
+
+/* Style any existing title text in the nav */
+.Files-leftNav .ms-Nav-groupContent::before,
+.Files-leftNav .ms-Nav-groupContent > div:first-child {
+  color: #002F70;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Side Navigation Links */
+.Files-leftNav .ms-Nav-link,
+.Files-leftNav .ms-Nav-link.link_a87ce8ff {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+.Files-leftNav .ms-Nav-linkText,
+.Files-leftNav .ms-Nav-linkText.linkText_a87ce8ff {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+/* Ensure all inner containers have white background */
+.Files-leftNav .LeftPane,
+.Files-leftNav .LeftPane-background,
+.Files-leftNav .LeftPane-sections,
+.Files-leftNav .ms-Fabric,
+.Files-leftNav .ms-Nav,
+.Files-leftNav .ms-Nav-group,
+.Files-leftNav .ms-Nav-groupContent {
+  background-color: #ffffff !important;
+}
+
+/* Notification area at bottom - white background */
+.Files-leftNav .LeftPane-notifications,
+.Files-leftNav .LeftPane-notificationArea,
+.Files-leftNav .LeftNav-subLinksClip,
+.Files-leftNav .LeftNav-subLinks {
+  background-color: #ffffff !important;
+}
+
+/* Notification link styling to match nav links */
+.Files-leftNav .LeftNav-notificationLink {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  background-color: #ffffff !important;
+  border-top: 1px solid #e1e5e9 !important;
+  padding: 12px 30px !important;
+}
+
+.Files-leftNav .LeftNav-notificationLink:hover {
+  background-color: #f3f4f6 !important;
+  color: #002F70 !important;
+}
+
+.Files-leftNav .LeftNav-linkText {
+  color: #002F70 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+/* Side Navigation Overlay - Always overlay the screen */
+.Files-leftNav {
+  transition: transform 0.3s ease, visibility 0.3s ease;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 100vh !important;
+  z-index: 10000 !important;
+  background-color: #ffffff !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15) !important;
+  transform: translateX(-100%);
+  visibility: hidden;
+  overflow-y: auto;
+  display: none !important;
+}
+
+/* When side nav is open */
+body.sidenav-open .Files-leftNav {
+  display: block !important;
+  transform: translateX(0) !important;
+  visibility: visible !important;
+}
+
+/* Ensure hidden state between navigations */
+body:not(.sidenav-open) .Files-leftNav {
+  display: none !important;
+  transform: translateX(-100%) !important;
+  visibility: hidden !important;
+}
+
+/* Backdrop overlay when side nav is open */
+body.sidenav-open::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Remove backdrop when closed */
+body:not(.sidenav-open)::before {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Ensure burger button is visible */
+.dh-sidenav-burger-button {
+  display: flex !important;
+}
+
+/* Close Button (X) in Side Navigation */
+.dh-sidenav-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10001;
+  transition: all 0.3s ease;
+  color: #002F70;
+}
+
+.dh-sidenav-close-button:hover {
+  background-color: rgba(0, 47, 112, 0.1);
+  border-radius: 4px;
+}
+
+.dh-sidenav-close-button:focus {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.dh-sidenav-close-button svg {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
+}
+
+.dh-sidenav-close-button:hover svg {
+  transform: rotate(90deg);
+}
+

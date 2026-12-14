@@ -1,0 +1,38 @@
+<!-- Title outside the card -->
+<header class="ad-title-container">
+  <h1 class="ad-title">{{Title}}</h1>
+</header>
+
+<article class="announcement-details">
+  <!-- Header row with date, time, and location -->
+  <div class="ad-header-row">
+    <div class="ad-date-container">
+      {{#if Date}}
+        <img src="/assets/DubaiHealth/images/date.svg" alt="Date" class="ad-icon" />
+        <div class="ad-date">
+          {{Date|date}} - {{ExpiryDate|date}}
+        </div>
+      {{/if}}
+    </div>
+    <div class="ad-time-container">
+      {{#if Date}}
+        <img src="/assets/DubaiHealth/images/time.svg" alt="Time" class="ad-icon" />
+        <div class="ad-time">
+          {{Date|time}} - {{ExpiryDate|time}}
+        </div>
+      {{/if}}
+    </div>
+    <div class="ad-location-container">
+
+        <img src="/assets/DubaiHealth/images/location.svg" alt="Location" class="ad-icon" />
+        <div class="ad-location">{{Location}}</div>
+
+    </div>
+  </div>
+  
+  <section class="ad-body">
+    <div>
+      {{Description}}
+    </div>
+  </section>
+</article>

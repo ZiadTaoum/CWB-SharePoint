@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <CustomAction
+        Title="SideNav"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ClientSideComponentId="f1600201-788b-4db0-9fb4-e679bc09a200"
+        ClientSideComponentProperties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </CustomAction>
+</Elements>

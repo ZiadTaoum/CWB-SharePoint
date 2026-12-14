@@ -1,0 +1,48 @@
+<!-- Template 3: Patient Information and References -->
+<!-- Use this template in the third GenericItemsDetails web part -->
+
+<div class="case-patient-container">
+  <!-- Patient Information Section -->
+  <div class="case-section case-patient-info">
+    <h2 class="case-section-title">Patient Information</h2>
+    <div class="case-patient-info-list">
+      <div class="case-patient-info-item">
+        <div class="case-patient-info-header">
+          <img src="../../../../Assets/DubaiHealth/images/Patients.svg" alt="Patient" class="case-patient-info-icon" />
+          <span class="case-patient-info-label">Patient Name</span>
+        </div>
+        <span class="case-patient-info-value">{{PatientName}}</span>
+      </div>
+      <div class="case-patient-info-item">
+        <div class="case-patient-info-header">
+          <img src="../../../../Assets/DubaiHealth/images/Phone-blue.svg" alt="Phone" class="case-patient-info-icon" />
+          <span class="case-patient-info-label">Contact Number</span>
+        </div>
+        <span class="case-patient-info-value">{{PatientContactNumber}}</span>
+      </div>
+      <div class="case-patient-info-item">
+        <div class="case-patient-info-header">
+          <img src="../../../../Assets/DubaiHealth/images/Email.svg" alt="Email" class="case-patient-info-icon" />
+          <span class="case-patient-info-label">Email</span>
+        </div>
+        <span class="case-patient-info-value">{{PatientEmail}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- References Section -->
+  <div class="case-section case-references">
+    <h2 class="case-section-title">References</h2>
+    <div class="case-references-list">
+      <div class="case-reference-item">
+        <span class="case-reference-label">IVANTI Ticket Reference ID:</span>
+        <span class="case-reference-value">{{IvantiTicketID}}</span>
+      </div>
+      <div class="case-reference-item">
+        <span class="case-reference-label">Case Number:</span>
+        <span class="case-reference-value">{{CaseNumber||Id}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+

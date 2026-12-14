@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "Dahc-survey-results-client-side-solution",
+    "id": "60a10160-67af-4847-9bb8-aaf13b97bc73",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Dahc-survey-results description"
+      },
+      "longDescription": {
+        "default": "Dahc-survey-results description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Dahc-survey-results Feature",
+        "description": "The feature that activates elements of the survey-results solution.",
+        "id": "2cf5e4f6-a4f4-4df7-a77a-3516afc3683d",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/Dahc-survey-results.sppkg"
+  }
+}

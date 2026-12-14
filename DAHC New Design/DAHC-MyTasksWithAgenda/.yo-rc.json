@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "dahc-my-tasks-with-agenda",
+    "libraryId": "7b776dfe-545a-4712-912f-890f6d5fbc6a",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "dahc-my-tasks-with-agenda",
+    "solutionShortDescription": "dahc-my-tasks-with-agenda description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

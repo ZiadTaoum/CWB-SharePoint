@@ -1,0 +1,28 @@
+<div class="d-flex flex-column ">
+    <span class="ar-title-OurCareer">
+
+        مسيرتنا المهنية
+    </span>
+    <div class="d-flex justify-content-between align-items-center">
+        <span class="subtitle-OurCareer">استمتع بكل عطلة</span>
+        <a href="../../English/SitePages/AllCourses.aspx"
+            class="view-all-btn d-flex align-items-center">عرض الكل
+            <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="">
+        </a>
+    </div>
+
+    <div class="mt-4 OurCareers">
+        {{Item}} <div class="OurCareer-row d-flex justify-content-between">
+            <div class="d-flex flex-column">
+                <div class="title">{{Arabic_Title}}</div>
+                <div class="desc">
+                    نُشر في :
+                    <div class="value">{{Arabic_Date}}</div>
+                </div>
+            </div>
+            <button href="{{Link}}">
+                قدّم
+            </button>
+        </div>{{/Item}}
+    </div>
+</div>

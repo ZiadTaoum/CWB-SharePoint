@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dahc-team-celebration-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dahcTeamCelebration/DahcTeamCelebrationWebPart.js",
+          "manifest": "./src/webparts/dahcTeamCelebration/DahcTeamCelebrationWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DahcTeamCelebrationWebPartStrings": "lib/webparts/dahcTeamCelebration/loc/{locale}.js"
+  }
+}

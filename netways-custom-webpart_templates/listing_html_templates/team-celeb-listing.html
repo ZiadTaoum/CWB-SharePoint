@@ -1,0 +1,45 @@
+<!--English-->
+<div class="row">
+    <!-- Repeat this block for each card -->
+    {{items}}
+
+
+</div>
+<div class="col-lg-3 col-md-6 col-12 mb-3 item">
+    <div class="celebrate-card w-100 d-flex flex-column">
+        <img src="{{Image}}" alt="" class="celebrate-img">
+        <p class="celebrate-title">{{CelebrationTitle}}</p>
+        <p class="user-celeb-name">{{Name}}</p>
+        <div class="department">{{Department}}</div>
+        <div class="position">{{Position}}</div>
+        <a href="{{SendWishes}}" class="send-wishes">
+            <img src="../../Assets/DubaiHealth/images/gift.svg" alt="" class="gift mx-2"> Send
+            a birthday wishes
+        </a>
+    </div>
+</div>
+<!--Arabic-->
+<div class="row">
+    <!-- Repeat this block for each card -->
+    {{items}}
+</div>
+
+<div class="col-lg-3 mt-4 col-md-6 col-12 item">
+
+    <div class="celebrate-card d-flex flex-column" style="direction: rtl;">
+        <img src="{{Image}}" alt="" class="celebrate-img">
+
+        <p class="celebrate-title hide-en">{{Celebration_Arabic_Title}}</p>
+
+        <p class="user-celeb-name hide-en">{{Arabic_Name}}</p>
+
+        <div class="department hide-en">{{Arabic_Department}}</div>
+
+        <div class="position hide-en">{{Arabic_Position}}</div>
+
+        <a href="{{SendWishes}}" class="send-wishes hide-en"><img
+                src="../../Assets/DubaiHealth/images/gift.svg" alt="" class="gift mx-2">
+            أرسل
+            أماني عيد الميلاد</a>
+    </div>
+</div>

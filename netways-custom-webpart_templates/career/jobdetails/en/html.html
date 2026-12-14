@@ -1,0 +1,404 @@
+<div class="job-details-header" id="job-details-header-root"
+  data-is-arabic="{{Vacancy:IsArabic}}"
+data-closing-date="{{Vacancy:ClosingDate}}"
+  data-location="{{Vacancy:Location}}"
+  data-arabic-location="{{Vacancy:ArabicLocation}}"
+  data-category="{{Vacancy:Category.Title}}"
+  data-department="{{Vacancy:Department.Title}}"
+  data-jobtype="{{Vacancy:JobType}}"
+  data-arabic-jobtype="{{Vacancy:ArabicJobType}}"
+  data-qualification="{{Vacancy:Qualification.Title}}"
+  data-nationality="{{Vacancy:Nationality.Title}}"
+  data-grade="{{Vacancy:Grade.Title}}"
+  data-experience="{{Vacancy:Experience}}">
+  <!-- Top Section: Title + Status Badge + Heart Icon -->
+  <div class="job-header-top">
+    <div class="job-title-section">
+      <h2 class="job-title">{{Vacancy:JobTitle.Title}}</h2>
+      <span class="job-status-badge job-status-hidden" id="job-status-badge"></span>
+    </div>
+    <button class="job-heart-icon" id="job-heart-icon" aria-label="Save to interested jobs" type="button">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+       class="heart-outline">
+      <path d="M15.8337 11.6667C17.0753 10.45 18.3337 8.99167 18.3337 7.08333C18.3337 5.86776 17.8508 4.70197 16.9912 3.84243C16.1317 2.98289 14.9659 2.5 13.7503 2.5C12.2837 2.5 11.2503 2.91667 10.0003 4.16667C8.75033 2.91667 7.71699 2.5 6.25033 2.5C5.03475 2.5 3.86896 2.98289 3.00942 3.84243C2.14988 4.70197 1.66699 5.86776 1.66699 7.08333C1.66699 9 2.91699 10.4583 4.16699 11.6667L10.0003 17.5L15.8337 11.6667Z" stroke="#002F70" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#002F70" xmlns="http://www.w3.org/2000/svg"
+        class="heart-filled" style="display: none;">
+        <path
+          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Middle Section: Location/Type + Action Buttons -->
+  <div class="job-header-middle">
+    <div class="job-meta-info">
+      <div class="job-meta-item location">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_4255_36462)">
+            <path
+              d="M11.6663 5.83464C11.6663 8.74722 8.43526 11.7806 7.35026 12.7174C7.24918 12.7934 7.12614 12.8345 6.99967 12.8345C6.87321 12.8345 6.75017 12.7934 6.64909 12.7174C5.56409 11.7806 2.33301 8.74722 2.33301 5.83464C2.33301 4.59696 2.82467 3.40997 3.69984 2.5348C4.57501 1.65963 5.762 1.16797 6.99967 1.16797C8.23735 1.16797 9.42434 1.65963 10.2995 2.5348C11.1747 3.40997 11.6663 4.59696 11.6663 5.83464Z"
+              stroke="#9747FF" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M7 7.58203C7.9665 7.58203 8.75 6.79853 8.75 5.83203C8.75 4.86553 7.9665 4.08203 7 4.08203C6.0335 4.08203 5.25 4.86553 5.25 5.83203C5.25 6.79853 6.0335 7.58203 7 7.58203Z"
+              stroke="#9747FF" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <defs>
+            <clipPath id="clip0_4255_36462">
+              <rect width="14" height="14" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <span>{{Vacancy:Location}}</span>
+      </div>
+      <div class="job-meta-item time">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_4255_36467)">
+            <path
+              d="M7.00033 12.8346C10.222 12.8346 12.8337 10.223 12.8337 7.0013C12.8337 3.77964 10.222 1.16797 7.00033 1.16797C3.77866 1.16797 1.16699 3.77964 1.16699 7.0013C1.16699 10.223 3.77866 12.8346 7.00033 12.8346Z"
+              stroke="#32AFFC" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M7 3.5V7L9.33333 8.16667" stroke="#32AFFC" stroke-width="1.16667" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </g>
+          <defs>
+            <clipPath id="clip0_4255_36467">
+              <rect width="14" height="14" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <span>{{Vacancy:JobType}}</span>
+      </div>
+    </div>
+    <div class="job-actions-row">
+      <button class="job-action-btn job-print-btn" aria-label="Print job details" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+
+      </button>
+      <button class="job-action-btn job-share-btn" aria-label="Share job details" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+
+      </button>
+      <button class="job-action-btn job-apply-btn job-btn-submit" data-dynamic-crud-submit
+        data-dynamic-crud-action="submit" style="display: none;" type="button">
+        <span>Apply Now</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Section: Job Description (full width) -->
+  <div class="job-description-section">
+    <h3>Job Description</h3>
+    <div class="job-description">{{Vacancy:JobPurpose}}</div>
+    <button type="button" id="job-desc-download-btn" class="job-desc-download-btn" style="display:none;"
+      onclick="downloadJobDescriptionAttachment()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        style="margin-right:8px;">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      Download Job Description
+    </button>
+  </div>
+</div>
+<div class="job-form-with-summary-grid">
+  <div class="job-form-main-col">
+
+    <div class="job-application-form container-fluid p-0">
+      <h3 class="job-application-title">Apply Here</h3>
+
+      <div class="job-application-form-content">
+        <div class="row g-4">
+
+          <div class="col-md-6">
+            <label class="job-form-label">
+
+              Full Name <span class="required">*</span>
+            </label>
+            <input type="text" class="job-form-input" name="EmployeeName-readonly" readonly
+              placeholder="Enter your full name" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="job-form-label">
+
+              Email <span class="required">*</span>
+            </label>
+            <input type="email" class="job-form-input" name="Email-readonly" readonly placeholder="email@gmail.com" />
+          </div>
+
+          <div class="col-12">
+            <label class="job-form-label">
+
+              Employee ID <span class="required">*</span>
+            </label>
+            <input type="text" class="job-form-input" name="EmployeeID-readonly" readonly
+              placeholder="Enter your employee id" />
+          </div>
+          <div class="col-md-12 mt-3">
+            <div class="checkbox-item">
+              <input type="checkbox" name="template" value="0" id="template">
+              <label for="template">Use Initial Uploaded CV?</label>
+              <small class="field-error"></small>
+
+            </div>
+            <button type="button" id="view-previous-cv-btn" class="job-desc-download-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;flex-shrink:0">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              View the Previously Added CV
+            </button>
+          </div>
+          <div id="initial-cv-preview" class=" cv-current col-12 mt-3" style="display: none;">
+            <div class="d-flex">
+              <div class="cv-selected-left d-flex gap-3 align-items-center">
+                <div class="cv-icon">
+                  <svg width="23" height="29" viewBox="0 0 23 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M15.4165 1.41797V3.41797C15.4165 5.3033 15.4165 6.24597 16.0032 6.8313C16.5872 7.41797 17.5298 7.41797 19.4165 7.41797H21.4165"
+                      stroke="#002F70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path
+                      d="M6.08333 12.75H16.75M6.08333 16.75H16.75M6.08333 20.75H11.6433M0.75 19.4167V8.75C0.75 4.97933 0.75 3.09267 1.922 1.922C3.09267 0.75 4.97933 0.75 8.75 0.75H14.3127C14.8567 0.75 15.13 0.75 15.3753 0.851333C15.6193 0.952667 15.8127 1.14467 16.198 1.53133L21.302 6.63533C21.6887 7.022 21.8807 7.214 21.982 7.45933C22.0833 7.70333 22.0833 7.97667 22.0833 8.52067V19.4167C22.0833 23.1873 22.0833 25.074 20.9113 26.2447C19.7407 27.4167 17.854 27.4167 14.0833 27.4167H8.75C4.97933 27.4167 3.09267 27.4167 1.922 26.2447C0.75 25.074 0.75 23.1873 0.75 19.4167Z"
+                      stroke="#002F70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                  <div class="cv-filename" id="display-file-name">Fetching CV...</div>
+                </div>
+              </div>
+              <div class="justify-content-end align-items-center d-flex gap-2">
+                <a class="cv-tile" href="#" id="dynamic-download-link">
+                  <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M9.5 13.25L4.8125 8.5625L6.125 7.20312L8.5625 9.64062V2H10.4375V9.64062L12.875 7.20312L14.1875 8.5625L9.5 13.25ZM3.875 17C3.35938 17 2.91812 16.8166 2.55125 16.4497C2.18437 16.0828 2.00062 15.6412 2 15.125V12.3125H3.875V15.125H15.125V12.3125H17V15.125C17 15.6406 16.8166 16.0822 16.4497 16.4497C16.0828 16.8172 15.6412 17.0006 15.125 17H3.875Z"
+                      fill="#002F70"></path>
+                  </svg>
+                </a>
+
+              </div>
+            </div>
+          </div>
+          <!-- CV Upload -->
+          <div class="col-12" id="job-file-upload-cv">
+            <label class="job-form-label">
+              Upload Your CV <span class="required">*</span>
+            </label>
+
+            <label class="job-file-upload">
+              <input type="file" accept=".pdf,.doc,.docx" hidden />
+
+              <div class="job-upload-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#003366" fill-opacity="0.1" />
+                  <path d="M24 15V27" stroke="#003366" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M29 20L24 15L19 20" stroke="#003366" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path
+                    d="M33 27V31C33 31.5304 32.7893 32.0391 32.4142 32.4142C32.0391 32.7893 31.5304 33 31 33H17C16.4696 33 15.9609 32.7893 15.5858 32.4142C15.2107 32.0391 15 31.5304 15 31V27"
+                    stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <div class="job-file-title">
+
+                Drag and drop files here, or <span>click to browse</span>
+              </div>
+
+              <div class="job-file-hint">
+
+                Allowed Files: Word &amp; PDF, Maximum file size: 5MB
+              </div>
+            </label>
+
+          </div>
+
+          <!-- Additional Files -->
+          <div class="col-12" id="job-file-upload-additional">
+            <label class="job-form-label">
+              Additional Files (Max 3 files)
+            </label>
+            <label class="job-file-upload">
+              <input type="file" id="additional-files-input" accept=".pdf,.doc,.docx" multiple hidden />
+              <div class="job-upload-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#003366" fill-opacity="0.1" />
+                  <path d="M24 15V27" stroke="#003366" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M29 20L24 15L19 20" stroke="#003366" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path
+                    d="M33 27V31C33 31.5304 32.7893 32.0391 32.4142 32.4142C32.0391 32.7893 31.5304 33 31 33H17C16.4696 33 15.9609 32.7893 15.5858 32.4142C15.2107 32.0391 15 31.5304 15 31V27"
+                    stroke="#003366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+              </div>
+              <div class="job-file-title" id="additional-files-label">
+                Drag and drop files here, or <span>click to browse</span>
+              </div>
+              <div class="job-file-hint">
+                Allowed: Word & PDF (Max 3 files, 5MB each)
+              </div>
+            </label>
+          </div>
+
+          <!-- Actions -->
+          <div class="col-12 job-form-actions">
+
+            <button type="button" class="job-btn job-btn-draft" data-dynamic-crud-submit
+              data-dynamic-crud-action="draft">
+
+              Save As Draft
+            </button>
+
+            <button type="submit" class="job-btn job-btn-submit" data-dynamic-crud-submit
+              data-dynamic-crud-action="submit">
+
+              Submit
+
+            </button>
+
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CV Display Section (shown when user has already applied) -->
+    <div id="job-cv-display-section" class="job-cv-display d-none">
+      <h3 class="job-application-title">Your Application</h3>
+      <div class="job-cv-display-content">
+        <p class="mb-3">You have already applied for this position. Your submitted CV is shown below:</p>
+        <div class="uploaded-file">
+          <div class="me-3 uploaded-file-icon">
+            <svg width="23" height="29" viewBox="0 0 23 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M15.4165 1.41797V3.41797C15.4165 5.3033 15.4165 6.24597 16.0032 6.8313C16.5872 7.41797 17.5298 7.41797 19.4165 7.41797H21.4165"
+                stroke="#002F70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path
+                d="M6.08333 12.75H16.75M6.08333 16.75H16.75M6.08333 20.75H11.6433M0.75 19.4167V8.75C0.75 4.97933 0.75 3.09267 1.922 1.922C3.09267 0.75 4.97933 0.75 8.75 0.75H14.3127C14.8567 0.75 15.13 0.75 15.3753 0.851333C15.6193 0.952667 15.8127 1.14467 16.198 1.53133L21.302 6.63533C21.6887 7.022 21.8807 7.214 21.982 7.45933C22.0833 7.70333 22.0833 7.97667 22.0833 8.52067V19.4167C22.0833 23.1873 22.0833 25.074 20.9113 26.2447C19.7407 27.4167 17.854 27.4167 14.0833 27.4167H8.75C4.97933 27.4167 3.09267 27.4167 1.922 26.2447C0.75 25.074 0.75 23.1873 0.75 19.4167Z"
+                stroke="#002F70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex-grow-1">
+              <div class="fw-bold text-dark mb-0" id="applied-cv-file-name">Your CV</div>
+              <small class="text-muted" id="applied-date-text"></small>
+            </div>
+          </div>
+
+          <a href="#" id="applied-cv-download-link" class="btn btn-sm btn-light border d-flex align-items-center gap-2"
+            download>
+            <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M9.5 13.25L4.8125 8.5625L6.125 7.20312L8.5625 9.64062V2H10.4375V9.64062L12.875 7.20312L14.1875 8.5625L9.5 13.25ZM3.875 17C3.35938 17 2.91812 16.8166 2.55125 16.4497C2.18437 16.0828 2.00062 15.6412 2 15.125V12.3125H3.875V15.125H15.125V12.3125H17V15.125C17 15.6406 16.8166 16.0822 16.4497 16.4497C16.0828 16.8172 15.6412 17.0006 15.125 17H3.875Z"
+                fill="#002F70" />
+            </svg>
+
+
+            <span class="fw-bold" style="color: #003366;">Download</span>
+          </a>
+        </div>
+        <h3 class="job-application-title mt-4">Additional files</h3>
+
+        <div id="applied-additional-files-list" class="mt-2"></div>
+      </div>
+    </div>
+
+  </div><!-- /.job-form-main-col -->
+
+  <div class="job-aside-col">
+    <div class="job-summary-card">
+      <div class="job-summary-header">Job Summary</div>
+      <div class="job-summary-body">
+        <div class="job-summary-row">
+          <div class="job-summary-label">Closing Date</div>
+          <div class="job-summary-value" id="form-summary-closing-date"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Location</div>
+          <div class="job-summary-value" id="form-summary-location"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Category</div>
+          <div class="job-summary-value" id="form-summary-category"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Department</div>
+          <div class="job-summary-value" id="form-summary-department"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Working Hours</div>
+          <div class="job-summary-value" id="form-summary-jobtype"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Qualification</div>
+          <div class="job-summary-value" id="form-summary-qualification"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Nationality</div>
+          <div class="job-summary-value" id="form-summary-nationality"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Grade</div>
+          <div class="job-summary-value" id="form-summary-grade"></div>
+        </div>
+        <div class="job-summary-row">
+          <div class="job-summary-label">Experience</div>
+          <div class="job-summary-value" id="form-summary-experience"></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /.job-aside-col -->
+
+</div><!-- /.job-form-with-summary-grid -->
+
+<div id="Popup-job-apply" class="" style="display: none;">
+  <div class="p-5 popup-scroll-inner">
+    <div class="dialog-container">
+      <div class="d-flex w-100 justify-content-end px-3 pt-3">
+        <button type="button" class="btn-close">×</button>
+      </div>
+
+      <div class="dialog-content">
+        <svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.3">
+            <rect x="10.2857" y="10.2859" width="64.8571" height="64.8571" rx="32.4286" stroke="#32AFFC"
+              stroke-width="2" />
+          </g>
+          <g opacity="0.1">
+            <rect x="1" y="1" width="83.4286" height="83.4286" rx="41.7143" stroke="#32AFFC" stroke-width="2" />
+          </g>
+          <path
+            d="M32.9643 42.7143L39.4643 49.2143L52.4643 36.2143M64.3809 42.7143C64.3809 54.6804 54.6804 64.3809 42.7143 64.3809C30.7481 64.3809 21.0476 54.6804 21.0476 42.7143C21.0476 30.7481 30.7481 21.0476 42.7143 21.0476C54.6804 21.0476 64.3809 30.7481 64.3809 42.7143Z"
+            stroke="#32AFFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <div id="dialogTitle" class="my-2 success-title">successfully Sent</div>
+        <p id="dialogMessage" class="success-subtitle"></p>
+
+        <button type="button" class="btn-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+</div>

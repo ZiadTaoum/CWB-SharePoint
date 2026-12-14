@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/_layouts/15/listform.aspx?PageType=0&ListId=99740067-90b6-4a4a-a534-b8870348bb57",
+      "customActions": {
+        "dccf4dce-5938-475c-8d0d-416fceef7cf4": {
+          "location": "ClientSideExtension.ListViewCommandSet.CommandBar",
+          "properties": {
+            "targetListId": "99740067-90b6-4a4a-a534-b8870348bb57"
+          }
+        }
+      }
+    },
+    "flowTrigger": {
+      "pageUrl": "https://dubaihealthae.sharepoint.com/sites/Dev-DubaiHealth/English/_layouts/15/listform.aspx?PageType=0&ListId=99740067-90b6-4a4a-a534-b8870348bb57",
+      "customActions": {
+        "dccf4dce-5938-475c-8d0d-416fceef7cf4": {
+          "location": "ClientSideExtension.ListViewCommandSet.CommandBar",
+          "properties": {
+            "targetListId": "99740067-90b6-4a4a-a534-b8870348bb57"
+          }
+        }
+      }
+    }
+  }
+}

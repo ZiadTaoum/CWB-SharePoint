@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "loader-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/loader/LoaderApplicationCustomizer.js",
+          "manifest": "./src/extensions/loader/LoaderApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "LoaderApplicationCustomizerStrings": "lib/extensions/loader/loc/{locale}.js"
+  }
+}

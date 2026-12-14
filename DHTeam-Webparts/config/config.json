@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "dh-quick-links-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhQuickLinks/DhQuickLinksWebPart.js",
+          "manifest": "./src/webparts/dhQuickLinks/DhQuickLinksWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-new-joiner-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhNewJoiner/DhNewJoinerWebPart.js",
+          "manifest": "./src/webparts/dhNewJoiner/DhNewJoinerWebPart.manifest.json"
+        }
+      ]
+    },
+    "dhecm-files-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhecmFiles/DhecmFilesWebPart.js",
+          "manifest": "./src/webparts/dhecmFiles/DhecmFilesWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-my-courses-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhMyCourses/DhMyCoursesWebPart.js",
+          "manifest": "./src/webparts/dhMyCourses/DhMyCoursesWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-dynamic-listing-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhDynamicListing/DhDynamicListingWebPart.js",
+          "manifest": "./src/webparts/dhDynamicListing/DhDynamicListingWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-share-your-thoughts-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhShareYourThoughts/DhShareYourThoughtsWebPart.js",
+          "manifest": "./src/webparts/dhShareYourThoughts/DhShareYourThoughtsWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-upcoming-leave-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhUpcomingLeave/DhUpcomingLeaveWebPart.js",
+          "manifest": "./src/webparts/dhUpcomingLeave/DhUpcomingLeaveWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-employee-leave-request-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhEmployeeLeaveRequest/DhEmployeeLeaveRequestWebPart.js",
+          "manifest": "./src/webparts/dhEmployeeLeaveRequest/DhEmployeeLeaveRequestWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-menu-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhMenu/DhMenuWebPart.js",
+          "manifest": "./src/webparts/dhMenu/DhMenuWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-employee-directory-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhEmployeeDirectory/DhEmployeeDirectoryWebPart.js",
+          "manifest": "./src/webparts/dhEmployeeDirectory/DhEmployeeDirectoryWebPart.manifest.json"
+        }
+      ]
+    },
+    "file-favorites-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/fileFavorites/FileFavoritesWebPart.js",
+          "manifest": "./src/webparts/fileFavorites/FileFavoritesWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-iframe-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhIframe/DhIframeWebPart.js",
+          "manifest": "./src/webparts/dhIframe/DhIframeWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-news-comments-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhNewsComments/DhNewsCommentsWebPart.js",
+          "manifest": "./src/webparts/dhNewsComments/DhNewsCommentsWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-latest-surveys-listing-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhLatestSurveysListing/DhLatestSurveysListingWebPart.js",
+          "manifest": "./src/webparts/dhLatestSurveysListing/DhLatestSurveysListingWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-my-information-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhMyInformation/DhMyInformationWebPart.js",
+          "manifest": "./src/webparts/dhMyInformation/DhMyInformationWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-application-bank-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhApplicationBank/DhApplicationBankWebPart.js",
+          "manifest": "./src/webparts/dhApplicationBank/DhApplicationBankWebPart.manifest.json"
+        }
+      ]
+    },
+    "dh-latest-survey-listing-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dhLatestSurveyListing/DhLatestSurveyListingWebPart.js",
+          "manifest": "./src/webparts/dhLatestSurveyListing/DhLatestSurveyListingWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "DhQuickLinksWebPartStrings": "lib/webparts/dhQuickLinks/loc/{locale}.js",
+    "DhNewJoinerWebPartStrings": "lib/webparts/dhNewJoiner/loc/{locale}.js",
+    "DhecmFilesWebPartStrings": "lib/webparts/dhecmFiles/loc/{locale}.js",
+    "DhMyCoursesWebPartStrings": "lib/webparts/dhMyCourses/loc/{locale}.js",
+    "DhDynamicListingWebPartStrings": "lib/webparts/dhDynamicListing/loc/{locale}.js",
+    "ControlStrings": "node_modules/@pnp/spfx-controls-react/lib/loc/{locale}.js",
+    "PropertyControlStrings": "node_modules/@pnp/spfx-property-controls/lib/loc/{locale}.js",
+    "DhShareYourThoughtsWebPartStrings": "lib/webparts/dhShareYourThoughts/loc/{locale}.js",
+    "DhUpcomingLeaveWebPartStrings": "lib/webparts/dhUpcomingLeave/loc/{locale}.js",
+    "DhEmployeeLeaveRequestWebPartStrings": "lib/webparts/dhEmployeeLeaveRequest/loc/{locale}.js",
+    "DhMenuWebPartStrings": "lib/webparts/dhMenu/loc/{locale}.js",
+    "DhEmployeeDirectoryWebPartStrings": "lib/webparts/dhEmployeeDirectory/loc/{locale}.js",
+    "FileFavoritesWebPartStrings": "lib/webparts/fileFavorites/loc/{locale}.js",
+    "DhIframeWebPartStrings": "lib/webparts/dhIframe/loc/{locale}.js",
+    "DhNewsCommentsWebPartStrings": "lib/webparts/dhNewsComments/loc/{locale}.js",
+    "DhLatestSurveysListingWebPartStrings": "lib/webparts/dhLatestSurveysListing/loc/{locale}.js",
+    "DhMyInformationWebPartStrings": "lib/webparts/dhMyInformation/loc/{locale}.js",
+    "DhApplicationBankWebPartStrings": "lib/webparts/dhApplicationBank/loc/{locale}.js",
+    "DhLatestSurveyListingWebPartStrings": "lib/webparts/dhLatestSurveyListing/loc/{locale}.js"
+  }
+}

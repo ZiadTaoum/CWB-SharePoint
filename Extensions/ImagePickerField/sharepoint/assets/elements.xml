@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <!-- Field Customizers don't create fields - they customize existing fields -->
+    <!-- This file is kept for compatibility but doesn't create any fields -->
+    <!-- Use the console script to associate this Field Customizer with your PhotoPicker field -->
+</Elements>

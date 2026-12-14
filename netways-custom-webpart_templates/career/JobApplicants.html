@@ -1,0 +1,57 @@
+body template with action button (update Status and History inside three dots icon):
+
+<td>
+  <input type="checkbox" data-applicant-row-select data-item-id="{{Id}}" />
+</td>
+
+<td>{{Title}}</td>
+<td>{{EmployeeID}}</td>
+<td>{{AppliedDate}}</td>
+<td>{{Status}}</td>
+
+<td>
+  <div class="history-documents-list">
+    {{#each ResumeAttachments}}
+      <a href="{{url}}"  class="history-document-download">Download</a>
+    {{/each}}
+  </div>
+</td>
+
+<td>
+  <div class="history-documents-list">
+    {{#each OtherAttachments}}
+      <a href="{{url}}"  class="history-document-download">Download</a>
+    {{/each}}
+  </div>
+</td>
+
+<td><a href="#"
+   data-status-details-role="HiringManager"
+   data-item-id="{{Id}}">
+  {{HiringManagerStatus}}
+</a></td>
+<td><a href="#" data-status-details-role="Evaluator" data-item-id="{{Id}}">{{EvaluatorStatus}}</a></td>
+<td><a href="#" data-status-details-role="Approver" data-item-id="{{Id}}">{{ApproverStatus}}</a></td>
+
+<td>
+  <div class="dynamic-crud-actions-wrapper">
+    <button
+      type="button"
+      class="dynamic-crud-actions-trigger"
+      data-item-id="{{Id}}"
+      aria-haspopup="menu"
+      aria-expanded="false"
+    >
+      <img src="../../../../Assets/DubaiHealth/images/Cases-Actions.svg" alt="Actions" />
+    </button>
+
+    <div class="dynamic-crud-actions-menu" role="menu">
+      <button class="dynamic-crud-actions-item" type="button" data-applicant-update-status data-item-id="{{Id}}" role="menuitem">
+        Update Status
+      </button>
+      <button class="dynamic-crud-actions-item" type="button" data-applicant-history data-item-id="{{Id}}" role="menuitem">
+        History
+      </button>
+    </div>
+  </div>
+</td>

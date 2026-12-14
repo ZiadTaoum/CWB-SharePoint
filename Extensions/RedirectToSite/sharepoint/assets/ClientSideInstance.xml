@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <ClientSideComponentInstance
+        Title="RedirectToSite"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ComponentId="545fd9ec-78d7-4e38-836a-3770884e11af"
+        Properties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </ClientSideComponentInstance>
+</Elements>

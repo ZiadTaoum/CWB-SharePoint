@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "18.18.0",
+    "sdksVersions": {},
+    "version": "1.21.1",
+    "libraryName": "announcements",
+    "libraryId": "0b532dd5-1fae-407e-99d0-e46c06582fbb",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "announcements",
+    "solutionShortDescription": "announcements description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}

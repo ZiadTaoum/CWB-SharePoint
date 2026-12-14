@@ -1,0 +1,65 @@
+<div class="stay-connected">
+    <!-- Section Header -->
+    <div class="section-header">
+        <div class="header-titles">
+            <div class="section-title">
+                <h1 class="section-title-1 hide-ar">HR Department</h1>
+                <h1 class="section-title-1 hide-en">قسم الموارد البشرية</h1>
+                <svg width="72" height="2" viewBox="0 0 72 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect y="0.25" width="72" height="1.5" rx="0.75" fill="#0A233C" />
+                </svg>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="section-title-2 hide-ar ">Stay Connected</p>
+                <p class="section-title-2 hide-en ">ابق على اتصال</p>
+            </div>
+        </div>
+
+        <div class="view-all-section">
+            <a href="../../english/SitePages/AllHrDepatrments.aspx"
+                class="view-all-btn d-flex align-items-center hide-ar">
+                View All <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="" />
+            </a>
+            <a href="../../arabic/SitePages/AllHrDepatrments.aspx"
+                class="view-all-btn d-flex align-items-center hide-en">
+                عرض الكل <img src="../../Assets/DubaiHealth/images/white-arrow.svg" alt="" />
+            </a>
+        </div>
+    </div>
+
+    <!-- Items List -->
+    <div class="stayConnected-items row">
+        <!-- START LOOP: StayConnected Items -->
+        {{items}}
+        <!-- END LOOP -->
+    </div>
+    <!------- english items +++---------->
+
+    <!------- Arabic items---------->
+    <div class="col-lg-2 col-md-4 col-12">
+        <div class="stayConnected-card w-100 ">
+
+            <div class="stayConnected-img">
+                <img src="{{Image}}" alt="{{Title}}" />
+            </div>
+
+            <div class="stayConnected-body">
+                <div class="stayConnected-title hide-ar">{{Title}}</div>
+                <div class="stayConnected-description hide-ar">{{Description}}</div>
+
+                <div class="stayConnected-title hide-en">{{ArabicTitle}}</div>
+                <div class="stayConnected-description hide-en">{{ArabicDescription}}</div>
+                <div class="stayConnected-email">
+                    <img src="../../Assets/DubaiHealth/images/StayConnectedEmail.svg" alt="email" />
+                    {{Email}}
+                </div>
+
+                <div class="stayConnected-phone">
+                    <img src="../../Assets/DubaiHealth/images/StayConnectedPhone.svg" alt="phone" />
+                    {{Phone}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

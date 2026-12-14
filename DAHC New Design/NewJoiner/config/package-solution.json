@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "new-joiner-client-side-solution",
+    "id": "b64860b5-579d-4e92-afe8-9a19e01e7b01",
+    "version": "1.0.0.52",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "new-joiner description"
+      },
+      "longDescription": {
+        "default": "new-joiner description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "new-joiner Feature",
+        "description": "The feature that activates elements of the new-joiner solution.",
+        "id": "f2252374-e983-4b3c-8a40-9943be57f36c",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/new-joiner.sppkg"
+  }
+}
