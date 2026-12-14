@@ -2,6 +2,7 @@ import * as React from "react";
 import { SPFI } from "@pnp/sp";
 import DOMPurify from "dompurify";
 import styles from "./DocumentReader.module.scss";
+import { Collection, Policy, PolicyHubData } from "./PolicyHubData";
 
 interface ReaderProps {
   sp: SPFI;
@@ -312,11 +313,119 @@ function arrangeWordSections(fragment: DocumentFragment): HTMLDivElement {
   }
   return container;
 }
+
+async function convertWord(bytes: ArrayBuffer, legacyLayout: boolean): Promise<Extract<Preview, { kind: "word" }>> {
+  const mammoth = await import(/* webpackChunkName: "policy-word-preview" */ "mammoth/mammoth.browser");
+  const styleMap = ["TOC Heading", ...Array.from({ length: 9 }, (_, index) => "TOC " + (index + 1))]
+    .map(name => "p[style-name='" + name + "'] => p.policy-word-toc:fresh");
+  const result = await mammoth.convertToHtml({ arrayBuffer: bytes }, legacyLayout ? { styleMap } : undefined);
+  const fragment = DOMPurify.sanitize(result.value, { USE_PROFILES: { html: true }, ALLOW_DATA_ATTR: false, RETURN_DOM_FRAGMENT: true });
+  if (!fragment) throw new Error("Could not sanitize document content.");
+  if (legacyLayout) removeWordContents(fragment);
+  const sections = Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6")).map((heading, target) => {
+    heading.setAttribute("data-document-section", String(target));
+    heading.setAttribute("tabindex", "-1");
+    return { label: heading.textContent?.trim() || "Section " + (target + 1), target };
+  });
+  const purpose = legacyLayout ? moveDocumentPurpose(fragment, sections) : "";
+  styleDocumentControlTables(fragment);
+  const container = legacyLayout ? arrangeWordSections(fragment) : document.createElement("div");
+  if (!legacyLayout) container.appendChild(fragment);
+  return { kind: "word", html: container.innerHTML, purpose, sections };
+}
+
+function WordContent({ word }: { word: Extract<Preview, { kind: "word" }> }): React.ReactElement {
+  const content = React.useRef<HTMLDivElement>(null);
+  return <div ref={content} className={styles.main}>
+    {word.sections.length > 0 && <Navigation sections={word.sections} select={target => {
+      const heading = content.current?.querySelector<HTMLElement>(`[data-document-section="${target}"]`);
+      const section = heading?.closest("details");
+      if (section) section.open = true;
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start" });
+    }} />}
+    <article dangerouslySetInnerHTML={{ __html: word.html }} />
+  </div>;
+}
+
+export function ControlledDocument({ sp, data, policy, collection, related }: {
+  sp: SPFI; data: PolicyHubData; policy: Policy; collection?: Collection; related: Policy[];
+}): React.ReactElement {
+  const [preview, setPreview] = React.useState<Preview>();
+  const [changed, setChanged] = React.useState(false);
+  React.useEffect(() => {
+    if (!policy.operative) return;
+    let current = true;
+    setPreview(undefined);
+    setChanged(false);
+    const file = filePath(policy.file, data.webUrl);
+    const load = async (): Promise<Preview> => {
+      if (!file || !policy.itemVersion) return { kind: "unavailable" };
+      const isWord = /\.docx$/i.test(file);
+      const slides = /\.pptx$/i.test(file);
+      const rendition = filePath(policy.rendition, data.webUrl);
+      const source = /\.pdf$/i.test(file) ? file : rendition && /\.pdf$/i.test(rendition) ? rendition : undefined;
+      let result: Preview = { kind: "unavailable" };
+      if (source) result = { kind: "pdf", data: await sp.web.getFileByServerRelativePath(source).getBuffer(), slides };
+      else if (isWord && policy.wordVerified) result = await convertWord(await sp.web.getFileByServerRelativePath(file).getBuffer(), false);
+      if (result.kind === "unavailable") return result;
+      const latest = await data.getPolicy(policy.id).catch(() => undefined);
+      if (!latest || latest.itemVersion !== policy.itemVersion || latest.file !== policy.file || latest.rendition !== policy.rendition) {
+        if (current) setChanged(true);
+        return { kind: "unavailable" };
+      }
+      return result;
+    };
+    load().then(result => { if (current) setPreview(result); }, () => { if (current) setPreview({ kind: "unavailable" }); });
+    return () => { current = false; };
+  }, [sp, data, policy]);
+
+  if (changed) return <p role="alert">This document changed while loading. <a href={data.page("reader", { itemId: policy.id })}>Reload the policy</a></p>;
+  const metadata: [string, string][] = [...policy.metadata];
+  if (collection) metadata.push(["Collection", collection.name]);
+  return <div className={styles.reader + " " + styles.wrap + " cwb-hub-reader"}>
+    <header className={styles.hero + " cwb-hub-reader-banner"}>
+      <nav className={styles.crumb} aria-label="Breadcrumb">
+        <a href={data.page("home")}>Policy Hub</a>{" › "}
+        {collection && <><a href={data.page("collection", { collectionId: collection.id })}>{collection.name}</a>{" › "}</>}
+        <span aria-current="page">{policy.name}</span>
+      </nav>
+      <h1>{policy.name}</h1>
+      {policy.summary && <p>{new DOMParser().parseFromString(policy.summary, "text/html").body.textContent}</p>}
+      <div className={styles.badges}>
+        {[policy.code, policy.category, policy.version && "Version " + policy.version, policy.status]
+          .filter(Boolean).map((value, index) => <span key={index}>{value}</span>)}
+      </div>
+      {!policy.operative && <p>Document under review. Use the SharePoint source to inspect the version you have access to.</p>}
+    </header>
+    <div className={styles.z1}>
+      <section className={styles.card}>
+        <h2>Policy details</h2>
+        <dl className={styles.grid}>{metadata.map(([label, value]) => <div key={label} className={styles.kv}>
+          <dt className={styles.k}>{label}</dt><dd className={styles.v}>{value}</dd>
+        </div>)}</dl>
+      </section>
+      <nav className={styles.qlw} aria-label="Quick links">
+        <h2>Quick links</h2>
+        {[...(policy.operative ? policy.actions : []), ["Open original in SharePoint", policy.file]].map(([label, href]) =>
+          <a key={label} className={styles.ql} href={href}>{label}</a>)}
+      </nav>
+    </div>
+    {policy.operative && !preview && <p role="status">Loading document preview…</p>}
+    {preview?.kind === "word" && <WordContent word={preview} />}
+    {preview?.kind === "pdf" && <PdfPreview key={policy.itemVersion} data={preview.data} slides={preview.slides} />}
+    {preview?.kind === "unavailable" && <p>Open the approved <a href={policy.file}>original in SharePoint</a> to read this document.</p>}
+    {related.length > 0 && <section><h2>Related documents</h2><ul>{related.map(item =>
+      <li key={item.id}><a data-interception="off" href={data.page("reader", { itemId: item.id })}>{item.code} {item.name}</a></li>)}</ul></section>}
+    <footer className={styles.foot}>{[policy.code, policy.version && "Version " + policy.version, policy.status,
+      policy.metadata.find(([label]) => label === "Classification")?.[1]].filter(Boolean).join(" | ")}</footer>
+  </div>;
+}
+
 export default function DocumentReader(props: ReaderProps): React.ReactElement {
   const { sp, webUrl, library, statusField, renditionField, queryParameter, collectionsHome, collectionField, homeUrl, allPoliciesUrl } = props;
   const [itemId, setItemId] = React.useState(() => readItemId(queryParameter));
   const [state, setState] = React.useState<{ items?: LibraryItem[]; item?: LibraryItem; preview?: Preview; error?: string; resolvedCollectionField?: string }>({});
-  const content = React.useRef<HTMLDivElement>(null);
   const [routeCollection, setRouteCollection] = React.useState(readCollection);
   const collection = collectionsHome ? "" : routeCollection;
 
@@ -376,25 +485,7 @@ export default function DocumentReader(props: ReaderProps): React.ReactElement {
       let preview: Preview;
       try {
         if (/\.docx$/i.test(source)) {
-          const [mammoth, bytes] = await Promise.all([
-            import("mammoth/mammoth.browser"),
-            sp.web.getFileByServerRelativePath(source).getBuffer()
-          ]);
-          const styleMap = ["TOC Heading", ...Array.from({ length: 9 }, (_, index) => "TOC " + (index + 1))]
-            .map(name => "p[style-name='" + name + "'] => p.policy-word-toc:fresh");
-          const result = await mammoth.convertToHtml({ arrayBuffer: bytes }, { styleMap });
-          const fragment = DOMPurify.sanitize(result.value, { USE_PROFILES: { html: true }, ALLOW_DATA_ATTR: false, RETURN_DOM_FRAGMENT: true });
-          if (!fragment) throw new Error('Could not sanitize document content.');
-          removeWordContents(fragment);
-          const sections = Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6")).map((heading, target) => {
-            heading.setAttribute("data-document-section", String(target));
-            heading.setAttribute("tabindex", "-1");
-            return { label: heading.textContent?.trim() || "Section " + (target + 1), target };
-          });
-          const purpose = moveDocumentPurpose(fragment, sections);
-          styleDocumentControlTables(fragment);
-          const container = arrangeWordSections(fragment);
-          preview = { kind: "word", html: container.innerHTML, purpose, sections };
+          preview = await convertWord(await sp.web.getFileByServerRelativePath(source).getBuffer(), true);
         } else {
           const slides = /\.pptx$/i.test(source);
           const rendition = slides ? (await selectedItem.select(renditionField)())[renditionField] : undefined;
@@ -441,7 +532,7 @@ export default function DocumentReader(props: ReaderProps): React.ReactElement {
     const name = collectionName(row);
     if (name) groups.set(name, (groups.get(name) || 0) + 1);
   }
-  return <div ref={content} className={styles.reader + " " + styles.wrap}>
+  return <div className={styles.reader + " " + styles.wrap}>
     {itemId && !collectionsHome && <button className={styles.backLink} type="button" onClick={backToListing}>‹ All policies</button>}
     {error && <p role="alert">{error}</p>}
     {!error && !item && !items && <p role="status">Loading documents…</p>}
@@ -474,16 +565,7 @@ export default function DocumentReader(props: ReaderProps): React.ReactElement {
     </>}
     {item && <>
       <PolicyBanner item={item} statusField={statusField} homeUrl={homeUrl} allPoliciesUrl={allPoliciesUrl} collection={selectedCollection} purpose={word?.purpose} />
-      {word && <div className={styles.main}>
-        {word.sections.length > 0 && <Navigation sections={word.sections} select={target => {
-          const heading = content.current?.querySelector<HTMLElement>(`[data-document-section="${target}"]`);
-          const section = heading?.closest('details');
-          if (section) section.open = true;
-          heading?.focus({ preventScroll: true });
-          heading?.scrollIntoView({ block: "start" });
-        }} />}
-        <article dangerouslySetInnerHTML={{ __html: word.html }} />
-      </div>}
+      {word && <WordContent word={word} />}
       {preview?.kind === "pdf" && <PdfPreview data={preview.data} slides={preview.slides} />}
       {preview?.kind === "unavailable" && <p>Preview unavailable. <a href={item.FileRef} target="_blank" rel="noopener noreferrer">Open original in SharePoint</a></p>}
       <footer className={styles.foot}>
@@ -517,7 +599,7 @@ function PdfPreview({ data, slides }: { data: ArrayBuffer; slides: boolean }): R
     let current = true;
     let task: import("pdfjs-dist").PDFDocumentLoadingTask | undefined;
     const load = async (): Promise<void> => {
-      const engine = await import("pdfjs-dist/legacy/build/pdf.mjs");
+      const engine = await import(/* webpackChunkName: "policy-pdf-preview" */ "pdfjs-dist/legacy/build/pdf.mjs");
       if (!current) return;
       engine.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).href;
       task = engine.getDocument({ data: data.slice(0), isEvalSupported: false });

@@ -1,5 +1,56 @@
 # dynamic-listing
 
+## Policy Hub setup
+
+Build Dynamic Listing and `Extensions/SideNav` from their respective solution folders with the Node version declared in each project's `package.json`.
+
+```powershell
+npx gulp bundle --ship
+npx gulp package-solution --ship
+```
+
+These projects currently report pre-existing lint findings during the shipping bundle. Before running package-solution, verify that TypeScript and Webpack finished and that the bundle has no compilation errors.
+
+Install `dynamic-listing.sppkg` and `side-nav.sppkg` for the Hub. Under **Site Contents**, use an `ExtensionCSS` document library for the three files below. Give Hub readers read access and give configuration and stylesheet editing access to the Hub maintainers.
+
+| Source asset | Purpose |
+|---|---|
+| `sharepoint/assets/policy-hub.json` | Shared lists, field mappings, page URLs, and integration settings |
+| `sharepoint/assets/policy-hub-pages.css` | Shared Montserrat, brand styles and responsive page layouts. Update this asset in SharePoint for visual changes. |
+| `Extensions/SideNav/sharepoint/assets/policy-hub-sidenav.html` | Shared left rail. Preserve both `data-policy-slot` elements. |
+
+Register the existing SideNav application customizer on the Hub web with `policyHub: true`. Both packages use `ExtensionCSS/policy-hub.json` by default. If the configuration file lives elsewhere on the same web, set **Site-relative configuration file** on the web part instances and `policyConfigPath` on SideNav. If the left-rail HTML moves, set `policyTemplatePath` on SideNav. HeaderFooter is independent of these steps.
+
+### Wire the pages
+
+Use the page URLs in the shared JSON or edit those URLs to match the actual site. Add the same **Dynamic Listing** web part and set **Policy Hub page mode** on each page.
+
+| Page | Mode and settings |
+|---|---|
+| Home | **Home**. Leave the heading and description overrides blank to use the mockup copy. Choose five, six or seven recent items. Set `homeDocumentControl` in the shared JSON for the page ownership note. Keep the site's inherited header and footer. |
+| All Policies | **All Policies**. Keep the existing administrative library view available to authorised users. A legacy directory reader's `?document-…=<ID>` links continue to open operative policies through this mode. |
+| Collection | **Collection landing page**. Use one page. Each live collection is linked as `Collection.aspx?collectionId=<SharePoint item ID>`. |
+| Policy | **Individual policy**. Links use `Policy.aspx?itemId=<Policies library item ID>`. |
+| About | Use native Text for purpose, iManage authority, organisation, approval and change, ownership and contacts, classification and sharing, and the document control note. Add **About definitions** twice. Choose **Document type** in the first instance and **Document status** in the second. Verify the definitions against CWB-CMS-DOC-001 and keep the library choice columns for both concepts. Add Jarvis text when its controls are operational. |
+| Policy Q&A | **Policy Q&A**. Point Viva Engage, Jarvis, policy-owner contact and Speak-Up to their actual destinations in `links`. |
+| Alignment | **Standards alignment**. Open through the collection's generated link or bookmark `ISOAlignment.aspx?collectionId=<SharePoint item ID>`. Set the collection's Standard to the matching Standard Clauses value. |
+
+### Verify the list schema and access
+
+- The web part discovers common display names and supports internal-name overrides. For example, `"fields": {"policies": {"code": "DocumentCode", "collection": "PolicyCollectionLookup"}}`. See [PolicyHubData.ts](src/webparts/dynamicListing/components/PolicyHubData.ts) for the field keys and aliases. An explicit mapping takes precedence.
+- If Home reports **Map the collections.status column**, open **Collections → List settings → Columns**. Open the column that stores **Live** and **Coming soon** and copy the internal name from `Field=` in the URL. In the site's existing `policy-hub.json`, set `fields.collections.status` to that name. For example, use `"fields": {"collections": {"status": "CollectionStatus"}}` if the internal name is `CollectionStatus`. If the list has no such column, add a **Status** choice column with **Live** and **Coming soon**, then populate it. Save or publish the site file and refresh Home. Both Home and SideNav read this mapping from the same file.
+- Home sorts live collections first. Use the optional **Display Order** number column on Collections to control the sequence within each status. If omitted, Home and its navigation use the list item IDs. Collection counts reflect the operative documents the current visitor can read.
+- Keep Policies, Collection Groups and Policy Q&A linked to the Collections list using lookups. Group on Policies must look up Collection Groups. Standard Clauses on Policies and Related Policies on Q&A are multi-lookup columns targeting Standard Clauses and Policies respectively. Parent Clause is a self-lookup on Standard Clauses. Set Collections to **Live** or **Coming soon**, and populate Display Order and Order in Group. Keep Policy Category, Governance Level, Document Type and Approval Authority distinct.
+- For large lists, verify threshold behavior against production-sized data. Index the source fields used for filters, including policy Status and Collection, group Collection, Answer Status and Standard.
+- Use library draft visibility, content approval where applicable, and item or library permissions to enforce access and Classification. Configure alignment page permissions and set `reviewerGroup` to the site's SharePoint group of authorised Compliance and audit reviewers. The web part also checks membership for alignment and non-operative policy review routes. Reviewers need the appropriate library permissions.
+- Put document actions in their mapped columns. In `integrations`, enable Jarvis, acknowledgements and CWB Academy when operational. Acknowledgement links also require the document flag. The Individual Policy Jarvis link requires separate AI Grounding approval. The shared My obligations links come from `links.acknowledgements` and `links.academy`.
+- The reader uses an approved PDF source directly. For Word inline rendering, confirm headings, numbering, tables and annexes, then enter the target SharePoint file version in **Verified Word Preview Version** before publishing it. For an approved PDF rendition, populate **PDF Rendition** and **PDF Rendition Version** with the same target SharePoint file version. Until a matching rendition or verified preview is available, use the approved SharePoint original.
+- On Q&A, use a plain-text **Reviewed Policy Versions** field with a JSON object mapping related Policies item IDs to business versions, such as `{"17":"1.0","25":"2.1"}`. Populate it with Answer Owner and Last Reviewed as part of approval. Authorised reviewers with page edit access see **Answers needing review** and can open the source records. After review, record the updated snapshot and re-approve the answer through the existing approval process.
+- Publication cutoffs use SharePoint's regional time zone. For date display, optionally set `timeZone` to the matching browser IANA name, such as `Europe/London` for a site configured for UK time.
+- The CWB Hub site is configured for Abu Dhabi and Muscat, so the supplied JSON uses `Asia/Dubai`. It also maps the policy's business Version column explicitly, because the Policies library exposes both that column and SharePoint's file version with the display name **Version**.
+- Before publishing Home, open every destination URL in the shared JSON. An existing page must have the expected Policy Hub mode to consume `?q=`, `?collectionId=`, or `?itemId=`. If a URL returns 404, create and configure that destination or point the setting at an existing page with the matching mode.
+- Before publication, verify access as both an employee and a reviewer. Cover a policy effective today, a future-effective policy, a superseded direct link, a policy with multiple related records, and a clause requiring supporting evidence.
+
 ## Summary
 
 Short summary on functionality and used technologies.

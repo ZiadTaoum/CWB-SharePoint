@@ -1,0 +1,38 @@
+{
+  "stylesheet": "ExtensionCSS/policy-hub-pages.css",
+  "timeZone": "Asia/Dubai",
+  "homeDocumentControl": "Owned by the Group Compliance Function | Maintained under CWB-CMS-DOC-001 | Internal / Confidential | Final records held in iManage",
+  "lists": {
+    "policies": "Policies",
+    "collections": "Collections",
+    "groups": "Collection Groups",
+    "definitions": "Policy Hub Definitions",
+    "questions": "Policy Q&A",
+    "clauses": "Standard Clauses"
+  },
+  "fields": {
+    "policies": {
+      "version": "Version"
+    },
+    "collections": {
+      "status": "CollectionStatus"
+    }
+  },
+  "pages": {
+    "home": "SitePages/Home.aspx",
+    "directory": "SitePages/AllPolicies.aspx",
+    "collection": "SitePages/Collection.aspx",
+    "reader": "SitePages/Policy.aspx",
+    "definitions": "SitePages/About.aspx",
+    "questions": "SitePages/PolicyQA.aspx",
+    "alignment": "SitePages/ISOAlignment.aspx",
+    "change": "SitePages/RequestAChange.aspx"
+  },
+  "reviewerGroup": "",
+  "links": {},
+  "integrations": {
+    "jarvis": false,
+    "acknowledgements": false,
+    "academy": false
+  }
+}

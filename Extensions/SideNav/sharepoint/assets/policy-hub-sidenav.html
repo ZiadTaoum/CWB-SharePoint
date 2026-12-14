@@ -1,12 +1,13 @@
 ﻿<nav aria-label="Policy Hub">
   <h2>Policy Hub</h2>
-  <a href="SitePages/Home.aspx">Home</a>
-  <a href="SitePages/AllPolicies.aspx">All Policies</a>
+  <a data-policy-page="home" href="SitePages/Home.aspx">Home</a>
+  <a data-policy-page="directory" href="SitePages/AllPolicies.aspx">All Policies</a>
   <details>
     <summary>Collections</summary>
     <div data-policy-slot="collections"></div>
   </details>
   <div data-policy-slot="current-collection"></div>
-  <a href="SitePages/About.aspx">About</a>
-  <a href="SitePages/RequestAChange.aspx">Request a Change</a>
+  <a data-policy-page="questions" href="SitePages/PolicyQA.aspx">Policy Q&amp;A</a>
+  <a data-policy-page="definitions" href="SitePages/About.aspx">About</a>
+  <a data-policy-page="change" href="SitePages/RequestAChange.aspx">Request a Change</a>
 </nav>

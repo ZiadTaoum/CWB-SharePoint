@@ -1,4 +1,5 @@
 import { BaseClientSideWebPart } from "@microsoft/sp-webpart-base";
+import { DisplayMode } from "@microsoft/sp-core-library";
 import {
   IPropertyPaneConfiguration,
   PropertyPaneDropdown,
@@ -13,11 +14,18 @@ import * as React from "react";
 import DynamicListing from "./components/DynamicListing";
 import { IDynamicListingProps } from "./components/IDynamicListingProps";
 import DocumentReader from "./components/DocumentReader";
+import PolicyHub from "./components/PolicyHub";
+import { HubMode } from "./components/PolicyHubData";
 import { SPFI } from "@pnp/sp";
 import { getSP } from "./pnpjsConfig";
 import { PropertyFieldMultiSelect } from "@pnp/spfx-property-controls";
 
 export interface IDynamicListingWebPartProps extends IDynamicListingProps {
+  policyHubMode?: HubMode | "";
+  policyHubConfigPath?: string;
+  policyDefinitionCategory?: string;
+  policyStandard?: string;
+  policyRecentLimit?: string;
   documentReader?: boolean;
   policyCollectionsHome?: boolean;
   policyCollectionField?: string;
@@ -366,10 +374,30 @@ export default class DynamicListingWebPart extends BaseClientSideWebPart<IDynami
     return this._readerSp;
   }
 
-  /** Render React component */
   public render(): void {
+    ReactDom.render(this.createWebPartElement(), this.domElement);
+  }
+
+  private createWebPartElement(): React.ReactElement {
+    if (this.properties.policyHubMode) {
+      const limit = Number(this.properties.policyRecentLimit);
+      return React.createElement(PolicyHub, {
+        key: this.properties.policyHubMode + (this.properties.policyHubConfigPath || ""),
+        sp: this.readerSp,
+        webUrl: this.context.pageContext.web.absoluteUrl,
+        mode: this.properties.policyHubMode,
+        configPath: this.properties.policyHubConfigPath || "",
+        heading: this.properties.webPartTitle,
+        description: this.properties.webPartSubTitle,
+        definitionCategory: this.properties.policyDefinitionCategory || "Document type",
+        standard: this.properties.policyStandard?.trim() || "ISO 37301:2021",
+        recentLimit: [5, 6, 7].includes(limit) ? limit : 7,
+        editing: this.displayMode === DisplayMode.Edit,
+        legacyParameter: "document-" + this.instanceId
+      });
+    }
     if (this.properties.documentReader) {
-      ReactDom.render(React.createElement(DocumentReader, {
+      return React.createElement(DocumentReader, {
         key: JSON.stringify([this.properties.documentLibrary, this.properties.documentStatusField, this.properties.documentRenditionField]),
         sp: this.readerSp,
         webUrl: this.context.pageContext.web.absoluteUrl,
@@ -381,10 +409,9 @@ export default class DynamicListingWebPart extends BaseClientSideWebPart<IDynami
         collectionField: this.properties.policyCollectionField?.trim() || "",
         homeUrl: this.properties.policyHomeUrl || this.context.pageContext.web.absoluteUrl,
         allPoliciesUrl: this.properties.allPoliciesUrl || this.context.pageContext.web.absoluteUrl + "/SitePages/AllPolicies.aspx"
-      }), this.domElement);
-      return;
+      });
     }
-    const element: React.ReactElement<IDynamicListingProps> = React.createElement(
+    return React.createElement(
       DynamicListing,
       {
         ...this.properties,
@@ -392,7 +419,6 @@ export default class DynamicListingWebPart extends BaseClientSideWebPart<IDynami
         sp: this._sp
       }
     );
-    ReactDom.render(element, this.domElement);
   }
 
   protected onDispose(): void {
@@ -406,6 +432,11 @@ export default class DynamicListingWebPart extends BaseClientSideWebPart<IDynami
   /** Handle property changes */
   protected async onPropertyPaneFieldChanged(propertyPath: string, oldValue: any, newValue: any): Promise<void> {
     try {
+      if (propertyPath === "policyHubMode" && newValue !== oldValue) {
+        this.properties.policyHubMode = newValue;
+        this.context.propertyPane.refresh();
+        return;
+      }
       if (propertyPath === "siteRoot" && newValue !== oldValue) {
         this._sp = getSP(this.context, newValue);
         await this.loadLists();
@@ -574,10 +605,45 @@ export default class DynamicListingWebPart extends BaseClientSideWebPart<IDynami
   }
 
   protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
+    const mode = this.properties.policyHubMode;
+    const policyMode = PropertyPaneDropdown("policyHubMode", {
+      label: "Policy Hub page mode",
+      selectedKey: mode || "",
+      options: [
+        { key: "", text: "Standard Dynamic Listing settings" },
+        { key: "home", text: "Home" }, { key: "directory", text: "All Policies" },
+        { key: "collection", text: "Collection landing page" }, { key: "reader", text: "Individual policy" },
+        { key: "definitions", text: "About definitions" }, { key: "questions", text: "Policy Q&A" },
+        { key: "alignment", text: "Standards alignment" }
+      ]
+    });
+    if (mode) {
+      return { pages: [{ groups: [{ groupName: "Policy Hub", groupFields: [
+        policyMode,
+        PropertyPaneTextField("policyHubConfigPath", { label: "Site-relative configuration file", placeholder: "ExtensionCSS/policy-hub.json" }),
+        ...(mode !== "collection" && mode !== "reader" ? [
+          PropertyPaneTextField("webPartTitle", { label: "Title override" }),
+          ...(mode !== "definitions" ? [PropertyPaneTextField("webPartSubTitle", { label: "Description override" })] : [])
+        ] : []),
+        ...(mode === "home" ? [PropertyPaneDropdown("policyRecentLimit", {
+          label: "Recently effective documents",
+          selectedKey: this.properties.policyRecentLimit || "7",
+          options: ["5", "6", "7"].map(value => ({ key: value, text: value }))
+        })] : []),
+        ...(mode === "definitions" ? [PropertyPaneDropdown("policyDefinitionCategory", {
+          label: "Definition category",
+          selectedKey: this.properties.policyDefinitionCategory || "Document type",
+          options: ["Document type", "Document status"].map(value => ({ key: value, text: value }))
+        })] : []),
+        ...(mode === "alignment" ? [PropertyPaneTextField("policyStandard", {
+          label: "Default standard", placeholder: "ISO 37301:2021"
+        })] : [])
+      ] }] }] };
+    }
     const readerToggle = PropertyPaneToggle("documentReader", { label: "Document library reader" });
     if (this.properties.documentReader) {
       return { pages: [{ groups: [{ groupName: "Document reader", groupFields: [
-        readerToggle,
+        policyMode, readerToggle,
         PropertyPaneDropdown("documentLibrary", { label: "Document library", options: this._documentLibraries }),
         PropertyPaneTextField("documentStatusField", { label: "Status column internal name", placeholder: "Status" }),
         PropertyPaneToggle("policyCollectionsHome", { label: "Collections home" }),
@@ -596,7 +662,7 @@ export default class DynamicListingWebPart extends BaseClientSideWebPart<IDynami
               {
                 groupName: "Section config",
                 groupFields: [
-                  readerToggle,
+                  policyMode, readerToggle,
                   PropertyPaneToggle("customHeader", { label: 'Custom Webpart Header?', checked: false }),
                   ...(this.properties.customHeader ?
                     [PropertyPaneTextField("headerTemplate", { label: "Header HTML Template", multiline: true, resizable: true })]
