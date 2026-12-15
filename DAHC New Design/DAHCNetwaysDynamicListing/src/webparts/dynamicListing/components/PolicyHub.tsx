@@ -103,19 +103,21 @@ function Links({ title, links }: { title: string; links: Array<[string, string |
   </ul></section> : <></>;
 }
 
-function HomeSupportCard({ title, description, label, href, speakUp }: {
-  title: string; description: string; label: string; href: string; speakUp?: boolean;
+function SupportCard({ title, description, label, href, speakUp }: {
+  title: string; description: string; label?: string; href: string; speakUp?: boolean;
 }): React.ReactElement {
   return <li className={speakUp ? "cwb-hub-speak-up" : undefined}>
     <a className="cwb-hub-tile-link" href={href}>
       <h3>{title}</h3>
       <p>{description}</p>
-      <span className="cwb-hub-home-cta">{label} <span aria-hidden="true">›</span></span>
+      {label && <span className="cwb-hub-home-cta">{label} <span aria-hidden="true">›</span></span>}
     </a>
   </li>;
 }
 
-function Help({ data, mode }: { data: PolicyHubData; mode: "home" | "collection" | "questions" }): React.ReactElement {
+function Help({ data, mode, alignment }: {
+  data: PolicyHubData; mode: "home" | "collection" | "questions"; alignment?: { title: string; href: string };
+}): React.ReactElement {
   const { links, integrations } = data.config;
   const jarvis = integrations?.jarvis ? data.link(links?.jarvis) : undefined;
   const qa = data.page("questions");
@@ -123,9 +125,9 @@ function Help({ data, mode }: { data: PolicyHubData; mode: "home" | "collection"
     <Links title="Didn't find your answer?" links={[["Viva Engage", data.link(links?.viva)], ["Ask Jarvis", jarvis], ["Contact the relevant policy owner", data.link(links?.owner)]]} />
     <Links title="Report a concern" links={[["Speak-Up", data.link(links?.speakUp)]]} />
   </>;
+  const viva = data.link(links?.viva);
+  const speakUp = data.link(links?.speakUp);
   if (mode === "home") {
-    const viva = data.link(links?.viva);
-    const speakUp = data.link(links?.speakUp);
     return <section className="cwb-hub-home-support">
       <h2>Questions and concerns</h2>
       <ul className="cwb-hub-grid cwb-hub-home-grid">
@@ -137,16 +139,28 @@ function Help({ data, mode }: { data: PolicyHubData; mode: "home" | "collection"
             {viva && <a href={viva}>Viva Engage <span aria-hidden="true">›</span></a>}
           </div>
         </li>
-        {jarvis && <HomeSupportCard title="Need a quick answer?" description="Ask Jarvis about policies approved for AI grounding." label="Ask Jarvis" href={jarvis} />}
-        {speakUp && <HomeSupportCard title="Think something’s wrong?" description="Raise it through Speak-Up. You can report confidentially, and CWB does not tolerate retaliation for concerns raised in good faith." label="Speak-Up" href={speakUp} speakUp />}
-        <HomeSupportCard title="Think a policy needs changing?" description="Submit a change request and the policy owner will review it." label="Request a change" href={data.page("change")} />
+        {jarvis && <SupportCard title="Need a quick answer?" description="Ask Jarvis. It answers from approved policies only." label="Ask Jarvis" href={jarvis} />}
+        {speakUp && <SupportCard title="Think something’s wrong?" description="Raise it through Speak-Up. You can report confidentially, and CWB does not tolerate retaliation for concerns raised in good faith." label="Speak-Up" href={speakUp} speakUp />}
+        <SupportCard title="Think a policy needs changing?" description="Submit a change request and the policy owner will review it." label="Request a change" href={data.page("change")} />
       </ul>
     </section>;
   }
-  return <Links title="Need help with this collection?" links={[
-    ["Policy Q&A", qa], ["Viva Engage", data.link(links?.viva)],
-    ["Speak-Up", data.link(links?.speakUp)], ["Request a Change", data.page("change")]
-  ]} />;
+  return <section className="cwb-hub-collection-support">
+    <h2>Need help with this collection?</h2>
+    <ul className="cwb-hub-grid cwb-hub-collection-support-grid">
+      <li>
+        <h3>Have a question?</h3>
+        <p>Common questions are answered in the Compliance Q&amp;A{viva ? ", or ask in the Compliance & Governance community." : "."}</p>
+        <div className="cwb-hub-support-links">
+          <a href={qa}>Compliance Q&amp;A <span aria-hidden="true">›</span></a>
+          {viva && <a href={viva}>Viva Engage <span aria-hidden="true">›</span></a>}
+        </div>
+      </li>
+      {speakUp && <SupportCard title="Speak-Up" description="Raise a concern confidentially" href={speakUp} speakUp />}
+      <SupportCard title="Request a change" description="Suggest an update to a document in this collection" href={data.page("change")} />
+      {alignment && <SupportCard title={alignment.title} description="For auditors and reviewers" href={alignment.href} />}
+    </ul>
+  </section>;
 }
 
 function DirectoryFooter({ data }: { data: PolicyHubData }): React.ReactElement {
@@ -187,15 +201,18 @@ function collectionOptions(collections: Collection[]): Array<[string, string]> {
 
 function CollectionPolicyCards({ data, items }: { data: PolicyHubData; items: Policy[] }): React.ReactElement {
   if (!items.length) return <p>No matching policies.</p>;
-  return <ul className="cwb-hub-grid">
+  return <ul className="cwb-hub-grid cwb-hub-collection-cards">
     {items.map(item => <li key={item.id}>
-      <h3><a href={data.page("reader", { itemId: item.id })}>{item.name}</a></h3>
-      {item.summary && <p>{plainText(item.summary)}</p>}
-      <dl>
-        {([["Policy ID", item.code], ["Policy category", item.category], ["Version", item.version],
-          ["Review date", item.review], ["Status", item.status]]).filter(([, value]) => value).map(([label, value]) =>
-          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-      </dl>
+      <a className="cwb-hub-collection-card" href={data.page("reader", { itemId: item.id })}>
+        <span className="cwb-hub-home-status">{item.status}</span>
+        <h3>{item.name}</h3>
+        {item.summary && <p>{plainText(item.summary)}</p>}
+        <div className="cwb-hub-collection-meta">
+          <span>{item.code}</span><span>{item.category}</span><span>{item.version}</span>
+          {item.review && <span>Review <time dateTime={item.review}>{new Date(item.review).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}</time></span>}
+        </div>
+        <span className="cwb-hub-collection-chevron" aria-hidden="true">›</span>
+      </a>
     </li>)}
   </ul>;
 }
@@ -282,26 +299,36 @@ function CollectionPage({ data, route }: PageProps): React.ReactElement {
     .sort((left, right) => left.order - right.order || left.name.localeCompare(right.name) || left.id - right.id);
   const ids = new Set(groups.map(group => group.id));
   const unassigned = ordered.filter(row => !row.groupId || !ids.has(row.groupId));
-  const sections = groups.map(group => ({ id: "policy-group-" + group.id, name: group.name, items: ordered.filter(row => row.groupId === group.id) }));
-  if (unassigned.length) sections.push({ id: "policy-group-unassigned", name: "Not yet assigned to a group", items: unassigned });
-  const alignment = collection.alignment || (collection.standard ? data.page("alignment", { collectionId: collection.id }) : undefined);
+  const sections = groups.map(group => ({ id: "policy-group-" + group.id, name: group.name, summary: group.summary, items: ordered.filter(row => row.groupId === group.id) }));
+  if (unassigned.length) sections.push({ id: "policy-group-unassigned", name: "Not yet assigned to a group", summary: "", items: unassigned });
+  const isoStandard = /^ISO(?:\s*\/\s*IEC)?\s+\d+(?:-\d+)?(?:\s*:\s*\d{4})?$/i.test(collection.standard.trim()) ? collection.standard.trim() : "";
+  const alignment = isoStandard ? {
+    title: isoStandard.replace(/\s*:\s*\d{4}$/, "") + " alignment view",
+    href: collection.alignment || data.page("alignment", { collectionId: collection.id })
+  } : undefined;
   return <>
+    <nav className="cwb-hub-directory-crumb" aria-label="Breadcrumb"><a href={data.page("home")}>Policy Hub</a> › <span aria-current="page">{collection.name}</span></nav>
     <Banner title={collection.name} description={plainText(collection.summary)}>
-      {alignment && <p><a href={alignment}>{collection.standard || "Management system"} alignment view</a></p>}
-      <Search label="Search this collection" value={query} change={setQuery} />
+      {alignment && <a className="cwb-hub-collection-alignment" href={alignment.href}>{alignment.title} <span aria-hidden="true">›</span></a>}
     </Banner>
-    <div className="cwb-hub-controls">
-      <Select label="Policy category" value={category} options={options(policies.map(row => row.category), "All categories")} change={setCategory} />
-      <label>Status<select value="Published" disabled><option>Published</option></select></label>
-    </div>
     {sections.length > 0 && <nav aria-label="Collection groups" className="cwb-hub-jumps"><ul>
-      {sections.map(section => <li key={section.id}><a href={"#" + section.id}>{section.name}</a></li>)}
+      {sections.map(section => <li key={section.id}><a href={"#" + section.id}>{section.name} ({section.items.length})</a></li>)}
     </ul></nav>}
+    <div className="cwb-hub-controls">
+      <input type="search" aria-label="Search this collection" placeholder="Filter this collection by name, ID or summary" value={query} onChange={event => setQuery(event.currentTarget.value)} />
+      <Select label="Policy category" value={category} options={options(policies.map(row => row.category), "All categories")} change={setCategory} />
+      <span className="cwb-hub-collection-published">Published only</span>
+    </div>
     {!sections.length && <p>No matching policies.</p>}
-    {sections.map(section => <section key={section.id} id={section.id}><h2>{section.name}</h2>
+    {sections.map(section => <section key={section.id} id={section.id}><h2>{section.name} <span className="cwb-hub-collection-count">{section.items.length}</span></h2>
+      {section.summary && <p className="cwb-hub-collection-lede">{plainText(section.summary)}</p>}
       <CollectionPolicyCards data={data} items={section.items} />
     </section>)}
-    <Help data={data} mode="collection" />
+    <Help data={data} mode="collection" alignment={alignment} />
+    <footer className="cwb-hub-home-document-control">
+      <em>Thinking beyond.</em> Owned by the Group Compliance Function | Maintained under CWB-CMS-DOC-001 | Internal / Confidential
+      {isoStandard && " | Aligned to " + isoStandard}
+    </footer>
   </>;
 }
 
@@ -396,6 +423,90 @@ function Definitions({ data, props }: PageProps): React.ReactElement {
       <dt>{row.name}</dt><dd><RichText value={row.definition} /></dd>
     </div>)}</dl> : <p>No definitions are available.</p>}
   </section>;
+}
+
+function AboutDefinitionTable({ data, status = false }: { data: PolicyHubData; status?: boolean }): React.ReactElement {
+  const category = status ? "Document status" : "Document type";
+  const rows = useLoad(() => data.definitions(category), [data, category]);
+  if (!rows) return <Loading />;
+  if (!rows.length) return <p>No definitions are available.</p>;
+  return <div className="cwb-hub-about-table-wrap">
+    <table aria-label={status ? "Document statuses" : "Document types"}>
+      <tbody>{rows.map(row => <tr key={row.id}>
+        <th scope="row">{status ? <span className="cwb-hub-about-status" data-status={row.name.trim().toLowerCase()}>{row.name}</span> : row.name}</th>
+        <td><RichText value={row.definition} /></td>
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
+function About({ data, props }: PageProps): React.ReactElement {
+  const { about, integrations, links } = data.config;
+  const support = data.link(about?.supportUrl);
+  const speakUp = data.link(links?.speakUp);
+  const classification = typeof about?.classificationCopy === "string" ? about.classificationCopy.trim() : "";
+  const jarvisReady = about?.jarvisReady === true && integrations?.jarvis === true && !!data.link(links?.jarvis);
+  const showJarvis = jarvisReady || props.editing;
+  const policies = useLoadResult(() => data.policies(), [data]);
+  const procedure = policies?.value?.find(row => row.code.toUpperCase() === "CWB-CMS-DOC-001");
+  const procedureName = "Document Control & Records Management Procedure (CWB-CMS-DOC-001)";
+  return <>
+    <nav className="cwb-hub-directory-crumb" aria-label="Breadcrumb"><a href={data.page("home")}>Policy Hub</a> › <span aria-current="page">About</span></nav>
+    <Banner title={props.heading || "About the Policy Hub"} description={props.description || "How the Hub works, how to tell whether a document is current, and who to ask."} />
+    <nav className="cwb-hub-about-jumps" aria-label="On this page">
+      <a href="#what">What the Hub is</a>
+      <a href="#org">How it’s organised</a>
+      <a href="#status">Document status</a>
+      <a href="#approval">Approval and change</a>
+      <a href="#owners">Ownership and contacts</a>
+      <a href="#class">Classification</a>
+      {showJarvis && <a href="#ai">Jarvis</a>}
+    </nav>
+    <section id="what" className="cwb-hub-about-box">
+      <h2>What the Hub is</h2>
+      <p>The Policy Hub holds CWB Group’s approved policies, procedures and frameworks. If a document is published here, that is the version that applies. Use the version in the Hub for your work.</p>
+      <p>The final approved record of each document is held in iManage. The Hub is where you read and use them.</p>
+    </section>
+    <section id="org" className="cwb-hub-about-box">
+      <h2>How documents are organised</h2>
+      <p>Documents are grouped into collections by subject. Within each collection they’re grouped in a recommended reading order. Further collections will be added as they’re published.</p>
+      <p>Every document is one of the following types:</p>
+      <HubError editing={props.editing}><AboutDefinitionTable data={data} /></HubError>
+    </section>
+    <section id="status" className="cwb-hub-about-box">
+      <h2>What each status means</h2>
+      <p>Every document shows a status. Only Published documents should be relied on in day-to-day work.</p>
+      <HubError editing={props.editing}><AboutDefinitionTable data={data} status /></HubError>
+    </section>
+    <section id="approval" className="cwb-hub-about-box">
+      <h2>How documents are approved and changed</h2>
+      <p>Each document is approved by the Board of CWB Group Holdings Ltd or by another body formally authorised under the Group governance framework. The approving body and approval reference are shown on every document.</p>
+      <p>Documents are reviewed at least once a year, and sooner if there’s a material change such as new law, an audit finding or a change to how we operate. The next review date is shown on every document.</p>
+      <p>If you think a document is wrong, out of date or unclear, use <a href={data.page("change")}>Request a change</a>. The document owner will review your request. The full rules are in the {procedure ? <a href={data.page("reader", { itemId: procedure.id })}>{procedureName}</a> : procedureName}.</p>
+    </section>
+    <section id="owners" className="cwb-hub-about-box">
+      <h2>Ownership and contacts</h2>
+      <ul>
+        <li><strong>The Hub</strong> is owned by the Group Compliance Function.</li>
+        <li><strong>Each document</strong> has a named owner, shown on the document. Questions about what a document means or how it applies go to that owner.</li>
+        {(support || props.editing) && <li><strong>Problems with the Hub itself</strong>, such as a broken link or incorrect details, go to {support ? <a href={support}>Policy Hub support</a> : <span className="cwb-hub-about-pending">[contact route to confirm]</span>}.</li>}
+        <li><strong>Concerns about misconduct</strong> go through {speakUp ? <a href={speakUp}>Speak-Up</a> : "Speak-Up"}, not through the Hub.</li>
+      </ul>
+    </section>
+    <section id="class" className="cwb-hub-about-box">
+      <h2>Classification and sharing</h2>
+      {classification ? <p>{classification}</p> : props.editing
+        ? <p>Documents in the Hub are classified Internal / Confidential unless marked otherwise. Don’t share them outside CWB, including with clients, agents or suppliers, without the document owner’s approval. <span className="cwb-hub-about-pending">[Check against CWB-CMS-DOC-001]</span></p>
+        : <p>Follow the classification shown on each document and the sharing requirements in CWB-CMS-DOC-001.</p>}
+    </section>
+    {showJarvis && <section id="ai" className="cwb-hub-about-box">
+      <h2>Jarvis</h2>
+      <p>{!jarvisReady && <><span className="cwb-hub-about-pending">[Publish only once AI-grounding controls are live]</span>{" "}</>}Jarvis can answer questions about documents in the Hub. It draws only on approved documents and links to its sources. If Jarvis and a document appear to differ, the document is authoritative.</p>
+    </section>}
+    <footer className="cwb-hub-home-document-control">
+      <em>Thinking beyond.</em> Owned by the Group Compliance Function | Maintained under CWB-CMS-DOC-001 | Internal / Confidential
+    </footer>
+  </>;
 }
 
 function Questions({ data, props }: PageProps): React.ReactElement {
@@ -562,7 +673,7 @@ function HubContent({ props, route }: { props: HubProps; route: URLSearchParams 
   useHubStylesheet(data?.stylesheet);
   if (!data) return <Loading />;
   const page = { home: Home, directory: Directory, collection: CollectionPage, reader: Reader,
-    definitions: Definitions, questions: Questions, alignment: Alignment }[props.mode];
+    about: About, definitions: Definitions, questions: Questions, alignment: Alignment }[props.mode];
   const legacy = legacyParameters(route).length > 0;
   const legacyCollection = route.get("collection");
   if (props.mode === "directory" && legacy) return <Reader data={data} props={props} route={route} />;
@@ -588,7 +699,7 @@ export default function PolicyHub(props: HubProps): React.ReactElement {
     window.addEventListener("popstate", update);
     return () => window.removeEventListener("popstate", update);
   }, []);
-  const pageClass = props.mode === "home" ? " cwb-policy-hub-home" : props.mode === "directory" ? " cwb-policy-hub-directory" : "";
+  const pageClass = ["home", "directory", "collection", "about"].includes(props.mode) ? " cwb-policy-hub-" + props.mode : "";
   return <div className={"cwb-policy-hub" + pageClass}>
     <HubError key={props.mode + props.configPath + query} editing={props.editing}>
       <HubContent props={props} route={new URLSearchParams(query)} />

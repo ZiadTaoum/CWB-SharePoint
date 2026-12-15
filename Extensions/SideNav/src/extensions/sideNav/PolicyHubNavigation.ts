@@ -351,7 +351,11 @@ export default class PolicyHubNavigation {
       this.resolveSiteUrl(config?.pages?.home || "SitePages/Home.aspx").pathname.toLowerCase();
     const isDirectory = window.location.pathname.toLowerCase() ===
       this.resolveSiteUrl(config?.pages?.directory || this.settings.allPoliciesUrl || "SitePages/AllPolicies.aspx").pathname.toLowerCase();
-    const usesWideRail = isHome || isDirectory;
+    const isCollection = window.location.pathname.toLowerCase() ===
+      this.resolveSiteUrl(config?.pages?.collection || "SitePages/Collection.aspx").pathname.toLowerCase();
+    const isAbout = window.location.pathname.toLowerCase() ===
+      this.resolveSiteUrl(config?.pages?.definitions || "SitePages/About.aspx").pathname.toLowerCase();
+    const usesWideRail = isHome || isDirectory || isCollection || isAbout;
     const menu = template.cloneNode(true) as DocumentFragment;
     for (const link of Array.from(menu.querySelectorAll<HTMLAnchorElement>("a[data-policy-page]"))) {
       const key = link.getAttribute("data-policy-page") || "";

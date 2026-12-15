@@ -613,7 +613,8 @@ export default class DynamicListingWebPart extends BaseClientSideWebPart<IDynami
         { key: "", text: "Standard Dynamic Listing settings" },
         { key: "home", text: "Home" }, { key: "directory", text: "All Policies" },
         { key: "collection", text: "Collection landing page" }, { key: "reader", text: "Individual policy" },
-        { key: "definitions", text: "About definitions" }, { key: "questions", text: "Policy Q&A" },
+        { key: "about", text: "About page" }, { key: "definitions", text: "About definitions" },
+        { key: "questions", text: "Policy Q&A" },
         { key: "alignment", text: "Standards alignment" }
       ]
     });

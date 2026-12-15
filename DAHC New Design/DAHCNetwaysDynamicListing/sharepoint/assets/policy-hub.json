@@ -2,6 +2,10 @@
   "stylesheet": "ExtensionCSS/policy-hub-pages.css",
   "timeZone": "Asia/Dubai",
   "homeDocumentControl": "Owned by the Group Compliance Function | Maintained under CWB-CMS-DOC-001 | Internal / Confidential | Final records held in iManage",
+  "about": {
+    "classificationCopy": "Documents in the Hub are classified Internal / Confidential unless marked otherwise. Don't share them outside CWB, including with clients, agents or suppliers, without the document owner's approval. [Check against CWB-CMS-DOC-001]",
+    "jarvisReady": true
+  },
   "lists": {
     "policies": "Policies",
     "collections": "Collections",
@@ -29,9 +33,13 @@
     "change": "SitePages/RequestAChange.aspx"
   },
   "reviewerGroup": "",
-  "links": {},
+  "links": {
+    "viva": "https://engage.cloud.microsoft/main/groups/eyJfdHlwZSI6Ikdyb3VwIiwiaWQiOiIyMTA0NzY1MDcxOTc0NDAwIn0/all",
+    "jarvis": "https://teams.microsoft.com/l/app/57b10940-9609-483e-a06b-1acdcee6c855?source=app-header-share-entrypoint",
+    "speakUp": "https://www.app.faceup.com/en-us/c/p7go4yi6/page/019a587a-c5f7-7506-89b4-560a9e202dfd"
+  },
   "integrations": {
-    "jarvis": false,
+    "jarvis": true,
     "acknowledgements": false,
     "academy": false
   }

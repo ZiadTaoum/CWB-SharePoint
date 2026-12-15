@@ -1,7 +1,7 @@
 import { SPFI } from "@pnp/sp";
 import { IList } from "@pnp/sp/lists";
 
-export type HubMode = "home" | "directory" | "collection" | "reader" | "definitions" | "questions" | "alignment";
+export type HubMode = "home" | "directory" | "collection" | "reader" | "about" | "definitions" | "questions" | "alignment";
 type Source = "policies" | "collections" | "groups" | "definitions" | "questions" | "clauses";
 type Row = Record<string, unknown> & { Id: number };
 type Field = { InternalName: string; Title: string; TypeAsString: string; LookupList?: string };
@@ -23,13 +23,13 @@ const columns = {
     acknowledgementRequired: "Acknowledgement Required", acknowledgement: "Acknowledgement URL",
     training: "Training URL", source: "Source Record URL", jarvis: "Policy Assistant URL|Jarvis URL",
     grounding: "AI Grounding", speakUp: "Speak Up URL", change: "Request Change URL",
-    rendition: "PDF Rendition", renditionVersion: "PDF Rendition Version", wordPreviewVersion: "Verified Word Preview Version"
+    rendition: "PDF Rendition", renditionVersion: "PDF Rendition Version"
   },
   collections: {
     name: "Collection Name|Title", summary: "Summary|Description", status: "Status",
     standard: "Standard|Management System Standard", alignment: "ISO Alignment URL|Alignment URL", order: "Display Order"
   },
-  groups: { name: "Group Name|Title", collection: "Collection|Policy Collection", order: "Display Order" },
+  groups: { name: "Group Name|Title", collection: "Collection|Policy Collection", order: "Display Order", summary: "Summary|Description" },
   definitions: { name: "Term|Title", category: "Definition Category", definition: "Definition", order: "Display Order" },
   questions: {
     question: "Question|Title", answer: "Answer", collection: "Collection|Policy Collection", topic: "Topic",
@@ -75,6 +75,7 @@ export interface HubConfig {
   timeZone?: string;
   stylesheet?: string;
   homeDocumentControl?: string;
+  about?: { supportUrl?: string; classificationCopy?: string; jarvisReady?: boolean };
 }
 
 export interface Collection {
@@ -88,7 +89,7 @@ export interface Policy {
   clauseIds: number[]; relatedIds: number[]; file: string; operative: boolean;
   effectiveTime: number; recent: boolean;
   metadata: [string, string][]; actions: [string, string][]; rendition?: string;
-  wordVerified: boolean; itemVersion: string;
+  itemVersion: string;
 }
 
 export interface Question {
@@ -292,10 +293,10 @@ export class PolicyHubData {
     })).filter(row => row.name).sort((left, right) => left.name.localeCompare(right.name));
   }
 
-  public async groups(collectionId: number): Promise<{ id: number; name: string; order: number }[]> {
+  public async groups(collectionId: number): Promise<{ id: number; name: string; order: number; summary: string }[]> {
     const schema = await this.schema("groups");
     return (await this.rows("groups", schema, schema.fields.collection.InternalName + "Id eq " + collectionId))
-      .map(row => ({ id: row.Id, name: schema.text(row, "name"), order: ordered(schema.value(row, "order")) }))
+      .map(row => ({ id: row.Id, name: schema.text(row, "name"), order: ordered(schema.value(row, "order")), summary: schema.text(row, "summary") }))
       .filter(row => row.name).sort((left, right) => left.order - right.order || left.name.localeCompare(right.name));
   }
 
@@ -373,8 +374,7 @@ export class PolicyHubData {
       collectionId: schema.ids(row, "collection")[0], groupId: schema.ids(row, "group")[0], order: ordered(schema.value(row, "order")),
       required: yes(schema.value(row, "required")), clauseIds: schema.ids(row, "clauses"), relatedIds: schema.ids(row, "related"),
       file, operative, metadata: metadata.filter(([, value]) => value), actions: actions.filter(([, url]) => url),
-      rendition: itemVersion && get("renditionVersion") === itemVersion ? approvedUrl(schema.value(row, "rendition"), this.webUrl, true) : undefined,
-      wordVerified: !!itemVersion && get("wordPreviewVersion") === itemVersion
+      rendition: itemVersion && get("renditionVersion") === itemVersion ? approvedUrl(schema.value(row, "rendition"), this.webUrl, true) : undefined
     };
   }
 

@@ -136,11 +136,12 @@ function headingName(heading: Element): string {
 
 function removeWordContents(fragment: DocumentFragment): void {
   fragment.querySelectorAll(".policy-word-toc").forEach(node => node.remove());
-  for (const heading of Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6"))) {
+  for (const heading of Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6,p"))) {
     if (!["table of contents", "contents"].includes(headingName(heading))) continue;
     let next = heading.nextElementSibling;
     while (next && !/^H[1-6]$/.test(next.tagName) &&
-        (["TABLE", "OL", "UL"].includes(next.tagName) || next.querySelector('a[href^="#"]'))) {
+        (["TABLE", "OL", "UL"].includes(next.tagName) || next.querySelector('a[href^="#"]') ||
+          (next.tagName === "P" && /(?:\t+|\.{2,}\s*)\d+\s*$/.test(next.textContent || "")))) {
       const entry = next;
       next = entry.nextElementSibling;
       entry.remove();
@@ -161,7 +162,7 @@ function purposeLabelEnd(node: Element): Element | undefined {
   firstBreak.remove();
   return headingName(firstLine) === "document purpose" ? lineBreak : undefined;
 }
-function moveDocumentPurpose(fragment: DocumentFragment, sections?: Section[]): string {
+function moveDocumentPurpose(fragment: DocumentFragment): string {
   const heading = Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6,strong,b")).find(node => {
     if (!purposeLabelEnd(node)) return false;
     return node instanceof HTMLHeadingElement || node.parentElement?.tagName === "P";
@@ -172,10 +173,8 @@ function moveDocumentPurpose(fragment: DocumentFragment, sections?: Section[]): 
   const headingLevel = heading instanceof HTMLHeadingElement ? Number(heading.tagName.slice(1)) : undefined;
   const anchor = document.createElement("div");
 
-  for (const name of ["data-document-section", "tabindex", "id"]) {
-    const value = heading.getAttribute(name) ?? block.getAttribute(name);
-    if (value !== null) anchor.setAttribute(name, value);
-  }
+  const id = heading.getAttribute("id") ?? block.getAttribute("id");
+  if (id) anchor.id = id;
 
   if (heading !== block) {
     // Word can produce one paragraph containing both the bold label and the purpose.
@@ -205,13 +204,6 @@ function moveDocumentPurpose(fragment: DocumentFragment, sections?: Section[]): 
   }
 
   if (!anchor.textContent?.trim() && !anchor.querySelector("img")) return "";
-
-  if (sections && !anchor.hasAttribute("data-document-section")) {
-    const target = sections.length;
-    anchor.setAttribute("data-document-section", String(target));
-    anchor.setAttribute("tabindex", "-1");
-    sections.unshift({ label: "Document purpose", target });
-  }
 
   block.remove();
   const table = cell?.closest("table");
@@ -314,31 +306,38 @@ function arrangeWordSections(fragment: DocumentFragment): HTMLDivElement {
   return container;
 }
 
-async function convertWord(bytes: ArrayBuffer, legacyLayout: boolean): Promise<Extract<Preview, { kind: "word" }>> {
+async function convertWord(bytes: ArrayBuffer): Promise<Extract<Preview, { kind: "word" }>> {
   const mammoth = await import(/* webpackChunkName: "policy-word-preview" */ "mammoth/mammoth.browser");
   const styleMap = ["TOC Heading", ...Array.from({ length: 9 }, (_, index) => "TOC " + (index + 1))]
     .map(name => "p[style-name='" + name + "'] => p.policy-word-toc:fresh");
-  const result = await mammoth.convertToHtml({ arrayBuffer: bytes }, legacyLayout ? { styleMap } : undefined);
+  // Some Hub files use duplicate Word heading styles such as "heading 10" and "heading 20".
+  for (let level = 1; level <= 6; level++) {
+    styleMap.push("p[style-name='heading " + level + "0'] => h" + level + ":fresh");
+  }
+  const result = await mammoth.convertToHtml({ arrayBuffer: bytes }, { styleMap });
   const fragment = DOMPurify.sanitize(result.value, { USE_PROFILES: { html: true }, ALLOW_DATA_ATTR: false, RETURN_DOM_FRAGMENT: true });
   if (!fragment) throw new Error("Could not sanitize document content.");
-  if (legacyLayout) removeWordContents(fragment);
-  const sections = Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6")).map((heading, target) => {
+  removeWordContents(fragment);
+  const purpose = moveDocumentPurpose(fragment);
+  const headings = Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6"))
+    .filter(heading => headingName(heading) !== "document purpose");
+  const sections = headings.map((heading, target) => {
     heading.setAttribute("data-document-section", String(target));
     heading.setAttribute("tabindex", "-1");
     return { label: heading.textContent?.trim() || "Section " + (target + 1), target };
   });
-  const purpose = legacyLayout ? moveDocumentPurpose(fragment, sections) : "";
   styleDocumentControlTables(fragment);
-  const container = legacyLayout ? arrangeWordSections(fragment) : document.createElement("div");
-  if (!legacyLayout) container.appendChild(fragment);
+  const container = arrangeWordSections(fragment);
+  if (!purpose && !container.textContent?.trim() && !container.querySelector("img")) {
+    throw new Error("The Word file has no readable preview content.");
+  }
   return { kind: "word", html: container.innerHTML, purpose, sections };
 }
 
-function WordContent({ word }: { word: Extract<Preview, { kind: "word" }> }): React.ReactElement {
-  const content = React.useRef<HTMLDivElement>(null);
-  return <div ref={content} className={styles.main}>
+function WordContent({ word, reader }: { word: Extract<Preview, { kind: "word" }>; reader: React.RefObject<HTMLDivElement> }): React.ReactElement {
+  return <div className={styles.main}>
     {word.sections.length > 0 && <Navigation sections={word.sections} select={target => {
-      const heading = content.current?.querySelector<HTMLElement>(`[data-document-section="${target}"]`);
+      const heading = reader.current?.querySelector<HTMLElement>(`[data-document-section="${target}"]`);
       const section = heading?.closest("details");
       if (section) section.open = true;
       heading?.focus({ preventScroll: true });
@@ -353,6 +352,7 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
 }): React.ReactElement {
   const [preview, setPreview] = React.useState<Preview>();
   const [changed, setChanged] = React.useState(false);
+  const reader = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     if (!policy.operative) return;
     let current = true;
@@ -365,10 +365,12 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
       const slides = /\.pptx$/i.test(file);
       const rendition = filePath(policy.rendition, data.webUrl);
       const source = /\.pdf$/i.test(file) ? file : rendition && /\.pdf$/i.test(rendition) ? rendition : undefined;
-      let result: Preview = { kind: "unavailable" };
-      if (source) result = { kind: "pdf", data: await sp.web.getFileByServerRelativePath(source).getBuffer(), slides };
-      else if (isWord && policy.wordVerified) result = await convertWord(await sp.web.getFileByServerRelativePath(file).getBuffer(), false);
-      if (result.kind === "unavailable") return result;
+      let result: Preview | undefined;
+      if (isWord) {
+        result = await sp.web.getFileByServerRelativePath(file).getBuffer().then(convertWord).catch(() => undefined);
+      }
+      if (!result && source) result = { kind: "pdf", data: await sp.web.getFileByServerRelativePath(source).getBuffer(), slides };
+      if (!result) return { kind: "unavailable" };
       const latest = await data.getPolicy(policy.id).catch(() => undefined);
       if (!latest || latest.itemVersion !== policy.itemVersion || latest.file !== policy.file || latest.rendition !== policy.rendition) {
         if (current) setChanged(true);
@@ -383,7 +385,7 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
   if (changed) return <p role="alert">This document changed while loading. <a href={data.page("reader", { itemId: policy.id })}>Reload the policy</a></p>;
   const metadata: [string, string][] = [...policy.metadata];
   if (collection) metadata.push(["Collection", collection.name]);
-  return <div className={styles.reader + " " + styles.wrap + " cwb-hub-reader"}>
+  return <div ref={reader} className={styles.reader + " " + styles.wrap + " cwb-hub-reader"}>
     <header className={styles.hero + " cwb-hub-reader-banner"}>
       <nav className={styles.crumb} aria-label="Breadcrumb">
         <a href={data.page("home")}>Policy Hub</a>{" › "}
@@ -391,7 +393,9 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
         <span aria-current="page">{policy.name}</span>
       </nav>
       <h1>{policy.name}</h1>
-      {policy.summary && <p>{new DOMParser().parseFromString(policy.summary, "text/html").body.textContent}</p>}
+      {preview?.kind === "word" && preview.purpose
+        ? <div className={styles.purpose} dangerouslySetInnerHTML={{ __html: preview.purpose }} />
+        : policy.summary && <p>{new DOMParser().parseFromString(policy.summary, "text/html").body.textContent}</p>}
       <div className={styles.badges}>
         {[policy.code, policy.category, policy.version && "Version " + policy.version, policy.status]
           .filter(Boolean).map((value, index) => <span key={index}>{value}</span>)}
@@ -399,20 +403,20 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
       {!policy.operative && <p>Document under review. Use the SharePoint source to inspect the version you have access to.</p>}
     </header>
     <div className={styles.z1}>
-      <section className={styles.card}>
+      <section className={styles.card + " cwb-hub-reader-details"}>
         <h2>Policy details</h2>
         <dl className={styles.grid}>{metadata.map(([label, value]) => <div key={label} className={styles.kv}>
           <dt className={styles.k}>{label}</dt><dd className={styles.v}>{value}</dd>
         </div>)}</dl>
       </section>
-      <nav className={styles.qlw} aria-label="Quick links">
+      <nav className={styles.qlw + " cwb-hub-reader-links"} aria-label="Quick links">
         <h2>Quick links</h2>
         {[...(policy.operative ? policy.actions : []), ["Open original in SharePoint", policy.file]].map(([label, href]) =>
-          <a key={label} className={styles.ql} href={href}>{label}</a>)}
+          <a key={label} className={styles.ql} href={href}><span aria-hidden="true">›</span>{label}</a>)}
       </nav>
     </div>
     {policy.operative && !preview && <p role="status">Loading document preview…</p>}
-    {preview?.kind === "word" && <WordContent word={preview} />}
+    {preview?.kind === "word" && <WordContent word={preview} reader={reader} />}
     {preview?.kind === "pdf" && <PdfPreview key={policy.itemVersion} data={preview.data} slides={preview.slides} />}
     {preview?.kind === "unavailable" && <p>Open the approved <a href={policy.file}>original in SharePoint</a> to read this document.</p>}
     {related.length > 0 && <section><h2>Related documents</h2><ul>{related.map(item =>
@@ -427,6 +431,7 @@ export default function DocumentReader(props: ReaderProps): React.ReactElement {
   const [itemId, setItemId] = React.useState(() => readItemId(queryParameter));
   const [state, setState] = React.useState<{ items?: LibraryItem[]; item?: LibraryItem; preview?: Preview; error?: string; resolvedCollectionField?: string }>({});
   const [routeCollection, setRouteCollection] = React.useState(readCollection);
+  const reader = React.useRef<HTMLDivElement>(null);
   const collection = collectionsHome ? "" : routeCollection;
 
   React.useEffect(() => {
@@ -485,7 +490,7 @@ export default function DocumentReader(props: ReaderProps): React.ReactElement {
       let preview: Preview;
       try {
         if (/\.docx$/i.test(source)) {
-          preview = await convertWord(await sp.web.getFileByServerRelativePath(source).getBuffer(), true);
+          preview = await convertWord(await sp.web.getFileByServerRelativePath(source).getBuffer());
         } else {
           const slides = /\.pptx$/i.test(source);
           const rendition = slides ? (await selectedItem.select(renditionField)())[renditionField] : undefined;
@@ -532,7 +537,7 @@ export default function DocumentReader(props: ReaderProps): React.ReactElement {
     const name = collectionName(row);
     if (name) groups.set(name, (groups.get(name) || 0) + 1);
   }
-  return <div className={styles.reader + " " + styles.wrap}>
+  return <div ref={reader} className={styles.reader + " " + styles.wrap}>
     {itemId && !collectionsHome && <button className={styles.backLink} type="button" onClick={backToListing}>‹ All policies</button>}
     {error && <p role="alert">{error}</p>}
     {!error && !item && !items && <p role="status">Loading documents…</p>}
@@ -565,7 +570,7 @@ export default function DocumentReader(props: ReaderProps): React.ReactElement {
     </>}
     {item && <>
       <PolicyBanner item={item} statusField={statusField} homeUrl={homeUrl} allPoliciesUrl={allPoliciesUrl} collection={selectedCollection} purpose={word?.purpose} />
-      {word && <WordContent word={word} />}
+      {word && <WordContent word={word} reader={reader} />}
       {preview?.kind === "pdf" && <PdfPreview data={preview.data} slides={preview.slides} />}
       {preview?.kind === "unavailable" && <p>Preview unavailable. <a href={item.FileRef} target="_blank" rel="noopener noreferrer">Open original in SharePoint</a></p>}
       <footer className={styles.foot}>

@@ -3,7 +3,7 @@
   "solution": {
     "name": "side-nav-client-side-solution",
     "id": "f4c09aa3-a41f-4fd5-9511-e98e9c5f5cce",
-    "version": "1.0.1.12",
+    "version": "1.0.1.14",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
