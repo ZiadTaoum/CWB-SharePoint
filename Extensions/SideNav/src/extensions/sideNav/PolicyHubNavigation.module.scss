@@ -63,6 +63,11 @@
   // padding-inline: max(24px, calc((100% - 232px - 1100px) / 2));
   background: #f6f6f7;
 }
+@media (width > 900px) {
+  :global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent) {
+    min-height: calc(100dvh - var(--cwb-policy-rail-top, 120px));
+  }
+}
 @media (max-width: 900px) {
   :global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent) { margin-inline: 0; padding-inline: 16px; }
   .toggle { display: block; margin: 8px 16px; padding: 7px 12px; }

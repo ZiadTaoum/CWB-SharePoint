@@ -77,6 +77,7 @@ export interface HubConfig {
   quickLinks?: Partial<Record<QuickLink, string | null>>;
   integrations?: { jarvis?: boolean; acknowledgements?: boolean; academy?: boolean };
   reviewerGroup?: string;
+  alignmentPreviewCollectionId?: number;
   timeZone?: string;
   stylesheet?: string;
   homeDocumentControl?: string;
@@ -236,6 +237,16 @@ export class PolicyHubData {
     return groups.some(group => group.Title.toLowerCase() === name.toLowerCase());
   }
 
+  public async isSiteOwnerOrMember(): Promise<boolean> {
+    const web = this.sp.web;
+    const [groups, owners, members] = await Promise.all([
+      web.currentUser.groups.select("Id")(),
+      web.associatedOwnerGroup.select("Id")(),
+      web.associatedMemberGroup.select("Id")()
+    ]);
+    return groups.some(group => group.Id === owners.Id || group.Id === members.Id);
+  }
+
   private list(source: Source): IList { return this.sp.web.lists.getByTitle(this.config.lists?.[source] || sources[source]); }
 
   private schema(source: Source): Promise<SourceFields> {
@@ -263,6 +274,7 @@ export class PolicyHubData {
     for (const [key, target] of Object.entries(joins[source] || {}) as Array<[string, Source]>) {
       const field = mapping[key];
       if (!field) continue;
+      if (source === "clauses" && key === "parent" && field.TypeAsString === "Text") continue;
       const multi = (source === "policies" && ["clauses", "related"].includes(key)) || (source === "questions" && key === "related");
       const expected = multi ? "LookupMulti" : source === "questions" && key === "collection" ? /^Lookup(Multi)?$/ : /^Lookup$/;
       if (!(typeof expected === "string" ? field.TypeAsString === expected : expected.test(field.TypeAsString))) {
@@ -476,9 +488,13 @@ export class PolicyHubData {
 
   public async clauses(standard: string): Promise<Clause[]> {
     const schema = await this.schema("clauses");
-    return (await this.rows("clauses", schema, schema.fields.standard.InternalName + " eq " + literal(standard)))
+    const rows = await this.rows("clauses", schema, schema.fields.standard.InternalName + " eq " + literal(standard));
+    const byCode = new Map(rows.map(row => [schema.text(row, "code").trim(), row.Id]));
+    const parentIsText = schema.fields.parent.TypeAsString === "Text";
+    return rows
       .map(row => ({
-        id: row.Id, code: schema.text(row, "code"), heading: schema.text(row, "heading"), parentId: schema.ids(row, "parent")[0],
+        id: row.Id, code: schema.text(row, "code"), heading: schema.text(row, "heading"),
+        parentId: parentIsText ? byCode.get(schema.text(row, "parent").trim()) : schema.ids(row, "parent")[0],
         level: ordered(schema.value(row, "level")), order: ordered(schema.value(row, "order")),
         coverage: schema.text(row, "coverage"), applicable: !schema.fields.applicable || yes(schema.value(row, "applicable")),
         taggable: !schema.fields.taggable || yes(schema.value(row, "taggable"))
