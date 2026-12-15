@@ -22,7 +22,7 @@
     text-transform: uppercase;
   }
 
-  a, summary {
+  a {
     display: block;
     padding: 6px 0 5px;
     border-bottom: 3px solid transparent;
@@ -33,53 +33,39 @@
     cursor: pointer;
   }
 
-  // Keep the browser's disclosure marker visible in the vertical version of the menu.
-  summary { display: list-item; }
-
-  a:hover, a[aria-current], summary:hover {
+  a:hover, a[aria-current] {
     border-bottom-color: #a30000;
     color: #a30000;
   }
 
-  a:focus-visible, summary:focus-visible {
+  a:focus-visible {
     outline: 2px solid #002e72;
     outline-offset: 2px;
   }
-  ul { list-style: none; padding-inline-start: 12px; margin: 0; }
+  :global(.policy-collections-heading) { margin: 10px 0 4px; font-size: 13px; font-weight: 700; }
+  ul { list-style: none; padding-inline-start: 12px; margin: 0 0 8px; }
+  ul span[aria-disabled=true] { display: block; padding: 6px 0 5px; color: #707070; font-size: 13px; }
 }
 .toggle { display: none; background: #fff; border: 1px solid #e6e6e6; color: #002e72; font: 600 13px/1.65 Montserrat, "Segoe UI", Arial, sans-serif; }
 .expanded { display: block; }
-:global(html.cwb-policy-hub-home-shell) .rail {
-  width: 260px;
-  inset-inline-start: max(24px, calc((100% - 1320px) / 2 + 24px));
-  padding: 7px 0 16px;
-  border-color: #e3e3e6;
-  background-size: 100% 7px;
-  font: 400 15px/1.5 Montserrat, Arial, sans-serif;
-  h2 { margin: 0; padding: 22px 24px 10px; font-weight: 700; letter-spacing: 2.5px; }
-  a, summary { padding: 10px 24px; font-size: 14.5px; border: 0; }
-  a[aria-current] { box-shadow: inset 0 -3px #a30000; }
-  ul { padding: 0; }
-  ul a, ul span { display: block; padding: 7px 24px 7px 40px; font-size: 14px; font-weight: 500; }
-  ul span[aria-disabled=true] { color: #707070; font-size: 13px; }
-}
 :global(html.cwb-policy-hub-hide-app-bar) :global(#sp-appBar) { display: none !important; }
 @media (width > 900px) {
   :global(html.cwb-policy-hub-rail-exhausted) .rail { visibility: hidden; }
 }
 
-:global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent) { margin-inline-start: 232px; }
-:global(html.cwb-policy-hub-home-shell) :global(div:has(> #spPageCanvasContent)) { background: #f6f6f7; }
-:global(html.cwb-policy-hub-home-shell) :global(#spPageCanvasContent) {
-  margin-inline-start: max(280px, calc((100% - 1320px) / 2 + 280px));
-  margin-inline-end: max(0px, calc((100% - 1320px) / 2 - 8px));
+:global(html.cwb-policy-hub-shell) :global(div:has(> #spPageCanvasContent)) { background: #f6f6f7; }
+:global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent [data-automation-id="CanvasZone"]:has(.cwb-policy-hub)) {
+  background-color: #f6f6f7;
+}
+:global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent) {
+  box-sizing: border-box;
+  margin-inline: 232px 0;
+  // padding-inline: max(24px, calc((100% - 232px - 1100px) / 2));
   background: #f6f6f7;
 }
 @media (max-width: 900px) {
-  :global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent),
-  :global(html.cwb-policy-hub-home-shell) :global(#spPageCanvasContent) { margin-inline: 0; }
+  :global(html.cwb-policy-hub-shell) :global(#spPageCanvasContent) { margin-inline: 0; padding-inline: 16px; }
   .toggle { display: block; margin: 8px 16px; padding: 7px 12px; }
   .rail { display: none; position: static; width: auto; max-height: 55vh; margin: 0 16px 8px; }
-  :global(html.cwb-policy-hub-home-shell) .rail { width: auto; }
   .expanded { display: block; }
 }

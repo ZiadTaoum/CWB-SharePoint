@@ -203,7 +203,7 @@ function CollectionPolicyCards({ data, items }: { data: PolicyHubData; items: Po
   if (!items.length) return <p>No matching policies.</p>;
   return <ul className="cwb-hub-grid cwb-hub-collection-cards">
     {items.map(item => <li key={item.id}>
-      <a className="cwb-hub-collection-card" href={data.page("reader", { itemId: item.id })}>
+      <a className="cwb-hub-collection-card" href={data.page("reader", item.operative ? { itemId: item.id } : { itemId: item.id, review: 1 })}>
         <span className="cwb-hub-home-status">{item.status}</span>
         <h3>{item.name}</h3>
         {item.summary && <p>{plainText(item.summary)}</p>}
@@ -221,12 +221,16 @@ function Directory({ data, props, route }: PageProps): React.ReactElement {
   const [query, setQuery] = React.useState(route.get("q") || "");
   const [collection, setCollection] = React.useState(route.get("collectionId") || "");
   const [category, setCategory] = React.useState("");
+  const [status, setStatus] = React.useState("Published");
   const [order, setOrder] = React.useState("name");
   const [cards, setCards] = React.useState(false);
+  const statusControl = React.useRef<HTMLSelectElement>(null);
   const source = useLoad(() => Promise.all([data.policies(), data.collections()]), [data]);
-  const [policies, collections] = source || [[], []];
+  const review = useLoadResult(async () => (await data.canReview()) ? data.policies(undefined, true, "directory") : undefined, [data]);
+  const [published, collections] = source || [[], []];
+  const policies = review?.value || published;
   const validCollection = collections.some(row => String(row.id) === collection) ? collection : "";
-  const results = policies.filter(row => (!validCollection || String(row.collectionId) === validCollection) &&
+  const results = policies.filter(row => (!status || row.status === status) && (!validCollection || String(row.collectionId) === validCollection) &&
     (!category || row.category === category) && matches(query, row.name, row.code, row.summary));
   results.sort((left, right) => {
     const primary = order === "review" ? (left.review || "9999").localeCompare(right.review || "9999")
@@ -239,6 +243,7 @@ function Directory({ data, props, route }: PageProps): React.ReactElement {
     row.review ? new Date(row.review).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "—"
   ];
   const columns = ["Document", "Collection", "Policy category", "Version", "Review date", "Status"];
+  const policyHref = (row: Policy): string => data.page("reader", row.operative ? { itemId: row.id } : { itemId: row.id, review: 1 });
   return <>
     <nav className="cwb-hub-directory-crumb" aria-label="Breadcrumb"><a href={data.page("home")}>Policy Hub</a> › <span aria-current="page">All Policies</span></nav>
     <Banner title={props.heading || "All Policies"} description={props.description || "Every current, published policy, procedure and framework in the Hub, across all collections. Search by name, ID or summary, or filter to find what applies to you."}>
@@ -247,20 +252,30 @@ function Directory({ data, props, route }: PageProps): React.ReactElement {
     {source ? <>
       <div className="cwb-hub-controls">
         <Select label="Collection" value={validCollection} options={collectionOptions(collections)} change={setCollection} />
-        <Select label="Policy category" value={category} options={options(policies.map(row => row.category), "All categories")} change={setCategory} />
-        <label>Status<select value="Published" disabled><option>Published</option></select></label>
+        <Select label="Type" value={category} options={options(policies.map(row => row.category), "All types")} change={setCategory} />
+        <label>Status<select ref={statusControl} value={status} onChange={event => setStatus(event.currentTarget.value)}>
+          <option>Published</option><option value="">All statuses</option><option>Approved</option><option>Under Review</option>
+        </select></label>
         <Select label="Sort by" value={order} options={[["name", "Title A–Z"], ["code", "Policy ID"], ["review", "Next review"]]} change={setOrder} />
         <div className="cwb-hub-directory-actions">
           <button type="button" aria-pressed={!cards} onClick={() => setCards(false)}>List</button>
           <button type="button" aria-pressed={cards} onClick={() => setCards(true)}>Cards</button>
-          <button type="button" onClick={() => { setQuery(""); setCollection(""); setCategory(""); setOrder("name"); }}>Clear filters</button>
+          <button type="button" onClick={() => { setQuery(""); setCollection(""); setCategory(""); setStatus("Published"); setOrder("name"); }}>Clear filters</button>
         </div>
       </div>
-      <p className="cwb-hub-directory-count" role="status"><strong>{results.length}</strong> {results.length === 1 ? "document" : "documents"}</p>
+      <p className="cwb-hub-directory-count">
+        <span role="status"><strong>{results.length}</strong> of {policies.length} documents{status === "Published" && " · showing Published only."}</span>
+        {status === "Published" && <>{" "}<button type="button" className="cwb-hub-directory-show-all" onClick={() => {
+          setStatus("");
+          statusControl.current?.focus();
+        }}>Show all statuses</button></>}
+      </p>
+      {status !== "Published" && !review && <p role="status">Checking available statuses…</p>}
+      {status !== "Published" && review?.error && <p role="status">Additional statuses could not be loaded.</p>}
       {!results.length ? <p className="cwb-hub-directory-empty">No matching policies.</p> : cards ?
         <ul className="cwb-hub-directory-cards">{results.map(row => <li key={row.id}>
           <span className="cwb-hub-home-status">{row.status}</span>
-          <h3><a href={data.page("reader", { itemId: row.id })}>{row.name}</a></h3>
+          <h3><a href={policyHref(row)}>{row.name}</a></h3>
           <span className="cwb-hub-directory-code">{row.code}</span>
           {row.summary && <p>{plainText(row.summary)}</p>}
           <dl>{details(row).map((value, index) => <div key={columns[index + 1]}><dt>{columns[index + 1]}</dt><dd>{value}</dd></div>)}</dl>
@@ -268,7 +283,7 @@ function Directory({ data, props, route }: PageProps): React.ReactElement {
         <div className="cwb-hub-directory-list" role="region" aria-label="All Policies results" tabIndex={0}>
           <table aria-label="Policy documents"><thead><tr>{columns.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>{results.map(row => <tr key={row.id}>
-              <th scope="row"><a href={data.page("reader", { itemId: row.id })}>{row.name}</a>
+              <th scope="row"><a href={policyHref(row)}>{row.name}</a>
                 {row.summary && <span className="cwb-hub-directory-summary">{plainText(row.summary)}</span>}
                 <span className="cwb-hub-directory-code">{row.code}</span>
               </th>
@@ -285,17 +300,21 @@ function Directory({ data, props, route }: PageProps): React.ReactElement {
 function CollectionPage({ data, route }: PageProps): React.ReactElement {
   const id = positiveId(route.get("collectionId"));
   const [query, setQuery] = React.useState("");
-  const [category, setCategory] = React.useState("");
+  const [publishedOnly, setPublishedOnly] = React.useState(true);
   const source = useLoad(async () => {
     const collection = (await data.collections()).find(row => row.id === id && row.live);
     if (!id || !collection) return { collection: undefined, groups: [], policies: [] };
     const [groups, policies] = await Promise.all([data.groups(id), data.policies(id, false, "collection")]);
     return { collection, groups, policies };
   }, [data, id]);
+  const canReview = useLoad(() => data.canReview().catch(() => false), [data]);
+  const includeReview = !!id && !!source?.collection && canReview === true && !publishedOnly;
+  const review = useLoadResult(() => includeReview ? data.policies(id, true, "collection") : Promise.resolve(undefined), [data, id, includeReview]);
   if (!source) return <Loading />;
   const { collection, groups, policies } = source;
   if (!collection) return <p>This collection is unavailable. <a href={data.page("directory")}>Browse all policies</a></p>;
-  const ordered = policies.filter(row => (!category || row.category === category) && matches(query, row.name, row.code, row.summary))
+  const visiblePolicies = includeReview ? review?.value || policies : policies;
+  const ordered = visiblePolicies.filter(row => matches(query, row.name, row.code, row.summary))
     .sort((left, right) => left.order - right.order || left.name.localeCompare(right.name) || left.id - right.id);
   const ids = new Set(groups.map(group => group.id));
   const unassigned = ordered.filter(row => !row.groupId || !ids.has(row.groupId));
@@ -316,10 +335,14 @@ function CollectionPage({ data, route }: PageProps): React.ReactElement {
     </ul></nav>}
     <div className="cwb-hub-controls">
       <input type="search" aria-label="Search this collection" placeholder="Filter this collection by name, ID or summary" value={query} onChange={event => setQuery(event.currentTarget.value)} />
-      <Select label="Policy category" value={category} options={options(policies.map(row => row.category), "All categories")} change={setCategory} />
-      <span className="cwb-hub-collection-published">Published only</span>
+      <label className="cwb-hub-collection-published">
+        <input type="checkbox" checked={publishedOnly} onChange={event => setPublishedOnly(event.currentTarget.checked)} /> Published only
+      </label>
     </div>
-    {!sections.length && <p>No matching policies.</p>}
+    {!publishedOnly && canReview === false && <p role="status">Only published policies are available to you.</p>}
+    {includeReview && !review && <p role="status">Loading policies under review…</p>}
+    {includeReview && review?.error && <p role="status">Policies under review could not be loaded. Showing published policies.</p>}
+    {!ordered.length && !sections.length && <p>No matching policies.</p>}
     {sections.map(section => <section key={section.id} id={section.id}><h2>{section.name} <span className="cwb-hub-collection-count">{section.items.length}</span></h2>
       {section.summary && <p className="cwb-hub-collection-lede">{plainText(section.summary)}</p>}
       <CollectionPolicyCards data={data} items={section.items} />

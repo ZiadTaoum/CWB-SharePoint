@@ -213,17 +213,30 @@ function moveDocumentPurpose(fragment: DocumentFragment): string {
   return container.innerHTML;
 }
 
-function styleDocumentControlTables(fragment: DocumentFragment): void {
+function styleWordTables(fragment: DocumentFragment): void {
   for (const table of Array.from(fragment.querySelectorAll("table"))) {
     const header = table.rows[0]?.cells;
     if (!header) continue;
-    const labels = Array.from(header, headingName).join("|");
+    const headings = Array.from(header, headingName);
+    const labels = headings.join("|");
     if (labels === "approving body / role|name|decision|date|signature / record reference") {
       table.classList.add("cwb-policy-approval-table");
     }
     if (labels === "field|description") {
       table.classList.add("cwb-policy-field-table");
     }
+    if (Array.from(header).every(cell => cell.colSpan === 1)) {
+      const dateColumns = headings.map((label, index) => /\bdate\b/.test(label) ? index : -1).filter(index => index >= 0);
+      for (const row of Array.from(table.rows)) {
+        if (row.cells.length === header.length && Array.from(row.cells).every(cell => cell.colSpan === 1 && cell.rowSpan === 1)) {
+          dateColumns.forEach(index => row.cells[index].classList.add("cwb-policy-date-cell"));
+        }
+      }
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "cwb-policy-table-wrap";
+    table.replaceWith(wrap);
+    wrap.appendChild(table);
   }
 }
 
@@ -274,8 +287,9 @@ function arrangeWordSections(fragment: DocumentFragment): HTMLDivElement {
   const container = document.createElement("div");
   let body: HTMLElement | undefined;
   for (const node of nodes) {
-    if (node instanceof HTMLHeadingElement && (Number(node.tagName.slice(1)) === level || /^annex\b/i.test(node.textContent || ""))) {
-      const collapsible = /^\s*(?:\d+\.?\s+)?(?:document control|annex\b)/i.test(node.textContent || "");
+    if (node instanceof HTMLHeadingElement && (Number(node.tagName.slice(1)) === level ||
+        headingName(node) === "document control" || /^annex\b/.test(headingName(node)))) {
+      const collapsible = /^annex\b/.test(headingName(node));
       const section = document.createElement(collapsible ? "details" : "section");
       section.className = "cwb-policy-sec";
       const heading = document.createElement("h2");
@@ -319,6 +333,10 @@ async function convertWord(bytes: ArrayBuffer): Promise<Extract<Preview, { kind:
   if (!fragment) throw new Error("Could not sanitize document content.");
   removeWordContents(fragment);
   const purpose = moveDocumentPurpose(fragment);
+  const documentControl = Array.from(fragment.children).find(node => node instanceof HTMLHeadingElement && headingName(node) === "document control");
+  if (documentControl) {
+    while (documentControl.previousSibling) documentControl.previousSibling.remove();
+  }
   const headings = Array.from(fragment.querySelectorAll("h1,h2,h3,h4,h5,h6"))
     .filter(heading => headingName(heading) !== "document purpose");
   const sections = headings.map((heading, target) => {
@@ -326,7 +344,7 @@ async function convertWord(bytes: ArrayBuffer): Promise<Extract<Preview, { kind:
     heading.setAttribute("tabindex", "-1");
     return { label: heading.textContent?.trim() || "Section " + (target + 1), target };
   });
-  styleDocumentControlTables(fragment);
+  styleWordTables(fragment);
   const container = arrangeWordSections(fragment);
   if (!purpose && !container.textContent?.trim() && !container.querySelector("img")) {
     throw new Error("The Word file has no readable preview content.");
@@ -400,7 +418,7 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
         {[policy.code, policy.category, policy.version && "Version " + policy.version, policy.status]
           .filter(Boolean).map((value, index) => <span key={index}>{value}</span>)}
       </div>
-      {!policy.operative && <p>Document under review. Use the SharePoint source to inspect the version you have access to.</p>}
+      {!policy.operative && <p>Document under review. <a href={policy.file}>Inspect the version you have access to in SharePoint.</a></p>}
     </header>
     <div className={styles.z1}>
       <section className={styles.card + " cwb-hub-reader-details"}>
@@ -409,11 +427,18 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
           <dt className={styles.k}>{label}</dt><dd className={styles.v}>{value}</dd>
         </div>)}</dl>
       </section>
-      <nav className={styles.qlw + " cwb-hub-reader-links"} aria-label="Quick links">
+      {policy.operative && policy.actions.length > 0 && <nav className={styles.qlw + " cwb-hub-reader-links"} aria-label="Quick links">
         <h2>Quick links</h2>
-        {[...(policy.operative ? policy.actions : []), ["Open original in SharePoint", policy.file]].map(([label, href]) =>
-          <a key={label} className={styles.ql} href={href}><span aria-hidden="true">›</span>{label}</a>)}
-      </nav>
+        {policy.actions.map(([label, href]) => {
+          const accentLabel = label === "Ask Jarvis" ? "Ask Jarvis about this policy" : label;
+          const accent = policyLinks.find(([title]) => title === accentLabel)?.[2];
+          const row = { className: styles.ql + " cwb-hub-quick-row", style: { "--c": accent } as React.CSSProperties };
+          const content = <><span aria-hidden="true">›</span>{label}</>;
+          return href
+            ? <a key={label} {...row} href={href}>{content}</a>
+            : <div key={label} {...row} role="link" aria-disabled="true">{content}</div>;
+        })}
+      </nav>}
     </div>
     {policy.operative && !preview && <p role="status">Loading document preview…</p>}
     {preview?.kind === "word" && <WordContent word={preview} reader={reader} />}

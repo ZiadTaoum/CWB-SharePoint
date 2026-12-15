@@ -30,7 +30,8 @@ const columns = {
     standard: "Standard|Management System Standard", alignment: "ISO Alignment URL|Alignment URL", order: "Display Order"
   },
   groups: { name: "Group Name|Title", collection: "Collection|Policy Collection", order: "Display Order", summary: "Summary|Description" },
-  definitions: { name: "Term|Title", category: "Definition Category", definition: "Definition", order: "Display Order" },
+  definitions: { name: "Term|Title", category: "Definition Category", definition: "Definition", order: "Display Order",
+    shownToStaff: "ShownToStaffByDefault|Shown To Staff By Default" },
   questions: {
     question: "Question|Title", answer: "Answer", collection: "Collection|Policy Collection", topic: "Topic",
     featured: "Featured", status: "Answer Status", related: "Related Policies", owner: "Answer Owner",
@@ -65,11 +66,15 @@ const sitePages = {
   alignment: "SitePages/ISOAlignment.aspx", change: "SitePages/RequestAChange.aspx"
 };
 
+type QuickLink = "acknowledgement" | "training" | "sourceRecord" | "jarvis" | "faqs" | "speakUp" | "requestChange";
+
 export interface HubConfig {
   lists?: Partial<Record<Source, string>>;
   fields?: Partial<Record<Source, Record<string, string>>>;
   pages?: Partial<Record<keyof typeof sitePages, string>>;
   links?: { viva?: string; jarvis?: string; speakUp?: string; owner?: string; acknowledgements?: string; academy?: string };
+  // eslint-disable-next-line @rushstack/no-new-null -- JSON null explicitly disables the default destination.
+  quickLinks?: Partial<Record<QuickLink, string | null>>;
   integrations?: { jarvis?: boolean; acknowledgements?: boolean; academy?: boolean };
   reviewerGroup?: string;
   timeZone?: string;
@@ -88,7 +93,7 @@ export interface Policy {
   effective: string; review: string; collectionId?: number; groupId?: number; order: number; required: boolean;
   clauseIds: number[]; relatedIds: number[]; file: string; operative: boolean;
   effectiveTime: number; recent: boolean;
-  metadata: [string, string][]; actions: [string, string][]; rendition?: string;
+  metadata: [string, string][]; actions: [string, string | undefined][]; rendition?: string;
   itemVersion: string;
 }
 
@@ -359,35 +364,53 @@ export class PolicyHubData {
     ];
     const integrations = this.config.integrations;
     const links = this.config.links;
-    const policyUrl = (key: string): string => this.link(schema.value(row, key)) || "";
-    const actions: [string, string][] = [
-      ["Acknowledge this document", integrations?.acknowledgements && yes(schema.value(row, "acknowledgementRequired")) ? policyUrl("acknowledgement") : ""],
-      ["Related training in CWB Academy", integrations?.academy ? policyUrl("training") : ""],
-      ["Source record in iManage", policyUrl("source")],
-      ["Ask Jarvis", integrations?.jarvis && /^(approved|yes|true)$/i.test(get("grounding")) ? policyUrl("jarvis") || this.link(links?.jarvis) || "" : ""],
-      ["Policy Q&A", this.page("questions")], ["Request a Change", policyUrl("change") || this.page("change")],
-      ["Speak-Up", policyUrl("speakUp")]
+    const policyUrl = (key: string): string | undefined => this.link(schema.value(row, key));
+    const quickLink = (key: QuickLink, fallback: () => string | undefined): string | undefined => {
+      const configured = this.config.quickLinks?.[key];
+      if (configured === undefined || configured === "") return fallback();
+      return typeof configured === "string" && !configured.trim().startsWith("#") ? this.link(configured) : undefined;
+    };
+    const policyGrounded = /^(approved|yes|true)$/i.test(get("grounding"));
+    const siteJarvis = this.link(links?.jarvis);
+    const jarvis = integrations?.jarvis && this.config.quickLinks?.jarvis !== null
+      ? policyGrounded ? quickLink("jarvis", () => policyUrl("jarvis") || siteJarvis) : siteJarvis
+      : undefined;
+    const actions: Policy["actions"] = [
+      ["Acknowledge this policy", integrations?.acknowledgements && yes(schema.value(row, "acknowledgementRequired"))
+        ? quickLink("acknowledgement", () => policyUrl("acknowledgement")) : undefined],
+      ["My related training", integrations?.academy ? quickLink("training", () => policyUrl("training")) : undefined],
+      ["Source record (iManage)", quickLink("sourceRecord", () => policyUrl("source"))],
+      [policyGrounded ? "Ask Jarvis about this policy" : "Ask Jarvis", jarvis],
+      ["Compliance FAQs", quickLink("faqs", () => this.page("questions"))],
+      ["Raise a concern (Speak-Up)", quickLink("speakUp", () => policyUrl("speakUp") || this.link(links?.speakUp))],
+      ["Request a change", quickLink("requestChange", () => policyUrl("change") || this.page("change"))]
     ];
     return {
       id: row.Id, name: get("name") || text(row.FileLeafRef), code: get("code"), summary: get("summary"),
       category: get("category"), status, version, effective, review: this.displayDate(schema.value(row, "review")), itemVersion, effectiveTime, recent,
       collectionId: schema.ids(row, "collection")[0], groupId: schema.ids(row, "group")[0], order: ordered(schema.value(row, "order")),
       required: yes(schema.value(row, "required")), clauseIds: schema.ids(row, "clauses"), relatedIds: schema.ids(row, "related"),
-      file, operative, metadata: metadata.filter(([, value]) => value), actions: actions.filter(([, url]) => url),
+      file, operative, metadata: metadata.filter(([, value]) => value), actions,
       rendition: itemVersion && get("renditionVersion") === itemVersion ? approvedUrl(schema.value(row, "rendition"), this.webUrl, true) : undefined
     };
   }
 
-  public async policies(collectionId?: number, reviewer = false, use?: "home" | "collection" | "alignment"): Promise<Policy[]> {
-    if (reviewer && !(await this.canReview())) throw new Error("You do not have access to the alignment view.");
+  public async policies(collectionId?: number, reviewer = false, use?: "home" | "directory" | "collection" | "alignment"): Promise<Policy[]> {
+    if (reviewer && !(await this.canReview())) throw new Error("You do not have access to policies under review.");
     const [schema, dates, options] = await Promise.all([this.schema("policies"), this.siteDates(), this.options()]);
     const needed = use === "home" ? ["required"] : use === "collection" ? ["group", "order"] : use === "alignment" ? ["clauses"] : [];
     for (const key of needed) if (!schema.fields[key]) throw new Error("Map the policies." + key + " column in the Policy Hub configuration.");
     const filters = ["FSObjType eq 0"];
     if (!reviewer) filters.push(schema.fields.status.InternalName + " eq 'Published'");
+    if (reviewer && use === "directory") {
+      const status = schema.fields.status.InternalName;
+      filters.push("(" + ["Published", "Approved", "Under Review"].map(value => status + " eq " + literal(value)).join(" or ") + ")");
+    }
     if (collectionId) filters.push(schema.fields.collection.InternalName + "Id eq " + collectionId);
     return (await this.rows("policies", schema, filters.join(" and "), this.policySelect(options)))
-      .map(row => this.policy(row, schema, dates, options)).filter(policy => reviewer || policy.operative);
+      .map(row => this.policy(row, schema, dates, options))
+      .filter(policy => policy.operative || (reviewer && (use !== "directory" ||
+        (!!policy.file && ["Approved", "Under Review"].includes(policy.status)))));
   }
 
   public async getPolicy(id: number, reviewer = false): Promise<Policy | undefined> {
@@ -403,7 +426,13 @@ export class PolicyHubData {
 
   public async definitions(category: string): Promise<{ id: number; name: string; definition: string }[]> {
     const schema = await this.schema("definitions");
-    return (await this.rows("definitions", schema, schema.fields.category.InternalName + " eq " + literal(category)))
+    const shownToStaff = schema.fields.shownToStaff;
+    if (shownToStaff?.TypeAsString !== "Boolean") {
+      throw new Error("Configure ShownToStaffByDefault as a Yes/No column in Policy Hub Definitions.");
+    }
+    const filter = schema.fields.category.InternalName + " eq " + literal(category) + " and " + shownToStaff.InternalName + " eq 1";
+    return (await this.rows("definitions", schema, filter))
+      .filter(row => yes(schema.value(row, "shownToStaff")))
       .map(row => ({ id: row.Id, name: schema.text(row, "name"), definition: schema.text(row, "definition"),
         order: ordered(schema.value(row, "order")) }))
       .sort((left, right) => left.order - right.order || left.name.localeCompare(right.name));

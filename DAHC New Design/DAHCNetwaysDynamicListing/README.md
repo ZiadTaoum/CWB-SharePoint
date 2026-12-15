@@ -17,9 +17,13 @@ Install `dynamic-listing.sppkg` and `side-nav.sppkg` for the Hub. Under **Site C
 |---|---|
 | `sharepoint/assets/policy-hub.json` | Shared lists, field mappings, page URLs, and integration settings |
 | `sharepoint/assets/policy-hub-pages.css` | Shared Montserrat, brand styles and responsive page layouts. Update this asset in SharePoint for visual changes. |
-| `Extensions/SideNav/sharepoint/assets/policy-hub-sidenav.html` | Shared left rail. Preserve both `data-policy-slot` elements. |
+| `Extensions/SideNav/sharepoint/assets/policy-hub-sidenav.html` | Shared left rail. Preserve `data-policy-slot="collections"` so SharePoint supplies the collection links. |
 
 Register the existing SideNav application customizer on the Hub web with `policyHub: true`. Both packages use `ExtensionCSS/policy-hub.json` by default. If the configuration file lives elsewhere on the same web, set **Site-relative configuration file** on the web part instances and `policyConfigPath` on SideNav. If the left-rail HTML moves, set `policyTemplatePath` on SideNav. HeaderFooter is independent of these steps.
+
+Set **ShownToStaffByDefault** to **Yes** on each staff-facing definition in **Policy Hub Definitions**. The Collection page starts with **Published only** checked and everyone can toggle it. When it is cleared, members of the configured `reviewerGroup` can see additional library items allowed by their SharePoint permissions.
+
+On individual policies, `quickLinks` in the shared JSON controls the destinations for `acknowledgement`, `training`, `sourceRecord`, `jarvis`, `faqs`, `speakUp`, and `requestChange`. Set a key to a web URL or a site-relative path to override the destination, omit it or use an empty string to use the policy's existing link or the Hub default, or set it to `null` to display a non-clickable row. Acknowledgement and training require the applicable integration and policy settings. When Jarvis is enabled, policies without grounding approval use the shared `links.jarvis` launcher. Approved policies can use the policy's Jarvis URL or a `quickLinks.jarvis` override.
 
 ### Wire the pages
 

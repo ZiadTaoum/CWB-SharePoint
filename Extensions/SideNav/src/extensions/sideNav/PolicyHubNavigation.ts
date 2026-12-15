@@ -61,8 +61,7 @@ export default class PolicyHubNavigation {
   public async detectTemplate(): Promise<boolean> {
     try {
       const template = await this.loadTemplate();
-      if (!template.querySelector('[data-policy-slot="collections"]') ||
-          !template.querySelector('[data-policy-slot="current-collection"]')) return false;
+      if (!template.querySelector('[data-policy-slot="collections"]')) return false;
       this.template = Promise.resolve(template);
       return true;
     } catch {
@@ -99,7 +98,7 @@ export default class PolicyHubNavigation {
     this.commandBar = undefined;
     this.pageCanvas = undefined;
     this.placeholder = undefined;
-    document.documentElement.classList.remove("cwb-policy-hub-shell", "cwb-policy-hub-home-shell", "cwb-policy-hub-rail-exhausted");
+    document.documentElement.classList.remove("cwb-policy-hub-shell", "cwb-policy-hub-rail-exhausted");
     document.documentElement.style.removeProperty("--cwb-policy-rail-top");
     document.documentElement.style.removeProperty("--cwb-policy-rail-height");
   }
@@ -108,8 +107,7 @@ export default class PolicyHubNavigation {
     if (!this.placeholder) return;
     const canvas = document.querySelector("#spPageCanvasContent") || undefined;
     const header = document.querySelector("#spSiteHeader");
-    const homeCanvas = document.documentElement.classList.contains("cwb-policy-hub-home-shell") ? canvas || undefined : undefined;
-    const anchor = homeCanvas?.querySelector(".cwb-hub-home-banner") || canvas || this.placeholder.domElement;
+    const anchor = canvas || this.placeholder.domElement;
     const commandBar = document.querySelector("#spCommandBar") || document.querySelector(".commandBarWrapper") || undefined;
     if (commandBar !== this.commandBar || canvas !== this.pageCanvas) {
       this.commandBarResize?.disconnect();
@@ -281,7 +279,7 @@ export default class PolicyHubNavigation {
       const next = data["@odata.nextLink"] || data["odata.nextLink"];
       page = next ? this.resolveSiteUrl(next).href : undefined;
     }
-    return entries.sort((left, right) => left.name.localeCompare(right.name));
+    return entries.sort((left, right) => left.order - right.order || left.name.localeCompare(right.name) || left.id - right.id);
   }
 
   private parseId(value: unknown): number | undefined {
@@ -347,15 +345,6 @@ export default class PolicyHubNavigation {
     }) : undefined;
     const active = config && entries ? await this.currentCollection(config, entries).catch(() => undefined) : undefined;
     if (!this.placeholder || this.stopped || revision !== this.revision || this.isSystemPage()) return;
-    const isHome = window.location.pathname.toLowerCase() ===
-      this.resolveSiteUrl(config?.pages?.home || "SitePages/Home.aspx").pathname.toLowerCase();
-    const isDirectory = window.location.pathname.toLowerCase() ===
-      this.resolveSiteUrl(config?.pages?.directory || this.settings.allPoliciesUrl || "SitePages/AllPolicies.aspx").pathname.toLowerCase();
-    const isCollection = window.location.pathname.toLowerCase() ===
-      this.resolveSiteUrl(config?.pages?.collection || "SitePages/Collection.aspx").pathname.toLowerCase();
-    const isAbout = window.location.pathname.toLowerCase() ===
-      this.resolveSiteUrl(config?.pages?.definitions || "SitePages/About.aspx").pathname.toLowerCase();
-    const usesWideRail = isHome || isDirectory || isCollection || isAbout;
     const menu = template.cloneNode(true) as DocumentFragment;
     for (const link of Array.from(menu.querySelectorAll<HTMLAnchorElement>("a[data-policy-page]"))) {
       const key = link.getAttribute("data-policy-page") || "";
@@ -363,16 +352,18 @@ export default class PolicyHubNavigation {
       if (path) link.href = this.resolveSiteUrl(path).href;
       if (link.href && new URL(link.href).pathname.toLowerCase() === window.location.pathname.toLowerCase()) link.setAttribute("aria-current", "page");
     }
-    const current = menu.querySelector('[data-policy-slot="current-collection"]');
-    const activeEntry = entries?.find(entry => entry.id === active && entry.live);
-    if (current && activeEntry && config) current.appendChild(this.collectionAnchor(activeEntry, config));
-    else current?.remove();
+    menu.querySelector('[data-policy-slot="current-collection"]')?.remove();
     const collections = menu.querySelector('[data-policy-slot="collections"]');
     if (collections) {
+      const disclosure = collections.closest("details");
+      if (disclosure) {
+        const heading = document.createElement("h3");
+        heading.className = "policy-collections-heading";
+        heading.textContent = disclosure.querySelector("summary")?.textContent?.trim() || "Collections";
+        disclosure.replaceWith(heading, collections);
+      }
       const list = document.createElement("ul");
-      const ordered = isHome && entries ? [...entries].sort((left, right) =>
-        Number(right.live) - Number(left.live) || left.order - right.order || left.id - right.id) : entries || [];
-      for (const entry of ordered) {
+      for (const entry of entries || []) {
         const item = document.createElement("li");
         if (entry.live && config) {
           const link = this.collectionAnchor(entry, config);
@@ -381,15 +372,13 @@ export default class PolicyHubNavigation {
         } else {
           const label = document.createElement("span");
           label.setAttribute("aria-disabled", "true");
-          label.textContent = isHome ? entry.name : entry.name + " (Coming soon)";
-          if (isHome) label.title = "Coming soon";
+          label.textContent = entry.name + " (Coming soon)";
           item.appendChild(label);
         }
         list.appendChild(item);
       }
       if (list.children.length) {
         collections.appendChild(list);
-        if (active || usesWideRail) collections.closest("details")?.setAttribute("open", "");
       } else {
         collections.textContent = entries ? "No collections available." : "Collections could not load.";
       }
@@ -408,7 +397,6 @@ export default class PolicyHubNavigation {
     this.placeholder.domElement.textContent = "";
     this.placeholder.domElement.append(toggle, rail);
     document.documentElement.classList.add("cwb-policy-hub-shell");
-    document.documentElement.classList.toggle("cwb-policy-hub-home-shell", usesWideRail);
     this.positionRail();
   }
 }

@@ -38,6 +38,15 @@
     "jarvis": "https://teams.microsoft.com/l/app/57b10940-9609-483e-a06b-1acdcee6c855?source=app-header-share-entrypoint",
     "speakUp": "https://www.app.faceup.com/en-us/c/p7go4yi6/page/019a587a-c5f7-7506-89b4-560a9e202dfd"
   },
+  "quickLinks": {
+    "acknowledgement": "",
+    "training": "",
+    "sourceRecord": "",
+    "jarvis": "",
+    "faqs": null,
+    "speakUp": "",
+    "requestChange": null
+  },
   "integrations": {
     "jarvis": true,
     "acknowledgements": false,
