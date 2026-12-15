@@ -226,10 +226,15 @@ function styleWordTables(fragment: DocumentFragment): void {
       table.classList.add("cwb-policy-field-table");
     }
     if (Array.from(header).every(cell => cell.colSpan === 1)) {
-      const dateColumns = headings.map((label, index) => /\bdate\b/.test(label) ? index : -1).filter(index => index >= 0);
+      const columnClasses = headings.map(label => {
+        if (/\bdate\b/.test(label)) return "cwb-policy-date-cell";
+        return label === "version" || label === "status" ? "cwb-policy-compact-cell" : "";
+      });
       for (const row of Array.from(table.rows)) {
         if (row.cells.length === header.length && Array.from(row.cells).every(cell => cell.colSpan === 1 && cell.rowSpan === 1)) {
-          dateColumns.forEach(index => row.cells[index].classList.add("cwb-policy-date-cell"));
+          columnClasses.forEach((className, index) => {
+            if (className) row.cells[index].classList.add(className);
+          });
         }
       }
     }
@@ -403,7 +408,7 @@ export function ControlledDocument({ sp, data, policy, collection, related }: {
   if (changed) return <p role="alert">This document changed while loading. <a href={data.page("reader", { itemId: policy.id })}>Reload the policy</a></p>;
   const metadata: [string, string][] = [...policy.metadata];
   if (collection) metadata.push(["Collection", collection.name]);
-  return <div ref={reader} className={styles.reader + " " + styles.wrap + " cwb-hub-reader"}>
+  return <div ref={reader} className={styles.reader + " cwb-hub-reader"}>
     <header className={styles.hero + " cwb-hub-reader-banner"}>
       <nav className={styles.crumb} aria-label="Breadcrumb">
         <a href={data.page("home")}>Policy Hub</a>{" › "}

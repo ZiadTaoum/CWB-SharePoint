@@ -122,6 +122,8 @@ details:global(.cwb-policy-sec){border-left-color:var(--grey)}details:global(.cw
 .purpose p:first-child { margin-top: 0; }
 
 .reader :global(.cwb-policy-table-wrap) { max-width: 100%; overflow-x: auto; }
+.reader :global(.cwb-policy-table-wrap) table { overflow-wrap: break-word; }
+.reader :global(.cwb-policy-compact-cell) { white-space: nowrap; }
 .reader :global(.cwb-policy-date-cell) { min-width: 8rem; white-space: nowrap; }
 
 .reader :global(.cwb-policy-field-table) {
