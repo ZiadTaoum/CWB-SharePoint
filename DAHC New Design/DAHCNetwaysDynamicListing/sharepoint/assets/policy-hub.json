@@ -38,6 +38,7 @@
   },
   "reviewerGroup": "",
   "alignmentPreviewCollectionId": 1,
+  "alignmentPublicPreview": false,
   "links": {
     "viva": "https://engage.cloud.microsoft/main/groups/eyJfdHlwZSI6Ikdyb3VwIiwiaWQiOiIyMTA0NzY1MDcxOTc0NDAwIn0/all",
     "jarvis": "https://teams.microsoft.com/l/app/57b10940-9609-483e-a06b-1acdcee6c855?source=app-header-share-entrypoint",

@@ -3,7 +3,7 @@
   "solution": {
     "name": "dynamic-listing-client-side-solution",
     "id": "51407b52-f4ae-475a-abd4-d599f3469133",
-    "version": "1.0.1.43",
+    "version": "1.0.1.45",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,

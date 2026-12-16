@@ -7,6 +7,11 @@
   font: 400 14px/1.65 Montserrat, "Segoe UI", Arial, sans-serif;
   padding-block-end: 1rem;
 }
+
+#CommentsWrapper {
+    display: none;
+}
+
 .cwb-policy-hub > :is(header, section, nav, ol, dl, ul, p), .cwb-policy-hub > .cwb-hub-controls {
   margin-block: 1rem;
 }
@@ -33,9 +38,7 @@
   color: var(--cwb-navy);
   text-underline-offset: 0.16em;
 }
-.cwb-policy-hub a:hover {
-  color: white;
-}
+
 
 .cwb-policy-hub .cwb-hub-home-static-card a:hover {
   color: black;
@@ -628,6 +631,15 @@
 .cwb-policy-hub .cwb-hub-reader-links a { border-inline-start: 4px solid var(--cwb-red); color: #000; }
 .cwb-policy-hub .cwb-hub-reader-links a span { color: var(--cwb-red); }
 .cwb-policy-hub .cwb-hub-reader [aria-label="On this page"] button { border: 0; min-height: 0; padding: 4px 8px; }
+@media (max-width: 600px) {
+  .cwb-policy-hub-collection .cwb-hub-banner,
+  .cwb-policy-hub-about .cwb-hub-banner { padding: 24px 20px; }
+  .cwb-policy-hub-about .cwb-hub-about-box { padding: 18px 14px; }
+  .cwb-policy-hub-about :is(th,td) { padding: 8px; }
+  .cwb-policy-hub-about th { white-space: normal; }
+  .cwb-policy-hub-collection .cwb-hub-controls input[type=search] { flex-basis: 100%; }
+  .cwb-policy-hub .cwb-hub-reader-banner h1 { font-size: 26px; }
+}
 
 .cwb-policy-hub-questions {
   --cwb-border: #e3e3e6;
@@ -684,15 +696,7 @@
   .cwb-policy-hub-questions .cwb-hub-controls label { flex: 1 1 130px; }
   .cwb-policy-hub-questions .cwb-hub-controls select { min-width: 0; width: 100%; }
 }
-@media (max-width: 600px) {
-  .cwb-policy-hub-collection .cwb-hub-banner,
-  .cwb-policy-hub-about .cwb-hub-banner { padding: 24px 20px; }
-  .cwb-policy-hub-about .cwb-hub-about-box { padding: 18px 14px; }
-  .cwb-policy-hub-about :is(th,td) { padding: 8px; }
-  .cwb-policy-hub-about th { white-space: normal; }
-  .cwb-policy-hub-collection .cwb-hub-controls input[type=search] { flex-basis: 100%; }
-  .cwb-policy-hub .cwb-hub-reader-banner h1 { font-size: 26px; }
-}
+
 .cwb-policy-hub-alignment {
   --cwb-border: #e3e3e6;
   --cwb-iso-muted: #787878;

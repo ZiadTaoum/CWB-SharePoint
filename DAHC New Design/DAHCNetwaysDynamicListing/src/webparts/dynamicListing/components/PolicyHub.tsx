@@ -305,7 +305,8 @@ function CollectionPage({ data, route }: PageProps): React.ReactElement {
   const unassigned = ordered.filter(row => !row.groupId || !ids.has(row.groupId));
   const sections = groups.map(group => ({ id: "policy-group-" + group.id, name: group.name, summary: group.summary, items: ordered.filter(row => row.groupId === group.id) }));
   if (unassigned.length) sections.push({ id: "policy-group-unassigned", name: "Not yet assigned to a group", summary: "", items: unassigned });
-  const isoStandard = /^ISO(?:\s*\/\s*IEC)?\s+\d+(?:-\d+)?(?:\s*:\s*\d{4})?$/i.test(collection.standard.trim()) ? collection.standard.trim() : "";
+  const standard = collection.standard.trim() || (collection.id === positiveId(data.config.alignmentPreviewCollectionId) ? "ISO 37301:2021" : "");
+  const isoStandard = /^ISO(?:\s*\/\s*IEC)?\s+\d+(?:-\d+)?(?:\s*:\s*\d{4})?$/i.test(standard) ? standard : "";
   const alignment = isoStandard ? {
     title: isoStandard.replace(/\s*:\s*\d{4}$/, "") + " alignment view",
     href: collection.alignment || data.page("alignment", { collectionId: collection.id })
@@ -604,9 +605,13 @@ function Alignment({ data, props, route }: PageProps): React.ReactElement {
   const [published, setPublished] = React.useState(false);
   const [gaps, setGaps] = React.useState(false);
   const source = useLoad(async () => {
+    const preview = data.config.alignmentPublicPreview === true;
+    const restrictedAccess = !preview && await data.canReadRestrictedAlignmentPage().catch(() => false);
     const canReview = await data.canReview().catch(() => false);
-    const siteAccess = !canReview && !!previewId && id === previewId && await data.isSiteOwnerOrMember().catch(() => false);
-    if (!canReview && !siteAccess) return { denied: true, canReview, clauses: [], policies: [], standard: "" };
+    const collectionAccess = canReview || (!!previewId && id === previewId);
+    if (!(preview || restrictedAccess) || !collectionAccess) {
+      return { denied: true, canReview, clauses: [], policies: [], standard: "" };
+    }
     if (!id) throw new Error("Open the alignment view from a collection or supply a collectionId.");
     const collection = (await data.collections()).find(row => row.id === id);
     if (!collection) throw new Error("The alignment collection does not exist.");

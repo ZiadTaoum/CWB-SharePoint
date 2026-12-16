@@ -78,6 +78,7 @@ export interface HubConfig {
   integrations?: { jarvis?: boolean; acknowledgements?: boolean; academy?: boolean };
   reviewerGroup?: string;
   alignmentPreviewCollectionId?: number;
+  alignmentPublicPreview?: boolean;
   timeZone?: string;
   stylesheet?: string;
   homeDocumentControl?: string;
@@ -237,14 +238,12 @@ export class PolicyHubData {
     return groups.some(group => group.Title.toLowerCase() === name.toLowerCase());
   }
 
-  public async isSiteOwnerOrMember(): Promise<boolean> {
-    const web = this.sp.web;
-    const [groups, owners, members] = await Promise.all([
-      web.currentUser.groups.select("Id")(),
-      web.associatedOwnerGroup.select("Id")(),
-      web.associatedMemberGroup.select("Id")()
-    ]);
-    return groups.some(group => group.Id === owners.Id || group.Id === members.Id);
+  public async canReadRestrictedAlignmentPage(): Promise<boolean> {
+    const path = decodeURIComponent(new URL(this.page("alignment")).pathname);
+    const page = await this.sp.web.getFileByServerRelativePath(path)
+      .getItem<{ HasUniqueRoleAssignments: boolean }>("HasUniqueRoleAssignments");
+    // SharePoint checks access to the page item, including membership through nested security groups.
+    return page.HasUniqueRoleAssignments === true;
   }
 
   private list(source: Source): IList { return this.sp.web.lists.getByTitle(this.config.lists?.[source] || sources[source]); }
